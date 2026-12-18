@@ -74,7 +74,11 @@ class RiskAdaptivePlanner:
             bad.append(i)
     return bad
 
-  def try_local_repair(self, current_pos, current_path, belief_map, perception_radius):
+  def try_local_repair(self, current_pos, current_path, belief_map, perception_radius,
+                       search_radius=None, max_expansions=None):
+    """Splice repair. The splice end must lie inside the perception window. The repair search is
+    restricted to a box of half-width `search_radius` around the robot (default: the perception radius
+    when bounded_repair, else the whole map) and capped at `max_expansions` expanded nodes (default none)."""
     self.local_repair_attempts += 1
     t0 = time.perf_counter()
     if not current_path:
@@ -104,10 +108,11 @@ class RiskAdaptivePlanner:
       return None, 0, dt
     splice_end = current_path[splice_end_idx]
     bounds = None
-    if self.bounded_repair:
-      r = perception_radius
+    r = search_radius if search_radius is not None else (perception_radius if self.bounded_repair else None)
+    if r is not None:
       bounds = (current_pos[0] - r, current_pos[1] - r, current_pos[0] + r, current_pos[1] + r)
-    local_path, nodes, _ = self.a_star.plan(belief_map, splice_start, splice_end, bounds=bounds)
+    local_path, nodes, _ = self.a_star.plan(belief_map, splice_start, splice_end, bounds=bounds,
+                                            max_expansions=max_expansions)
     if not local_path:
       self.local_repair_failures += 1
       dt = (time.perf_counter() - t0) * 1000.0

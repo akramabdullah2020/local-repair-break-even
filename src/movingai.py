@@ -90,7 +90,27 @@ def crop(gm, size, rng, min_free=0.3, tries=50):
   return best[1] if best else sub
 
 
-def load_family_map(family, size, rng):
+SPLIT_SEED = 20261218     # v3 protocol (docs/v3_protocol.md, section 3)
+SPLIT_TRAIN_FRAC = 0.3
+
+
+def split_files(family):
+  """Map-level grouped split: (train_files, eval_files) of a family. Family k (order of FAMILIES) uses the
+  permutation np.random.RandomState(SPLIT_SEED + k) of the alphabetically sorted files; the first
+  round(0.3 n) are training maps. No source map is shared by the two splits."""
   files = family_files(family)
+  k = list(FAMILIES).index(family)
+  perm = np.random.RandomState(SPLIT_SEED + k).permutation(len(files))
+  n = int(round(SPLIT_TRAIN_FRAC * len(files)))
+  train = set(perm[:n].tolist())
+  return ([f for i, f in enumerate(files) if i in train], [f for i, f in enumerate(files) if i not in train])
+
+
+def load_family_map(family, size, rng, split=None):
+  """split=None: any map of the family (v2); 'train' / 'eval': only maps of that split (v3)."""
+  if split is None:
+    files = family_files(family)
+  else:
+    files = split_files(family)[0 if split == 'train' else 1]
   path = files[int(rng.randint(0, len(files)))]
   return crop(load_map(path), size, rng), os.path.basename(path)

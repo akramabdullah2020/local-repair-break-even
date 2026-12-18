@@ -10,8 +10,11 @@ class AStarPlanner:
   def __init__(self, allow_diagonal=True):
     self.allow_diagonal = allow_diagonal
 
-  def plan(self, grid_map, start, goal, bounds=None):
-    """bounds=(x0, y0, x1, y1) inclusive restricts the search to a box (used by bounded local repair)."""
+  def plan(self, grid_map, start, goal, bounds=None, max_expansions=None):
+    """bounds=(x0, y0, x1, y1) inclusive restricts the search to a box (used by bounded local repair).
+    max_expansions caps the number of expanded nodes (budget-limited repair); the search fails when the
+    cap is reached before the goal is popped. The search order does not depend on the cap, so a goal
+    found within a cap k is found, with the same path, under any cap >= k."""
     t0 = time.perf_counter()
     if bounds is not None:
       x0, y0, x1, y1 = bounds
@@ -41,6 +44,8 @@ class AStarPlanner:
         path.reverse()
         dt_ms = (time.perf_counter() - t0) * 1000.0
         return path, expanded_nodes, dt_ms
+      if max_expansions is not None and expanded_nodes >= max_expansions:
+        return [], expanded_nodes, (time.perf_counter() - t0) * 1000.0
       expanded_nodes += 1
       for neighbor, cost in grid_map.neighbors(*current, allow_diagonal=self.allow_diagonal):
         if bounds is not None and not (x0 <= neighbor[0] <= x1 and y0 <= neighbor[1] <= y1):

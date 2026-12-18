@@ -49,12 +49,12 @@ def _rooms_map(size, density, rng):
   return gm
 
 
-def _base_map(map_type, size, density, rng):
+def _base_map(map_type, size, density, rng, map_split=None):
   if map_type == 'random':
     return _random_map(size, density, rng), 'random'
   if map_type == 'rooms':
     return _rooms_map(size, density, rng), 'rooms'
-  return movingai.load_family_map(map_type, size, rng)
+  return movingai.load_family_map(map_type, size, rng, split=map_split)
 
 
 # ---------------------------------------------------------------- helpers
@@ -124,11 +124,12 @@ def _make_solvable(gm, start, goal, cells, placed):
 
 
 # ---------------------------------------------------------------- public API
-def build(map_type, size, density, blockage, seed, max_tries=20):
-  """Returns (true_map, start, goal, events, info) or None if no valid scenario was found."""
+def build(map_type, size, density, blockage, seed, max_tries=20, map_split=None):
+  """Returns (true_map, start, goal, events, info) or None if no valid scenario was found.
+  map_split: None (v2: any Moving AI map) or 'train'/'eval' (v3: only maps of that split)."""
   rng = np.random.RandomState(seed)
   for _ in range(max_tries):
-    gm, map_name = _base_map(map_type, size, density, rng)
+    gm, map_name = _base_map(map_type, size, density, rng, map_split)
     sg = _pick_start_goal(gm, rng)
     if sg is None:
       continue

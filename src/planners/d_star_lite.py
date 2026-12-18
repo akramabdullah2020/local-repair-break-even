@@ -194,6 +194,15 @@ class DStarLite:
       curr = best; path.append(curr); visited.add(curr)
     return []
 
+  def clone(self):
+    """Independent copy of the search state (g, rhs, queue, km, counters) that shares the belief map.
+    Used to measure what a plan() call would cost now without changing this instance's history.
+    The map must not be modified while a clone is in use."""
+    c = DStarLite.__new__(DStarLite)
+    c.__dict__.update(self.__dict__)
+    c.g = dict(self.g); c.rhs = dict(self.rhs); c.U = list(self.U); c.in_u = dict(self.in_u)
+    return c
+
   def plan(self):
     t0 = time.perf_counter()
     e0 = self.edge_evals
