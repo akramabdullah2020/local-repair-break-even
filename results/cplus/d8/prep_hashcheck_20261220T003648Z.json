@@ -1,0 +1,176 @@
+{
+ "stage": "timing",
+ "utc": "2026-12-20T00:36:44+00:00",
+ "checks": {
+  "d8_config.json": {
+   "expected": "abd74a10ce42a600d2b5a9322d6f63e21d9e20380c1051cb1ee35ca771f1e237",
+   "actual": "abd74a10ce42a600d2b5a9322d6f63e21d9e20380c1051cb1ee35ca771f1e237",
+   "ok": true
+  },
+  "src/__init__.py": {
+   "expected": "bedf9eca4b3b628578e34c0004260d41c59c9288e8a7b60e8a2f0ebc1ddf823d",
+   "actual": "bedf9eca4b3b628578e34c0004260d41c59c9288e8a7b60e8a2f0ebc1ddf823d",
+   "ok": true
+  },
+  "src/closed_loop.py": {
+   "expected": "8e0fef4f1922ccedf3c41b67bfaa0556410dac5416db401d2baee1d322806441",
+   "actual": "8e0fef4f1922ccedf3c41b67bfaa0556410dac5416db401d2baee1d322806441",
+   "ok": true
+  },
+  "src/environment.py": {
+   "expected": "6619a616b010d45191a02917ed7bc2203077cf570c73decaa6debf723eacdc82",
+   "actual": "6619a616b010d45191a02917ed7bc2203077cf570c73decaa6debf723eacdc82",
+   "ok": true
+  },
+  "src/event_eval.py": {
+   "expected": "f11126e9a1b34e4b419fa8ff7965bed7f3b24d2473b3764927f9d71f5db525f2",
+   "actual": "f11126e9a1b34e4b419fa8ff7965bed7f3b24d2473b3764927f9d71f5db525f2",
+   "ok": true
+  },
+  "src/mf_rules.py": {
+   "expected": "d995c7244b46942f07ebba54fe1095d37817c254a13b810e496a798e2cdde6a6",
+   "actual": "d995c7244b46942f07ebba54fe1095d37817c254a13b810e496a798e2cdde6a6",
+   "ok": true
+  },
+  "src/movingai.py": {
+   "expected": "0ecfa7afeb5f05369538089c08986e4a917a288209ac17822390c8baa80e2773",
+   "actual": "0ecfa7afeb5f05369538089c08986e4a917a288209ac17822390c8baa80e2773",
+   "ok": true
+  },
+  "src/planners/__init__.py": {
+   "expected": "8a323e6dc011a57bfb3428f00435fd896d742aba64ef34ef766d25cc3a0916f5",
+   "actual": "8a323e6dc011a57bfb3428f00435fd896d742aba64ef34ef766d25cc3a0916f5",
+   "ok": true
+  },
+  "src/planners/a_star.py": {
+   "expected": "6d9ccab2787ddc2fabe146f4df8ef0a61791e00f6dbb1b22056d3a6c758cf2d7",
+   "actual": "6d9ccab2787ddc2fabe146f4df8ef0a61791e00f6dbb1b22056d3a6c758cf2d7",
+   "ok": true
+  },
+  "src/planners/d_star_lite.py": {
+   "expected": "d95f3c969fb0f0952b2cc324a04ba7b84fb1aeecdb91513b30e6dba010ba7a5c",
+   "actual": "d95f3c969fb0f0952b2cc324a04ba7b84fb1aeecdb91513b30e6dba010ba7a5c",
+   "ok": true
+  },
+  "src/planners/risk_adaptive_planner.py": {
+   "expected": "5e741ca16bcfec974caf2189cad62310b22b8d97ab527f37dabeb6e14de63faa",
+   "actual": "5e741ca16bcfec974caf2189cad62310b22b8d97ab527f37dabeb6e14de63faa",
+   "ok": true
+  },
+  "src/policies.py": {
+   "expected": "71c5ad7a325239b183ec802094673f7efd6074817018780d2f5413f1749ec520",
+   "actual": "71c5ad7a325239b183ec802094673f7efd6074817018780d2f5413f1749ec520",
+   "ok": true
+  },
+  "src/scenarios.py": {
+   "expected": "17adfbae42f89c4851095dca9bea0361de9032a217143599a9622779a641a285",
+   "actual": "17adfbae42f89c4851095dca9bea0361de9032a217143599a9622779a641a285",
+   "ok": true
+  },
+  "src/scenarios_v2.py": {
+   "expected": "700a96482a9ee800ac8c5fb114bf647d12f219452257401c95191b3fbc698d5d",
+   "actual": "700a96482a9ee800ac8c5fb114bf647d12f219452257401c95191b3fbc698d5d",
+   "ok": true
+  },
+  "src/simulation.py": {
+   "expected": "97946588049c495e175caa6ba1a1fc5078f31ea36b648823c4ff563e04592fea",
+   "actual": "97946588049c495e175caa6ba1a1fc5078f31ea36b648823c4ff563e04592fea",
+   "ok": true
+  },
+  "src/validation.py": {
+   "expected": "c58371d9c2c7c6a1932977f281507be9a21918719a3cb0f39b0bdaade3520863",
+   "actual": "c58371d9c2c7c6a1932977f281507be9a21918719a3cb0f39b0bdaade3520863",
+   "ok": true
+  },
+  "run_closed_loop.py": {
+   "expected": "479b308d6c5cbc522159093b2b67f3fa6e62001fd1a0c2ff2b3f608b5455c247",
+   "actual": "479b308d6c5cbc522159093b2b67f3fa6e62001fd1a0c2ff2b3f608b5455c247",
+   "ok": true
+  },
+  "run_events.py": {
+   "expected": "8e8861dd592731d81a354392f16180fe06ff00c5976c4ef92d1f9582e1edff57",
+   "actual": "8e8861dd592731d81a354392f16180fe06ff00c5976c4ef92d1f9582e1edff57",
+   "ok": true
+  },
+  "run.py": {
+   "expected": "a1f5000f9954dd386738059aaa7758b9f44acfba1dc05f340e67c460c0f50043",
+   "actual": "a1f5000f9954dd386738059aaa7758b9f44acfba1dc05f340e67c460c0f50043",
+   "ok": true
+  },
+  "scripts/cplus_d8_sample.py": {
+   "expected": "e12ce1a211c315bc17fdaae78e30ec05cab3301ffaa0af156a2d6965ca226046",
+   "actual": "e12ce1a211c315bc17fdaae78e30ec05cab3301ffaa0af156a2d6965ca226046",
+   "ok": true
+  },
+  "scripts/cplus_d8_analyze.py": {
+   "expected": "bc8133cd6eb22b2f94058bfacc37bfce05297db8050fca1813c87c71efc2afb5",
+   "actual": "bc8133cd6eb22b2f94058bfacc37bfce05297db8050fca1813c87c71efc2afb5",
+   "ok": true
+  },
+  "scripts/cplus_d8_preflight.py": {
+   "expected": "16add4a55e7b93053715ca78390a23e205d40b24c728c7dce2a0bcda88cc818f",
+   "actual": "16add4a55e7b93053715ca78390a23e205d40b24c728c7dce2a0bcda88cc818f",
+   "ok": true
+  },
+  "results/cplus/d8/d8_sample.csv": {
+   "expected": "a501a4859c275f5c30c6ec51dc10c80efceb3abaf7a3db7cd8abc814445362b0",
+   "actual": "a501a4859c275f5c30c6ec51dc10c80efceb3abaf7a3db7cd8abc814445362b0",
+   "ok": true
+  },
+  "results/cplus/d8/d8_single.csv": {
+   "expected": "5c347c9862fb529e750cd7faaaacdb821257c7206b120b0437a1e277518efaad",
+   "actual": "5c347c9862fb529e750cd7faaaacdb821257c7206b120b0437a1e277518efaad",
+   "ok": true
+  },
+  "results/cplus/d8/d8_reps.csv": {
+   "expected": "e23641bec58f2a7ad36afa582530841192620449e763c9fd162307df075f2255",
+   "actual": "e23641bec58f2a7ad36afa582530841192620449e763c9fd162307df075f2255",
+   "ok": true
+  },
+  "results/cplus/d8/d8_sample_report.json": {
+   "expected": "bd0587375583dc9fe89020058ffec5b7096d34c682114101d9c6140ba9c0e373",
+   "actual": "bd0587375583dc9fe89020058ffec5b7096d34c682114101d9c6140ba9c0e373",
+   "ok": true
+  },
+  "results/v3_events/predictor.pkl": {
+   "expected": "546eb3cb0865756ac1b9cc8a881b795e2a5f961c48d324a66d5bd4120ee67996",
+   "actual": "546eb3cb0865756ac1b9cc8a881b795e2a5f961c48d324a66d5bd4120ee67996",
+   "ok": true
+  },
+  "results/v3_events/choices.json": {
+   "expected": "7762695e477166bc1c9e6e5f04361fcb86f124b505143099ff7abe8d983e7c16",
+   "actual": "7762695e477166bc1c9e6e5f04361fcb86f124b505143099ff7abe8d983e7c16",
+   "ok": true
+  },
+  "results/cplus/choices_e2.json": {
+   "expected": "c004fbfd021ce097a351d275b1f8939d3d42c34f9bdbf4c3839daf6333c8491a",
+   "actual": "c004fbfd021ce097a351d275b1f8939d3d42c34f9bdbf4c3839daf6333c8491a",
+   "ok": true
+  },
+  "results/cplus/e1_manifest_episodes.csv": {
+   "expected": "99bfaf772394696cb01a19293216948da488486bdb878028959c1ee23baa82ae",
+   "actual": "99bfaf772394696cb01a19293216948da488486bdb878028959c1ee23baa82ae",
+   "ok": true
+  },
+  "docs/protocol_frozen/Phase_CPlus_Protocol_v2_frozen_AR.md": {
+   "expected": "c305665da0bd52edb3f924ed19a63338c7a2089ff6c07caf67fb66ddb1281630",
+   "actual": "c305665da0bd52edb3f924ed19a63338c7a2089ff6c07caf67fb66ddb1281630",
+   "ok": true
+  },
+  "git diff HEAD": {
+   "expected": "b0e70c52a92d0f90430e549baaaceeb5f600681fbf47204dcb1360e11d00991d",
+   "actual": "b0e70c52a92d0f90430e549baaaceeb5f600681fbf47204dcb1360e11d00991d",
+   "ok": true
+  },
+  "git HEAD": {
+   "expected": "165d1d62a635de50316c6f57a3aafd4b7fcf56eb",
+   "actual": "165d1d62a635de50316c6f57a3aafd4b7fcf56eb",
+   "ok": true
+  }
+ },
+ "cpu_load_percent": "12",
+ "free_memory_mb": "18819",
+ "top_cpu_processes": "[{\"Name\":\"chrome\",\"CPU\":1684.484375,\"WS_MB\":629},{\"Name\":\"Code\",\"CPU\":1160.359375,\"WS_MB\":337},{\"Name\":\"chrome\",\"CPU\":954.578125,\"WS_MB\":290},{\"Name\":\"chrome\",\"CPU\":684.671875,\"WS_MB\":353},{\"Name\":\"Code\",\"CPU\":639.921875,\"WS_MB\":287},{\"Name\":\"jetbrains-toolbox\",\"CPU\":536.59375,\"WS_MB\":231},{\"Name\":\"chrome\",\"CPU\":474.4375,\"WS_MB\":277},{\"Name\":\"explorer\",\"CPU\":470.828125,\"WS_MB\":242}]",
+ "note": "Recorded only. No program was stopped; the user closes heavy programs themselves.",
+ "all_ok": true
+}

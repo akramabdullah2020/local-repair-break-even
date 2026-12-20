@@ -1,0 +1,623 @@
+diff --git a/run_closed_loop.py b/run_closed_loop.py
+index 66d1ae2..c7c4295 100644
+--- a/run_closed_loop.py
++++ b/run_closed_loop.py
+@@ -6,6 +6,14 @@
+   python run_closed_loop.py --seeds 3 4 --sample-mod-seed 4 --workers 1 --mode timing --out results/v3_resources/timing
+   python run_closed_loop.py --seeds 3 --sample-mod 4 3 --workers 1 --mode memory --out results/v3_resources/memory
+ 
++Phase C+ (defaults keep v3 behaviour: fixed policy order, one repetition, v3 scenarios):
++  python run_closed_loop.py --manifest results/cplus/e1_manifest_episodes.csv --groups G P N \
++      --policies <v3 POLICIES + MF_OBS_DSTAR MF_OBS_FAM_DSTAR MF_CELL_DSTAR> --choices-e2 results/cplus/choices_e2.json \
++      --order-seed 20261219 --predictor results/v3_events/predictor.pkl --choices results/v3_events/choices.json --out ...
++  --order-seed S  random policy order per episode from (S, episode index); the order is recorded (order_pos)
++  --reps N        run every policy N times per episode (timing repetitions; rep is recorded; not new episodes)
++  --order-per-rep a fresh random order per repetition from (order seed, episode index, rep) (D-8 deviation)
++
+ Every episode is built once (same scenario as run_events.py with --map-split) and run with every policy.
+ Outputs: episodes.csv (one row per episode x policy), events.csv (one row per blocking event x policy:
+ action, edges, ms), metadata.json.
+@@ -26,6 +34,10 @@ _ST = {}
+ def _init(predictor_path, opts):
+   import pickle
+   _ST['opts'] = opts
++  _ST['mf'] = None
++  if opts.get('choices_e2'):
++    with open(opts['choices_e2'], encoding='utf-8') as f:
++      _ST['mf'] = json.load(f)
+   _ST['pred'] = None
+   if predictor_path:
+     with open(predictor_path, 'rb') as f:
+@@ -35,37 +47,66 @@ def _init(predictor_path, opts):
+     tracemalloc.start()
+ 
+ 
++def policy_order(policies, order_seed, idx, rep=0):
++  """Fixed v3 order when order_seed is None; else a permutation from (order_seed, episode index).
++  rep > 0 (only with --order-per-rep, D-8 deviation): a fresh permutation from (order_seed, episode index, rep);
++  rep 0 keeps the (order_seed, episode index) permutation, so default runs are unchanged."""
++  if order_seed is None:
++    return list(policies)
++  import numpy as np
++  rng = np.random.default_rng([int(order_seed), int(idx)] + ([int(rep)] if rep else []))
++  return [policies[i] for i in rng.permutation(len(policies))]
++
++
++def mf_context(pol, cfg):
++  from src.closed_loop import MF_CONTEXT
++  fam = cfg.get('family', cfg['map_type'])
++  full = dict(size=int(cfg['size']), R=int(cfg['R']), family=fam, map_type=cfg['map_type'], blockage=cfg['blockage'])
++  return {k: full[k] for k in MF_CONTEXT[pol]}
++
++
+ def run_one(cfg):
+-  from src import scenarios_v2
+-  from src.closed_loop import run_policy, POLICIES, NEEDS_PREDICTOR
++  from src.closed_loop import run_policy, NEEDS_PREDICTOR, MF_POLICIES
+   o = _ST['opts']
+-  sc = scenarios_v2.build(cfg['map_type'], cfg['size'], cfg['density'], cfg['blockage'], cfg['seed'],
+-                          map_split=run_events.split_of(cfg['seed']))
++  sc = run_events.build_scenario(cfg, map_split_opt=True)
+   if sc is None:
+     return [dict(cfg, built=0)], []
+   gm, s, g, ev, info = sc
+-  key = dict(cfg, map_name=info['map_name'], split=run_events.split_of(cfg['seed']))
++  key = dict(cfg, map_name=info['map_name'], split=run_events.cfg_split(cfg))
+   eps, evs = [], []
+-  for pol in o['policies']:
++  order = policy_order(o['policies'], o.get('order_seed'), cfg.get('cfg_index', 0))
++  if o.get('order_per_rep'):
++    runs = [(pos, pol, rep) for rep in range(o.get('reps', 1))
++            for pos, pol in enumerate(policy_order(o['policies'], o.get('order_seed'), cfg.get('cfg_index', 0), rep))]
++  else:
++    runs = [(pos, pol, rep) for rep in range(o.get('reps', 1)) for pos, pol in enumerate(order)]
++  for pos, pol, rep in runs:
+     if pol in NEEDS_PREDICTOR and _ST['pred'] is None:
+       continue
++    if pol in MF_POLICIES and _ST.get('mf') is None:
++      continue
+     probe = None
+     if o['mode'] == 'memory':
+       import tracemalloc
+       tracemalloc.reset_peak(); base = tracemalloc.get_traced_memory()[0]
+       probe = lambda: tracemalloc.get_traced_memory()[0] - base  # noqa: E731
+     t = time.perf_counter()
++    mfk = dict(mf_choices=_ST['mf'], mf_ctx=mf_context(pol, cfg)) if pol in MF_POLICIES else {}
+     out, rows = run_policy(pol, gm, s, g, ev, cfg['R'], predictor=_ST['pred'], budget_mult=o['budget_mult'],
+-                           mem_probe=probe)
++                           mem_probe=probe, **mfk)
+     if out is None:
+       continue
+     out['wall_s'] = time.perf_counter() - t
++    if o.get('order_seed') is not None or o.get('reps', 1) > 1:
++      out['order_pos'] = pos; out['rep'] = rep
+     if o['mode'] == 'memory':
+       out['mem_peak'] = tracemalloc.get_traced_memory()[1] - base
+     out.update(key, built=1)
+     eps.append(out)
+     for i, r in enumerate(rows):
+       r.update(key, policy=pol, event_idx=i)
++      if o.get('reps', 1) > 1:
++        r['rep'] = rep
+       evs.append(r)
+   return eps, evs
+ 
+@@ -106,6 +147,13 @@ def main():
+   ap.add_argument('--stratified-d3', action='store_true', help='D3 stratified sample (576 cells, seeds 3/4)')
+   ap.add_argument('--workers', type=int, default=max(1, (os.cpu_count() or 2) - 1))
+   ap.add_argument('--out', required=True)
++  ap.add_argument('--manifest', default=None, help='C+ E1 manifest CSV')
++  ap.add_argument('--groups', nargs='+', default=None)
++  ap.add_argument('--choices-e2', default=None, help='results/cplus/choices_e2.json (MF table policies)')
++  ap.add_argument('--order-seed', type=int, default=None)
++  ap.add_argument('--reps', type=int, default=1)
++  ap.add_argument('--order-per-rep', action='store_true',
++                  help='D-8: a fresh random policy order for every repetition (rep 0 = the --order-seed order)')
+   a = ap.parse_args()
+   bm = a.budget_mult
+   if bm is None and a.choices:
+@@ -115,7 +163,12 @@ def main():
+   cfgs = []
+   if a.stratified_d3:
+     cfgs = stratified_d3()
+-  for sd in ([] if a.stratified_d3 else a.seeds):
++  if a.manifest:
++    for i, c in enumerate(run_events.load_manifest(a.manifest, a.groups)):
++      if a.sample_mod and i % a.sample_mod[0] != a.sample_mod[1]:
++        continue
++      c['cfg_index'] = i; cfgs.append(c)
++  for sd in ([] if (a.stratified_d3 or a.manifest) else a.seeds):
+     for i, c in enumerate(run_events.configs([sd], a.families)):
+       if a.sample_mod and i % a.sample_mod[0] != a.sample_mod[1]:
+         continue
+@@ -123,7 +176,8 @@ def main():
+         continue
+       c['cfg_index'] = i; cfgs.append(c)
+   os.makedirs(a.out, exist_ok=True)
+-  opts = dict(mode=a.mode, policies=a.policies, budget_mult=bm)
++  opts = dict(mode=a.mode, policies=a.policies, budget_mult=bm, choices_e2=a.choices_e2, order_seed=a.order_seed,
++              reps=a.reps, order_per_rep=a.order_per_rep)
+   print(f'{len(cfgs)} episodes x {len(a.policies)} policies on {a.workers} workers -> {a.out}', flush=True)
+   t = time.time(); E, V = [], []
+   with Pool(a.workers, initializer=_init, initargs=(a.predictor, opts)) as pool:
+@@ -140,9 +194,12 @@ def main():
+               sample_mod=a.sample_mod, sample_mod_seed=a.sample_mod_seed, workers=a.workers, mode=a.mode,
+               predictor=a.predictor, budget_mult=bm, policies=a.policies, n_episodes=len(cfgs),
+               runtime_s=round(time.time() - t, 1), code_sha256=code_fingerprint(),
+-              protocol_sha256=run_events.protocol_fingerprint())
++              protocol_sha256=run_events.protocol_fingerprint(), manifest=a.manifest, groups=a.groups,
++              choices_e2=a.choices_e2, order_seed=a.order_seed, reps=a.reps, order_per_rep=a.order_per_rep)
+   with open(os.path.join(a.out, 'metadata.json'), 'w', encoding='utf-8') as f:
+     json.dump(meta, f, indent=2)
++  with open(os.path.join(a.out, 'fingerprints.json'), 'w', encoding='utf-8') as f:
++    json.dump(run_events.full_fingerprints([a.manifest, a.predictor, a.choices, a.choices_e2]), f, indent=1)
+   print(f'done in {meta["runtime_s"]} s')
+ 
+ 
+diff --git a/run_events.py b/run_events.py
+index a2618f3..a013764 100644
+--- a/run_events.py
++++ b/run_events.py
+@@ -14,6 +14,14 @@ v3 protocol (docs/v3_protocol.md):
+   --map-split  Moving AI maps drawn only from the maps of the episode's split (map-level grouped split)
+   --verify     also plan on a clone before every real fail/ufail shadow call (gate G2)
+   --sample-mod M R   keep configurations whose index within a seed satisfies index % M == R
++
++Phase C+ (docs/Phase_CPlus_Experimental_Protocol.md; defaults keep v3 behaviour unchanged):
++  python run_events.py --extended --manifest results/cplus/e1_manifest_episodes.csv --groups G P N S \
++      --predictor results/v3_events/predictor.pkl --eo-cap 6 --out results/cplus/e1_events
++  --manifest   frozen E1 episode list (split = 'external'; source file and seed per episode)
++  --eo-cap     cap of the episode oracle EOU (2^cap branches; v3: 6)
++Every run also writes full SHA-256 fingerprints (fingerprints.json): src/**/*.py, run and analysis files,
++manifest, choices, predictor, git HEAD and working-tree diff, pip freeze and hardware.
+ """
+ import argparse, itertools, json, os, platform, sys, time
+ from datetime import datetime, timezone
+@@ -63,25 +71,107 @@ def split_of(seed):
+   return 'train' if seed % 10 < 3 else 'eval'
+ 
+ 
+-def run_one(cfg):
++def build_scenario(cfg, map_split_opt=False):
++  """Scenario of a configuration. Manifest entries (C+ E1) carry 'map_file' (relative to data/movingai) for
++  Moving AI sources and an empty map_file for generated maps; v3 configurations carry none."""
+   from src import scenarios_v2
++  mf = cfg.get('map_file')
++  if isinstance(mf, str) and mf:
++    return scenarios_v2.build(cfg['map_type'], cfg['size'], cfg['density'], cfg['blockage'], cfg['seed'],
++                              map_file=os.path.join(BASE_DIR, 'data', 'movingai', mf))
++  if 'map_file' in cfg:                                  # manifest, generated family
++    return scenarios_v2.build(cfg['map_type'], cfg['size'], cfg['density'], cfg['blockage'], cfg['seed'])
++  return scenarios_v2.build(cfg['map_type'], cfg['size'], cfg['density'], cfg['blockage'], cfg['seed'],
++                            map_split=split_of(cfg['seed']) if map_split_opt else None)
++
++
++def cfg_split(cfg):
++  return cfg['split'] if 'split' in cfg else split_of(cfg['seed'])
++
++
++def run_one(cfg):
+   from src.event_eval import evaluate_episode
+   t = time.perf_counter()
+-  sc = scenarios_v2.build(cfg['map_type'], cfg['size'], cfg['density'], cfg['blockage'], cfg['seed'],
+-                          map_split=split_of(cfg['seed']) if _OPTS.get('map_split') else None)
++  sc = build_scenario(cfg, _OPTS.get('map_split'))
+   if sc is None:
+     return [], dict(cfg, built=0)
+   gm, s, g, ev, info = sc
++  kw = {'eo_cap': _OPTS['eo_cap']} if _OPTS.get('eo_cap') is not None else {}
+   rows, summ = evaluate_episode(gm, s, g, ev, cfg['R'], predictor=_PREDICTOR,
+-                                extended=_OPTS.get('extended', False), verify_clones=_OPTS.get('verify', False))
++                                extended=_OPTS.get('extended', False), verify_clones=_OPTS.get('verify', False), **kw)
+   key = dict(cfg, map_name=info['map_name'], ref_len=info['ref_len'], n_block_cells=info['n_block_cells'],
+-             split=split_of(cfg['seed']))
++             split=cfg_split(cfg))
+   for i, r in enumerate(rows):
+     r.update(key, event_idx=i)
+   summ.update(key, built=1, runtime_s=round(time.perf_counter() - t, 3))
+   return rows, summ
+ 
+ 
++def load_manifest(path, groups=None):
++  """C+ E1 manifest rows as configurations (split = 'external')."""
++  m = pd.read_csv(path, keep_default_na=False)
++  if groups:
++    m = m[m['group'].isin(groups)]
++  assert (m['split'] == 'external').all() and m['episode_key'].is_unique
++  cols = ['group', 'family', 'map_type', 'map_file', 'source_id', 'size', 'density', 'seed', 'R', 'blockage', 'split',
++          'map_sha256_grid', 'episode_key']
++  out = []
++  for r in m[cols].to_dict(orient='records'):
++    r['size'] = int(r['size']); r['R'] = int(r['R']); r['seed'] = int(r['seed']); r['density'] = float(r['density'])
++    out.append(r)
++  return out
++
++
++def _sha(p):
++  import hashlib
++  h = hashlib.sha256()
++  with open(p, 'rb') as f:
++    for b in iter(lambda: f.read(1 << 20), b''):
++      h.update(b)
++  return h.hexdigest()
++
++
++def full_fingerprints(extra=()):
++  """Full SHA-256 of code, run and analysis files and given inputs, git state, environment and hardware."""
++  import glob, subprocess
++  files = sorted(set(glob.glob('src/**/*.py', root_dir=BASE_DIR, recursive=True)
++                     + glob.glob('scripts/*.py', root_dir=BASE_DIR)
++                     + [f for f in ['run_events.py', 'run_closed_loop.py', 'run.py', 'analyze_v3.py', 'analyze_cplus.py']
++                        if os.path.exists(os.path.join(BASE_DIR, f))]))
++  fp = {f.replace('\\', '/'): _sha(os.path.join(BASE_DIR, f)) for f in files}
++  inputs = {}
++  for p in extra:
++    if p and os.path.exists(p):
++      inputs[os.path.relpath(p, BASE_DIR).replace('\\', '/')] = _sha(p)
++  def git(*a):
++    try:
++      return subprocess.run(['git', *a], cwd=BASE_DIR, capture_output=True, timeout=60).stdout
++    except Exception:
++      return b''
++  import hashlib
++  try:
++    freeze = subprocess.run([sys.executable, '-m', 'pip', 'freeze'], capture_output=True, timeout=120).stdout.decode()
++  except Exception:
++    freeze = ''
++  hw = dict(cpu=platform.processor(), cpu_count=os.cpu_count(), machine=platform.machine())
++  try:
++    import ctypes
++    class M(ctypes.Structure):
++      _fields_ = [('l', ctypes.c_ulong), ('load', ctypes.c_ulong), ('total', ctypes.c_ulonglong), ('a', ctypes.c_ulonglong),
++                  ('b', ctypes.c_ulonglong), ('c', ctypes.c_ulonglong), ('d', ctypes.c_ulonglong), ('e', ctypes.c_ulonglong),
++                  ('f', ctypes.c_ulonglong)]
++    s = M(); s.l = ctypes.sizeof(M)
++    if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(s)):
++      hw['ram_bytes'] = int(s.total)
++  except Exception:
++    pass
++  return dict(code_sha256=fp, inputs_sha256=inputs, git_head=git('rev-parse', 'HEAD').decode().strip(),
++              git_diff_sha256=hashlib.sha256(git('diff', '--binary', 'HEAD')).hexdigest(),
++              git_status=git('status', '--porcelain', '--untracked-files=no').decode().splitlines(),
++              python=platform.python_version(), executable=sys.executable, pip_freeze=freeze.splitlines(),
++              hardware=hw, platform=platform.platform())
++
++
+ def main():
+   ap = argparse.ArgumentParser()
+   ap.add_argument('--pilot', action='store_true', help='3 seeds (0,1,2) on all configurations')
+@@ -96,6 +186,9 @@ def main():
+   ap.add_argument('--map-split', action='store_true')
+   ap.add_argument('--verify', action='store_true')
+   ap.add_argument('--sample-mod', type=int, nargs=2, default=None, metavar=('M', 'R'))
++  ap.add_argument('--manifest', default=None, help='C+ E1 manifest CSV (split = external)')
++  ap.add_argument('--groups', nargs='+', default=None, help='manifest groups to run (G P N S)')
++  ap.add_argument('--eo-cap', type=int, default=None, help='EOU cap (2^cap branches); default as v3 (6)')
+   a = ap.parse_args()
+   seeds = a.seeds or ([0, 1, 2] if a.pilot else list(range(30)))
+   if a.split != 'all':
+@@ -103,11 +196,19 @@ def main():
+   out = a.out or os.path.join(BASE_DIR, 'results', 'v2_events', 'pilot' if a.pilot else 'full')
+   os.makedirs(out, exist_ok=True)
+   cfgs = []
+-  for sd in seeds:
+-    for i, c in enumerate(configs([sd], a.families)):
++  if a.manifest:
++    for i, c in enumerate(load_manifest(a.manifest, a.groups)):
+       if a.sample_mod is None or i % a.sample_mod[0] == a.sample_mod[1]:
+         c['cfg_index'] = i; cfgs.append(c)
++    seeds = sorted({c['seed'] for c in cfgs})
++  else:
++    for sd in seeds:
++      for i, c in enumerate(configs([sd], a.families)):
++        if a.sample_mod is None or i % a.sample_mod[0] == a.sample_mod[1]:
++          c['cfg_index'] = i; cfgs.append(c)
+   opts = dict(extended=a.extended, map_split=a.map_split, verify=a.verify)
++  if a.eo_cap is not None:
++    opts['eo_cap'] = a.eo_cap
+   print(f'{len(cfgs)} episodes on {a.workers} workers -> {out}', flush=True)
+   t = time.time(); rows, eps = [], []
+   with Pool(a.workers, initializer=_init_worker, initargs=(a.predictor, opts)) as pool:
+@@ -123,9 +224,13 @@ def main():
+               seeds=seeds, split=a.split, predictor=a.predictor, families=a.families, sizes=SIZES, densities=DENSITIES, radii=RADII,
+               blockages=BLOCKAGES, n_episodes=len(eps), n_events=len(rows),
+               runtime_s=round(time.time() - t, 1), code_sha256=code_fingerprint(),
+-              options=opts, sample_mod=a.sample_mod, protocol_sha256=protocol_fingerprint())
++              options=opts, sample_mod=a.sample_mod, protocol_sha256=protocol_fingerprint(),
++              manifest=a.manifest, groups=a.groups, workers=a.workers)
+   with open(os.path.join(out, 'metadata.json'), 'w', encoding='utf-8') as f:
+     json.dump(meta, f, indent=2)
++  fpp = full_fingerprints([a.manifest, a.predictor])
++  with open(os.path.join(out, 'fingerprints.json'), 'w', encoding='utf-8') as f:
++    json.dump(fpp, f, indent=1)
+   print(f'done: {len(eps)} episodes, {len(rows)} events, {meta["runtime_s"]} s')
+ 
+ 
+diff --git a/scripts/phase_cplus_e1_inventory.py b/scripts/phase_cplus_e1_inventory.py
+index eef0efa..d3ceb53 100644
+--- a/scripts/phase_cplus_e1_inventory.py
++++ b/scripts/phase_cplus_e1_inventory.py
+@@ -4,7 +4,7 @@ Reads every results table that has a map_name column (v2, v3, pilots, closed loo
+ map files, and reports per file: SHA-256 of the file, SHA-256 of the parsed occupancy grid (content hash),
+ whether the file name was ever used, and exact-duplicate grids. Street maps of the same city at 256/512/1024
+ are the same source at different resolutions and are flagged as NOT independent of each other.
+-Also lists the generated-map seeds already used. Writes results/v3_cplus_checks/e1_inventory.json.
++Also lists the generated-map seeds already used. The original planning run wrote results/v3_cplus_checks/e1_inventory.json;\nthe extended version (C+ decisions section 1) writes results/cplus/e1_inventory_full.json and leaves that file untouched.
+ Nothing is run, nothing is modified.
+ """
+ import glob
+@@ -22,6 +22,10 @@ sys.path.insert(0, BASE)
+ from src.movingai import load_map, FAMILIES  # noqa: E402
+ 
+ 
++def grid_sha(g):
++  return hashlib.sha256(np.ascontiguousarray(g, np.int8).tobytes() + str(g.shape).encode()).hexdigest()
++
++
+ def sha(path):
+   h = hashlib.sha256()
+   with open(path, 'rb') as f:
+@@ -29,63 +33,98 @@ def sha(path):
+   return h.hexdigest()
+ 
+ 
+-def main():
+-  used = {}; seeds = {}
+-  for p in glob.glob(os.path.join(BASE, 'results', '**', '*.csv'), recursive=True):
++def _rel(p):
++  return os.path.relpath(p, BASE).replace('\\', '/')
++
++
++def scan_tables():
++  """C+ extension (decisions section 1): every CSV under results/ (with or without map_name), every
++  metadata.json, unreadable files logged. Seeds are collected per map_type from any table with a seed column."""
++  used = {}; seeds = {}; unreadable = []; tables = []
++  for p in sorted(glob.glob(os.path.join(BASE, 'results', '**', '*.csv'), recursive=True)):
++    rel = _rel(p)
++    if rel.startswith('results/cplus/'):
++      continue                                    # C+ outputs are not prior use
+     try:
+-      cols = pd.read_csv(p, nrows=0).columns
+-    except Exception:
+-      continue
+-    if 'map_name' not in cols:
+-      continue
++      cols = list(pd.read_csv(p, nrows=0).columns)
++    except Exception as e:
++      unreadable.append(dict(file=rel, error=repr(e)[:200])); continue
+     use = [c for c in ['map_type', 'map_name', 'seed'] if c in cols]
+-    d = pd.read_csv(p, usecols=use)
+-    rel = os.path.relpath(p, BASE).replace('\\', '/')
+-    for n in d['map_name'].dropna().unique():
+-      used.setdefault(str(n), set()).add(rel)
+-    if 'seed' in d and 'map_type' in d:
+-      for mt in ['random', 'rooms']:
+-        s = d.loc[d['map_type'] == mt, 'seed'].dropna().unique()
+-        if len(s):
+-          seeds.setdefault(mt, set()).update(int(x) for x in s)
++    tables.append(dict(file=rel, has_map_name='map_name' in cols, has_seed='seed' in cols, has_map_type='map_type' in cols))
++    if not use:
++      continue
++    try:
++      d = pd.read_csv(p, usecols=use)
++    except Exception as e:
++      unreadable.append(dict(file=rel, error=repr(e)[:200])); continue
++    if 'map_name' in d:
++      for n in d['map_name'].dropna().unique():
++        used.setdefault(os.path.basename(str(n).replace('\\', '/')), set()).add(rel)
++    if 'seed' in d:
++      mts = d['map_type'] if 'map_type' in d else pd.Series(['<no map_type>'] * len(d))
++      for mt, s in d.groupby(mts)['seed']:
++        seeds.setdefault(str(mt), set()).update(int(x) for x in s.dropna().unique())
++  metas = []
++  for p in sorted(glob.glob(os.path.join(BASE, 'results', '**', 'metadata.json'), recursive=True)):
++    rel = _rel(p)
++    try:
++      m = json.load(open(p, encoding='utf-8'))
++    except Exception as e:
++      unreadable.append(dict(file=rel, error=repr(e)[:200])); continue
++    s = m.get('seeds')
++    metas.append(dict(file=rel, seeds=s, families=m.get('families'), split=m.get('split'),
++                      options=m.get('options')))
++    if isinstance(s, list):
++      seeds.setdefault('<metadata.json>', set()).update(int(x) for x in s)
++  return used, seeds, unreadable, tables, metas
++
++
++def main():
++  used, seeds, unreadable, tables, metas = scan_tables()
+   files = []
+-  for sub in ['maze', 'room', 'street']:
+-    for p in sorted(glob.glob(os.path.join(BASE, 'data', 'movingai', sub, '*.map'))):
+-      g = load_map(p).grid
+-      fam = None
++  for d in sorted(glob.glob(os.path.join(BASE, 'data', 'movingai', '*'))):
++    sub = os.path.basename(d)
++    if not os.path.isdir(d) or sub.startswith('_'):
++      continue
++    for p in sorted(glob.glob(os.path.join(d, '*.map'))):
+       b = os.path.basename(p)
++      try:
++        g = load_map(p).grid
++      except Exception as e:
++        unreadable.append(dict(file=_rel(p), error=repr(e)[:200])); continue
++      fam = None
+       for k, (s, pre) in FAMILIES.items():
+         if s == sub and ((pre and b.startswith(pre)) or (pre is None and b.endswith('_256.map'))):
+           fam = k
+       m = re.match(r'(.+)_(\d+)\.map$', b) if sub == 'street' else None
+-      files.append(dict(file=f'{sub}/{b}', family_in_study=fam,
++      files.append(dict(file=f'{sub}/{b}', folder=sub, family_in_study=fam,
+                         prefix=(m.group(1) if m else re.sub(r'[-_]\d+\.map$', '', b)),
+                         resolution=(int(m.group(2)) if m else None), shape=list(g.shape),
+-                        sha256_file=sha(p), sha256_grid=hashlib.sha256(np.ascontiguousarray(g, np.int8).tobytes()
+-                                                                        + str(g.shape).encode()).hexdigest(),
++                        sha256_file=sha(p), sha256_grid=grid_sha(g),
+                         used=b in used, used_in=sorted(used.get(b, []))))
+   df = pd.DataFrame(files)
+   dup = df[df.duplicated('sha256_grid', keep=False)]
++  grp = df['folder'] + ':' + np.where(df['resolution'].notna(), 'street_' + df['resolution'].astype('Int64').astype(str),
++                                       np.where(df['folder'].isin(['maze', 'room', 'street']), df['prefix'], df['folder']))
+   summ = {}
+-  for (sub_prefix), g in df.assign(grp=df['file'].str.split('/').str[0] + ':' +
+-                                   np.where(df['resolution'].notna(), 'street_' + df['resolution'].astype('Int64').astype(str),
+-                                            df['prefix'])).groupby('grp'):
+-    summ[sub_prefix] = dict(files=int(len(g)), used=int(g['used'].sum()), unused=int((~g['used']).sum()),
+-                            family_in_study=sorted(set(x for x in g['family_in_study'] if x)))
+-  street_cities_used = sorted(set(df.loc[(df['resolution'] == 256) & df['used'], 'prefix']))
++  for k, g in df.assign(grp=grp).groupby('grp'):
++    summ[k] = dict(files=int(len(g)), used=int(g['used'].sum()), unused=int((~g['used']).sum()),
++                   family_in_study=sorted(set(x for x in g['family_in_study'] if x)))
++  unknown_used = sorted(set(used) - set(os.path.basename(f) for f in df['file']) - {'random', 'rooms'})
+   out = dict(
+-    note='planning inventory only; E1 lists are NOT frozen here',
++    note='C+ inventory (extended per decisions section 1). Identity by name and by exact grid hash; geometric '
++         'near-duplicates are checked in scripts/build_e1_manifest.py. Not an independence certificate on its own.',
+     groups=summ, exact_duplicate_grids=dup[['file', 'sha256_grid']].to_dict(orient='records'),
+-    street_cities_used_at_256=street_cities_used,
+-    street_independence=('512/1024 street files are the same cities as the 256 files: same source, not '
+-                         'independent; excluded from E1 unless the city itself was never used'),
+-    generated_seeds_used={k: sorted(v) for k, v in seeds.items()},
++    used_names_without_local_file=unknown_used,
++    seeds_used_by_map_type={k: sorted(v) for k, v in seeds.items()},
++    unreadable=unreadable, tables_scanned=tables, metadata_scanned=metas,
+     files=df.to_dict(orient='records'))
+-  os.makedirs(os.path.join(BASE, 'results', 'v3_cplus_checks'), exist_ok=True)
+-  with open(os.path.join(BASE, 'results', 'v3_cplus_checks', 'e1_inventory.json'), 'w', encoding='utf-8') as f:
++  os.makedirs(os.path.join(BASE, 'results', 'cplus'), exist_ok=True)
++  with open(os.path.join(BASE, 'results', 'cplus', 'e1_inventory_full.json'), 'w', encoding='utf-8') as f:
+     json.dump(out, f, indent=1)
+-  print(json.dumps(dict(groups=summ, n_dup=len(dup), seeds={k: [min(v), max(v), len(v)] for k, v in seeds.items()},
+-                        street_cities_used=len(street_cities_used)), indent=1))
++  print(json.dumps(dict(groups=summ, n_dup=len(dup), unreadable=len(unreadable), tables=len(tables), metas=len(metas),
++                        unknown_used=unknown_used,
++                        seeds={k: [min(v), max(v), len(v)] for k, v in seeds.items() if v}), indent=1))
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/src/closed_loop.py b/src/closed_loop.py
+index 1c8a100..1e0edd5 100644
+--- a/src/closed_loop.py
++++ b/src/closed_loop.py
+@@ -21,6 +21,15 @@ from src.validation import check_move, check_path
+ POLICIES = ['G_ASTAR', 'G_DSTAR', 'AR_DSTAR', 'ARU_DSTAR', 'ORACLE_DSTAR', 'ORACLE_U_DSTAR', 'PRED_DSTAR',
+             'PREDTAU_DSTAR', 'PREDGEN_DSTAR', 'K_DSTAR', 'A_DSTAR', 'OCU_DSTAR']
+ NEEDS_PREDICTOR = {'PRED_DSTAR', 'PREDTAU_DSTAR', 'PREDGEN_DSTAR'}
++# Phase C+ E2 table policies (scripts/fit_cplus.py): one decision per episode, repair-first (as AR_DSTAR) or D* Lite
++# at every event (as G_DSTAR). The runner passes only the context each rule may use (MF_CONTEXT).
++MF_POLICIES = ['MF_OBS_DSTAR', 'MF_OBS_FAM_DSTAR', 'MF_CELL_DSTAR']
++MF_CONTEXT = {'MF_OBS_DSTAR': ('size', 'R'), 'MF_OBS_FAM_DSTAR': ('size', 'R', 'family'),
++              'MF_CELL_DSTAR': ('size', 'R', 'map_type', 'blockage')}
++OPERATIONAL = ['G_ASTAR', 'G_DSTAR', 'AR_DSTAR', 'ARU_DSTAR', 'PRED_DSTAR', 'PREDTAU_DSTAR', 'PREDGEN_DSTAR',
++               'K_DSTAR', 'A_DSTAR', 'MF_OBS_DSTAR']
++REFERENCES = ['ORACLE_DSTAR', 'ORACLE_U_DSTAR', 'OCU_DSTAR', 'MF_CELL_DSTAR']
++SENSITIVITY = ['MF_OBS_FAM_DSTAR']
+ 
+ 
+ def _features(rp, path, changed, known, pos, R, goal):
+@@ -37,10 +46,18 @@ def _features(rp, path, changed, known, pos, R, goal):
+ 
+ 
+ def run_policy(policy, true_map, start, goal, events, R, predictor=None, budget_mult=4,
+-               adapt_scales=(1, 2, 4), max_steps=None, record_events=True, mem_probe=None):
++               adapt_scales=(1, 2, 4), max_steps=None, record_events=True, mem_probe=None, mf_choices=None,
++               mf_ctx=None):
+   """mem_probe: optional callable invoked once just before returning, while the planners (and the D* Lite
+-  state retained for the whole episode) are still alive; its return value is stored as 'mem_end'."""
++  state retained for the whole episode) are still alive; its return value is stored as 'mem_end'.
++  mf_choices / mf_ctx: C+ table policies only (choices_e2.json and the allowed context, see MF_CONTEXT)."""
+   pc = time.perf_counter
++  mf_attempt = None; mf_ms = 0.0
++  if policy in MF_POLICIES:
++    from src.mf_rules import decide
++    allowed = MF_CONTEXT[policy]
++    assert set(mf_ctx) == set(allowed), f'{policy} may only use {allowed}, got {sorted(mf_ctx)}'
++    t_mf = pc(); mf_attempt = bool(decide(mf_choices, policy, mf_ctx)); mf_ms = (pc() - t_mf) * 1000.0
+   true_map = true_map.clone()
+   events = [dict(e) for e in events]
+   known = true_map.clone()
+@@ -102,7 +119,7 @@ def run_policy(policy, true_map, start, goal, events, R, predictor=None, budget_
+         newp = None
+         if policy == 'G_ASTAR':
+           newp, n, _ = astar.plan(known, pos, goal); other_edges += 8 * n; action = 'astar'
+-        elif policy == 'G_DSTAR':
++        elif policy == 'G_DSTAR' or mf_attempt is False:
+           newp = d_plan(); action = 'dstar'
+         else:
+           tag, kw, charge_fail, attempt = 'B', {}, True, True
+@@ -168,8 +185,10 @@ def run_policy(policy, true_map, start, goal, events, R, predictor=None, budget_
+   out = dict(policy=policy, success=success, collision=collision, incomplete=int(not success and not collision),
+              steps=step, waits=waits, path_len=plen, n_events=n_events, n_dstar_calls=n_dcalls, reinit=reinit,
+              n_repair_ok=n_repair_ok, dstar_edges=d_total, other_edges=other_edges,
+-             total_edges=d_total + other_edges, total_ms=total_ms,
++             total_edges=d_total + other_edges, total_ms=total_ms + mf_ms,
+              event_ms_max=max(ms) if ms else float('nan'))
+   if mem_probe:
+     out['mem_end'] = mem_end
++  if mf_attempt is not None:
++    out['mf_attempt'] = int(mf_attempt)
+   return out, ev_rows
+diff --git a/src/movingai.py b/src/movingai.py
+index 40fe2bb..062921f 100644
+--- a/src/movingai.py
++++ b/src/movingai.py
+@@ -39,6 +39,19 @@ def load_map(path):
+   return gm
+ 
+ 
++_CACHE = {}
++
++
++def load_map_cached(path):
++  """load_map with a per-process cache (C+ E1 manifest runs crop the same source file many times).
++  Returns a fresh GridMap each call so callers may modify it."""
++  if path not in _CACHE:
++    _CACHE[path] = load_map(path).grid
++  g = _CACHE[path]
++  gm = GridMap(g.shape[1], g.shape[0]); gm.grid = g.copy()
++  return gm
++
++
+ def family_files(family):
+   sub, prefix = FAMILIES[family]
+   d = os.path.join(MAP_DIR, sub)
+diff --git a/src/scenarios_v2.py b/src/scenarios_v2.py
+index 53aa33b..f584e40 100644
+--- a/src/scenarios_v2.py
++++ b/src/scenarios_v2.py
+@@ -12,6 +12,7 @@ Blockages : 'point'   one cell on the path
+                       shortened from its ends only if needed to keep the goal reachable
+             'multi'   three 3-cell walls at different points of the path
+ """
++import os
+ import numpy as np
+ from src.environment import GridMap
+ from src.planners.a_star import AStarPlanner, octile_distance
+@@ -49,7 +50,9 @@ def _rooms_map(size, density, rng):
+   return gm
+ 
+ 
+-def _base_map(map_type, size, density, rng, map_split=None):
++def _base_map(map_type, size, density, rng, map_split=None, map_file=None):
++  if map_file is not None:              # C+ E1 manifest: a fixed source file, cropped with the scenario rng
++    return movingai.crop(movingai.load_map_cached(map_file), size, rng), os.path.basename(map_file)
+   if map_type == 'random':
+     return _random_map(size, density, rng), 'random'
+   if map_type == 'rooms':
+@@ -124,12 +127,13 @@ def _make_solvable(gm, start, goal, cells, placed):
+ 
+ 
+ # ---------------------------------------------------------------- public API
+-def build(map_type, size, density, blockage, seed, max_tries=20, map_split=None):
++def build(map_type, size, density, blockage, seed, max_tries=20, map_split=None, map_file=None):
+   """Returns (true_map, start, goal, events, info) or None if no valid scenario was found.
+-  map_split: None (v2: any Moving AI map) or 'train'/'eval' (v3: only maps of that split)."""
++  map_split: None (v2: any Moving AI map) or 'train'/'eval' (v3: only maps of that split).
++  map_file: C+ E1 only; crop this source file instead of drawing a map (default None = v3 behaviour)."""
+   rng = np.random.RandomState(seed)
+   for _ in range(max_tries):
+-    gm, map_name = _base_map(map_type, size, density, rng, map_split)
++    gm, map_name = _base_map(map_type, size, density, rng, map_split, map_file)
+     sg = _pick_start_goal(gm, rng)
+     if sg is None:
+       continue

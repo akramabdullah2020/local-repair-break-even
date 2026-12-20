@@ -1,0 +1,122 @@
+{
+ "created_utc": "2026-12-20T00:36:43+00:00",
+ "status": "FROZEN before any D-8 measurement. Measurement requires a separate explicit approval.",
+ "python": "3.11.7",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "git": {
+  "HEAD": "165d1d62a635de50316c6f57a3aafd4b7fcf56eb",
+  "diff_HEAD_sha256": "b0e70c52a92d0f90430e549baaaceeb5f600681fbf47204dcb1360e11d00991d",
+  "diff_note": "differs from the E1 freeze (d108fc5b...) only by the --order-per-rep change in run_closed_loop.py; patch saved as results/cplus/d8/git_diff_HEAD_d8.patch"
+ },
+ "pinned_sha256": {
+  "src/__init__.py": "bedf9eca4b3b628578e34c0004260d41c59c9288e8a7b60e8a2f0ebc1ddf823d",
+  "src/closed_loop.py": "8e0fef4f1922ccedf3c41b67bfaa0556410dac5416db401d2baee1d322806441",
+  "src/environment.py": "6619a616b010d45191a02917ed7bc2203077cf570c73decaa6debf723eacdc82",
+  "src/event_eval.py": "f11126e9a1b34e4b419fa8ff7965bed7f3b24d2473b3764927f9d71f5db525f2",
+  "src/mf_rules.py": "d995c7244b46942f07ebba54fe1095d37817c254a13b810e496a798e2cdde6a6",
+  "src/movingai.py": "0ecfa7afeb5f05369538089c08986e4a917a288209ac17822390c8baa80e2773",
+  "src/planners/__init__.py": "8a323e6dc011a57bfb3428f00435fd896d742aba64ef34ef766d25cc3a0916f5",
+  "src/planners/a_star.py": "6d9ccab2787ddc2fabe146f4df8ef0a61791e00f6dbb1b22056d3a6c758cf2d7",
+  "src/planners/d_star_lite.py": "d95f3c969fb0f0952b2cc324a04ba7b84fb1aeecdb91513b30e6dba010ba7a5c",
+  "src/planners/risk_adaptive_planner.py": "5e741ca16bcfec974caf2189cad62310b22b8d97ab527f37dabeb6e14de63faa",
+  "src/policies.py": "71c5ad7a325239b183ec802094673f7efd6074817018780d2f5413f1749ec520",
+  "src/scenarios.py": "17adfbae42f89c4851095dca9bea0361de9032a217143599a9622779a641a285",
+  "src/scenarios_v2.py": "700a96482a9ee800ac8c5fb114bf647d12f219452257401c95191b3fbc698d5d",
+  "src/simulation.py": "97946588049c495e175caa6ba1a1fc5078f31ea36b648823c4ff563e04592fea",
+  "src/validation.py": "c58371d9c2c7c6a1932977f281507be9a21918719a3cb0f39b0bdaade3520863",
+  "run_closed_loop.py": "479b308d6c5cbc522159093b2b67f3fa6e62001fd1a0c2ff2b3f608b5455c247",
+  "run_events.py": "8e8861dd592731d81a354392f16180fe06ff00c5976c4ef92d1f9582e1edff57",
+  "run.py": "a1f5000f9954dd386738059aaa7758b9f44acfba1dc05f340e67c460c0f50043",
+  "scripts/cplus_d8_sample.py": "e12ce1a211c315bc17fdaae78e30ec05cab3301ffaa0af156a2d6965ca226046",
+  "scripts/cplus_d8_analyze.py": "bc8133cd6eb22b2f94058bfacc37bfce05297db8050fca1813c87c71efc2afb5",
+  "scripts/cplus_d8_preflight.py": "16add4a55e7b93053715ca78390a23e205d40b24c728c7dce2a0bcda88cc818f",
+  "results/cplus/d8/d8_sample.csv": "a501a4859c275f5c30c6ec51dc10c80efceb3abaf7a3db7cd8abc814445362b0",
+  "results/cplus/d8/d8_single.csv": "5c347c9862fb529e750cd7faaaacdb821257c7206b120b0437a1e277518efaad",
+  "results/cplus/d8/d8_reps.csv": "e23641bec58f2a7ad36afa582530841192620449e763c9fd162307df075f2255",
+  "results/cplus/d8/d8_sample_report.json": "bd0587375583dc9fe89020058ffec5b7096d34c682114101d9c6140ba9c0e373",
+  "results/v3_events/predictor.pkl": "546eb3cb0865756ac1b9cc8a881b795e2a5f961c48d324a66d5bd4120ee67996",
+  "results/v3_events/choices.json": "7762695e477166bc1c9e6e5f04361fcb86f124b505143099ff7abe8d983e7c16",
+  "results/cplus/choices_e2.json": "c004fbfd021ce097a351d275b1f8939d3d42c34f9bdbf4c3839daf6333c8491a",
+  "results/cplus/e1_manifest_episodes.csv": "99bfaf772394696cb01a19293216948da488486bdb878028959c1ee23baa82ae",
+  "docs/protocol_frozen/Phase_CPlus_Protocol_v2_frozen_AR.md": "c305665da0bd52edb3f924ed19a63338c7a2089ff6c07caf67fb66ddb1281630"
+ },
+ "sample": {
+  "file": "results/cplus/d8/d8_sample.csv",
+  "n": 512,
+  "rule": "one episode per (family, size, R, blockage) over the 8 eligible families of G/P/N; the row with min sha256(episode_key|20261219); no cost or outcome used",
+  "balance": {
+   "per_family": 64,
+   "per_size": 128,
+   "per_R": 128,
+   "per_blockage": 128,
+   "G": 128,
+   "P": 192,
+   "N": 192
+  },
+  "deviation": "576 -> 512 (frozen text said 9 families; E1 has 8 eligible families in G/P/N; S excluded)"
+ },
+ "repetitions": {
+  "file": "results/cplus/d8/d8_reps.csv",
+  "n": 128,
+  "reps": 3,
+  "design": "balanced: blockage index = (size index + R index + family index) % 4 (cell indices only)",
+  "balance": {
+   "per_family": 16,
+   "per_size": 32,
+   "per_R": 32,
+   "per_blockage": 32,
+   "G": 32,
+   "P": 48,
+   "N": 48
+  },
+  "deviation": "replaces the frozen rule index % 4 == 0, which is unbalanced on the manifest order and fully aliased with blockage=point on the d8 order",
+  "order": "--order-per-rep: rep 0 uses the (order seed, cfg_index) permutation, reps 1-2 use (order seed, cfg_index, rep); cfg_index = row position in the CSV given to --manifest"
+ },
+ "commands": {
+  "preflight_timing": "python scripts/cplus_d8_preflight.py --stage timing",
+  "timing_single": "python run_closed_loop.py --manifest results/cplus/d8/d8_single.csv --policies G_ASTAR G_DSTAR AR_DSTAR ARU_DSTAR ORACLE_DSTAR ORACLE_U_DSTAR PRED_DSTAR PREDTAU_DSTAR PREDGEN_DSTAR K_DSTAR A_DSTAR OCU_DSTAR MF_OBS_DSTAR MF_OBS_FAM_DSTAR MF_CELL_DSTAR --order-seed 20261219 --predictor results/v3_events/predictor.pkl --choices results/v3_events/choices.json --choices-e2 results/cplus/choices_e2.json --mode timing --workers 1 --out results/cplus/d8/timing_single",
+  "timing_reps": "python run_closed_loop.py --manifest results/cplus/d8/d8_reps.csv --policies G_ASTAR G_DSTAR AR_DSTAR ARU_DSTAR ORACLE_DSTAR ORACLE_U_DSTAR PRED_DSTAR PREDTAU_DSTAR PREDGEN_DSTAR K_DSTAR A_DSTAR OCU_DSTAR MF_OBS_DSTAR MF_OBS_FAM_DSTAR MF_CELL_DSTAR --order-seed 20261219 --predictor results/v3_events/predictor.pkl --choices results/v3_events/choices.json --choices-e2 results/cplus/choices_e2.json --mode timing --workers 1 --reps 3 --order-per-rep --out results/cplus/d8/timing_reps",
+  "preflight_memory": "python scripts/cplus_d8_preflight.py --stage memory",
+  "memory": "python run_closed_loop.py --manifest results/cplus/d8/d8_sample.csv --policies G_ASTAR G_DSTAR AR_DSTAR ARU_DSTAR ORACLE_DSTAR ORACLE_U_DSTAR PRED_DSTAR PREDTAU_DSTAR PREDGEN_DSTAR K_DSTAR A_DSTAR OCU_DSTAR MF_OBS_DSTAR MF_OBS_FAM_DSTAR MF_CELL_DSTAR --order-seed 20261219 --predictor results/v3_events/predictor.pkl --choices results/v3_events/choices.json --choices-e2 results/cplus/choices_e2.json --mode memory --workers 7 --out results/cplus/d8/memory",
+  "analysis": "python scripts/cplus_d8_analyze.py --root results/cplus/d8"
+ },
+ "timing_memory_separation": "timing runs (1 worker, no tracemalloc) and the memory run (7 workers, tracemalloc) are separate processes; wall_s from the memory run is never used",
+ "aggregation": "timing value per (episode, policy) = single run, or median of the 3 repetitions; repetitions are not independent episodes",
+ "H9b": {
+  "statistic": "sum ms PRED_DSTAR / sum ms MF_OBS_DSTAR per group G/P/N",
+  "ci": "95% percentile, family-stratified cluster bootstrap (cluster = source_id), B = 10,000, seeds 2026122001-3",
+  "margin": null,
+  "holm": false,
+  "decision": "none: estimate with CI only (no 1% margin, D-4)"
+ },
+ "weighting": {
+  "balanced_sample_family_share": {
+   "G": "2 families x 64 = 25%",
+   "P": "3 x 64 = 37.5%",
+   "N": "3 x 64 = 37.5%"
+  },
+  "e1_episode_share": {
+   "G": "3840/9472 = 40.5%",
+   "P": "1664/9472 = 17.6%",
+   "N": "3840/9472 = 40.5%",
+   "S": "128/9472 = 1.4% (not in D-8)"
+  },
+  "within_group": "balanced sample weights families equally inside each group (e.g. P: 64room 1/3, whereas in E1 64room is 384/1664 = 23%)",
+  "reporting": "primary H9b = balanced-sample ratio per group; a secondary descriptive ratio reweights families to their E1 episode share. No pooled G+P+N figure is presented as representative of E1."
+ },
+ "tracemalloc_limits": [
+  "counts only allocations made through Python memory allocators (Python objects, NumPy buffers allocated via the Python allocator domain)",
+  "excludes native memory allocated outside those allocators by C extensions or libraries, interpreter and module baseline, and fragmentation",
+  "objects created before the policy run (map, scenario, loaded predictor) are part of the baseline and not in the peak",
+  "peak = maximum traced memory during the policy run minus the traced level at its start (relative, not absolute process memory)",
+  "not RSS, not OS working set; tracing adds overhead, so it is measured in a separate run from timing",
+  "results are descriptive; no hypothesis on memory"
+ ],
+ "expected_duration": {
+  "timing": "60-90 min (384 + 128x3 = 768 episode passes x 15 policies, 1 worker)",
+  "memory": "45-90 min (512 x 15, 7 workers, tracemalloc)",
+  "setup_and_analysis": "~45 min",
+  "total": "~2.5-3.5 h",
+  "basis": "v3 D3: 1,775 s for 576 x 12 on 1 worker; E1 per-episode times; contention factor ~1.6"
+ }
+}

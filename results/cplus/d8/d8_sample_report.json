@@ -1,0 +1,233 @@
+{
+ "rule": "one episode per (family, size, R, blockage); min sha256(episode_key|20261219); no cost/outcome used",
+ "n": 512,
+ "balance_512": {
+  "family": {
+   "64room": 64,
+   "bg512": 64,
+   "dao": 64,
+   "maze512-2": 64,
+   "maze512-32": 64,
+   "random": 64,
+   "rooms": 64,
+   "wc3maps512": 64
+  },
+  "size": {
+   "50": 128,
+   "100": 128,
+   "150": 128,
+   "200": 128
+  },
+  "R": {
+   "3": 128,
+   "5": 128,
+   "8": 128,
+   "12": 128
+  },
+  "blockage": {
+   "barrier": 128,
+   "multi": 128,
+   "point": 128,
+   "wall": 128
+  },
+  "group": {
+   "G": 128,
+   "N": 192,
+   "P": 192
+  }
+ },
+ "balanced_512": true,
+ "sources": {
+  "G": {
+   "distinct_sources": 100,
+   "episodes_per_source_min": 1,
+   "episodes_per_source_max": 3,
+   "episodes_per_source_hist": {
+    "1": 76,
+    "2": 20,
+    "3": 4
+   },
+   "manifest_sources": 240
+  },
+  "P": {
+   "distinct_sources": 26,
+   "episodes_per_source_min": 2,
+   "episodes_per_source_max": 20,
+   "episodes_per_source_hist": {
+    "2": 2,
+    "4": 1,
+    "5": 7,
+    "7": 3,
+    "8": 4,
+    "9": 5,
+    "10": 2,
+    "11": 1,
+    "20": 1
+   },
+   "manifest_sources": 26
+  },
+  "N": {
+   "distinct_sources": 56,
+   "episodes_per_source_min": 1,
+   "episodes_per_source_max": 7,
+   "episodes_per_source_hist": {
+    "1": 6,
+    "2": 10,
+    "3": 16,
+    "4": 10,
+    "5": 8,
+    "6": 4,
+    "7": 2
+   },
+   "manifest_sources": 60
+  }
+ },
+ "G_density_and_seed": {
+  "density": {
+   "0.05": 40,
+   "0.15": 50,
+   "0.25": 38
+  },
+  "seed": {
+   "1000": 19,
+   "1001": 8,
+   "1002": 19,
+   "1003": 10,
+   "1004": 10,
+   "1005": 10,
+   "1006": 14,
+   "1007": 15,
+   "1008": 14,
+   "1009": 9
+  }
+ },
+ "frozen_rule_index_mod4": {
+  "on_d8_order": {
+   "counts": {
+    "family": {
+     "64room": 16,
+     "bg512": 16,
+     "dao": 16,
+     "maze512-2": 16,
+     "maze512-32": 16,
+     "random": 16,
+     "rooms": 16,
+     "wc3maps512": 16
+    },
+    "size": {
+     "50": 32,
+     "100": 32,
+     "150": 32,
+     "200": 32
+    },
+    "R": {
+     "3": 32,
+     "5": 32,
+     "8": 32,
+     "12": 32
+    },
+    "blockage": {
+     "point": 128
+    },
+    "group": {
+     "G": 32,
+     "N": 48,
+     "P": 48
+    }
+   },
+   "balanced": false
+  },
+  "on_manifest_order": {
+   "counts": {
+    "family": {
+     "64room": 16,
+     "bg512": 16,
+     "dao": 16,
+     "maze512-2": 16,
+     "maze512-32": 16,
+     "random": 16,
+     "rooms": 16,
+     "wc3maps512": 16
+    },
+    "size": {
+     "50": 32,
+     "100": 38,
+     "150": 29,
+     "200": 29
+    },
+    "R": {
+     "3": 31,
+     "5": 30,
+     "8": 31,
+     "12": 36
+    },
+    "blockage": {
+     "barrier": 30,
+     "multi": 32,
+     "point": 35,
+     "wall": 31
+    },
+    "group": {
+     "G": 32,
+     "N": 48,
+     "P": 48
+    }
+   },
+   "balanced": false
+  }
+ },
+ "rep_subset_design": "blockage index = (size index + R index + family index) % 4",
+ "rep_subset": {
+  "n": 128,
+  "counts": {
+   "family": {
+    "64room": 16,
+    "bg512": 16,
+    "dao": 16,
+    "maze512-2": 16,
+    "maze512-32": 16,
+    "random": 16,
+    "rooms": 16,
+    "wc3maps512": 16
+   },
+   "size": {
+    "50": 32,
+    "100": 32,
+    "150": 32,
+    "200": 32
+   },
+   "R": {
+    "3": 32,
+    "5": 32,
+    "8": 32,
+    "12": 32
+   },
+   "blockage": {
+    "barrier": 32,
+    "multi": 32,
+    "point": 32,
+    "wall": 32
+   },
+   "group": {
+    "G": 32,
+    "N": 48,
+    "P": 48
+   }
+  },
+  "balanced": true,
+  "size_x_R_pairs_per_family": 1,
+  "blockage_per_family_min": 4,
+  "blockage_per_family_max": 4,
+  "distinct_sources": {
+   "G": 31,
+   "P": 22,
+   "N": 35
+  }
+ },
+ "rep_subset_used": "balanced design",
+ "sha256": {
+  "d8_sample.csv": "a501a4859c275f5c30c6ec51dc10c80efceb3abaf7a3db7cd8abc814445362b0",
+  "d8_single.csv": "5c347c9862fb529e750cd7faaaacdb821257c7206b120b0437a1e277518efaad",
+  "d8_reps.csv": "e23641bec58f2a7ad36afa582530841192620449e763c9fd162307df075f2255"
+ }
+}
