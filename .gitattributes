@@ -1,0 +1,5 @@
+# Result files of v3 and Phase C+ are stored byte-for-byte (no line-ending
+# conversion), so their SHA-256 fingerprints in results/cplus/*sha256*.json
+# verify after checkout on any platform. Earlier v1/v2 files are unchanged.
+results/v3_*/** -text
+results/cplus/** -text
