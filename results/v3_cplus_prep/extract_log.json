@@ -1,0 +1,22 @@
+{
+ "bg512": {
+  "archive_sha256": "babe4274380df5a757913ed520b988375a80879aefb43acc875caa2b32d1ed71",
+  "extracted": 75,
+  "skipped": []
+ },
+ "wc3maps512": {
+  "archive_sha256": "12ef51dea736c0dedfd4fc0a04234751af27c7247cb4ae53e9d0ff467976c17a",
+  "extracted": 36,
+  "skipped": []
+ },
+ "da2": {
+  "archive_sha256": "76bcbbe7956bcdf6de579bfc1335bc0937365125305b2ada8ec4f20e4befe4e0",
+  "extracted": 67,
+  "skipped": []
+ },
+ "dao": {
+  "archive_sha256": "229393af31caaec732e5f4fd923940845ab056e94dadfb96b8afc24da472d3af",
+  "extracted": 156,
+  "skipped": []
+ }
+}

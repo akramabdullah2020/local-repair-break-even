@@ -1,0 +1,589 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_groups": 72,
+ "groups_one_grid_across_blockages": 72,
+ "groups_one_start_goal": 72,
+ "r_in_build_signature": false,
+ "rows": [
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 50,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 100,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 150,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "random",
+   "size": 200,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 50,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 100,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 150,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.05,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.05,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.05,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.15,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.15,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.15,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.25,
+   "seed": 0,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.25,
+   "seed": 1,
+   "n_grids": 1,
+   "n_startgoal": 1
+  },
+  {
+   "map_type": "rooms",
+   "size": 200,
+   "density": 0.25,
+   "seed": 2,
+   "n_grids": 1,
+   "n_startgoal": 1
+  }
+ ]
+}

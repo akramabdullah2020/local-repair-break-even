@@ -1,0 +1,408 @@
+{
+ "GE5": {
+  "per_policy": [
+   {
+    "policy": "ARU_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "G_ASTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   }
+  ],
+  "collisions": 0,
+  "min_success": 1.0,
+  "policy_order_is_permutation": true,
+  "mf_identity": {
+   "MF_OBS_DSTAR": {
+    "episodes": 312,
+    "mismatches": 0,
+    "share_repair": 0.0
+   },
+   "MF_OBS_FAM_DSTAR": {
+    "episodes": 312,
+    "mismatches": 0,
+    "share_repair": 0.08653846153846154
+   },
+   "MF_CELL_DSTAR": {
+    "episodes": 312,
+    "mismatches": 0,
+    "share_repair": 0.7884615384615384
+   }
+  },
+  "pass": true
+ },
+ "GE5b_supplementary_R5_R12": {
+  "per_policy": [
+   {
+    "policy": "ARU_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "G_ASTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "episodes": 312,
+    "success": 1.0,
+    "collisions": 0
+   }
+  ],
+  "collisions": 0,
+  "min_success": 1.0,
+  "policy_order_is_permutation": true,
+  "mf_identity": {
+   "MF_OBS_DSTAR": {
+    "episodes": 312,
+    "mismatches": 0,
+    "share_repair": 0.25
+   },
+   "MF_OBS_FAM_DSTAR": {
+    "episodes": 312,
+    "mismatches": 0,
+    "share_repair": 0.25961538461538464
+   },
+   "MF_CELL_DSTAR": {
+    "episodes": 312,
+    "mismatches": 0,
+    "share_repair": 0.8846153846153846
+   }
+  },
+  "pass": true
+ },
+ "MF_OBS_key_coverage_GE5_plus_GE5b": {
+  "keys": [
+   {
+    "key": "50|3",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "50|5",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "50|8",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "50|12",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "100|3",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "100|5",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "100|8",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "100|12",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "150|3",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "150|5",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "150|8",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "150|12",
+    "table_decision": "repair",
+    "compared_with": "AR_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "200|3",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "200|5",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "200|8",
+    "table_decision": "replan",
+    "compared_with": "G_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   },
+   {
+    "key": "200|12",
+    "table_decision": "repair",
+    "compared_with": "AR_DSTAR",
+    "episodes": 39,
+    "decision_mismatches": 0,
+    "run_mismatches": 0
+   }
+  ],
+  "keys_exercised": 16,
+  "keys_total": 16,
+  "repair_keys": [
+   "150|12",
+   "200|12"
+  ],
+  "repair_episodes": 78,
+  "pass_": true
+ },
+ "GE5_overall_pass": true,
+ "E2_exploratory_v3": {
+  "status": "EXPLORATORY (D-9): v3 held-out data already seen; not used to tune anything or to change E1 hypotheses",
+  "mf_identity_vs_v3_AR_G": {
+   "MF_OBS_DSTAR": {
+    "episodes": 4160,
+    "mismatches": 0,
+    "share_repair": 0.125
+   },
+   "MF_OBS_FAM_DSTAR": {
+    "episodes": 4160,
+    "mismatches": 0,
+    "share_repair": 0.17307692307692307
+   },
+   "MF_CELL_DSTAR": {
+    "episodes": 4160,
+    "mismatches": 0,
+    "share_repair": 0.5348557692307693
+   }
+  },
+  "closed_loop_PRED_over_MF_OBS": {
+   "ratio": 0.950467095112407,
+   "ci95": [
+    0.9385750960520384,
+    0.9627051060965165
+   ],
+   "n_clusters": 144,
+   "n_episodes": 4160
+  },
+  "success": {
+   "MF_CELL_DSTAR": 1.0,
+   "MF_OBS_DSTAR": 1.0,
+   "MF_OBS_FAM_DSTAR": 1.0
+  },
+  "collisions": 0
+ }
+}

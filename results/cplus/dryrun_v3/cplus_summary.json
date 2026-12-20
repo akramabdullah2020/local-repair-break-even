@@ -1,0 +1,616 @@
+{
+ "groups": {
+  "V3": {
+   "n_episodes": 17472,
+   "n_clusters": 559,
+   "gaps": {
+    "H1E": {
+     "g1": 0.06135510751271611,
+     "ci95": [
+      0.052079475023336874,
+      0.07098117929728331
+     ],
+     "denominator": "sum ARU_DSTAR",
+     "clusters": 559
+    },
+    "H2E_cap6": {
+     "g2": 0.058447902914590455,
+     "ci95": [
+      0.046940255886741666,
+      0.07001329150903579
+     ],
+     "episodes": 16728
+    }
+   },
+   "H8": {
+    "cap_run": {
+     "delta": 0.0022226445860124215,
+     "upper95": 0.0031690632592366063,
+     "ci90": [
+      0.0014451866670901377,
+      0.0031690632592366063
+     ],
+     "p": 9.999000099990002e-05,
+     "sens_p": {
+      "0.005": 9.999000099990002e-05,
+      "0.02": 9.999000099990002e-05
+     },
+     "episodes": 16728,
+     "episodes_delta_pos": 151,
+     "clusters": 559,
+     "clusters_delta_pos": 88,
+     "top10_share": 0.41982010573172873
+    },
+    "cap6_subset": {
+     "delta": 0.0022226445860124215,
+     "upper95": 0.0031770116995781107,
+     "ci90": [
+      0.0014482673275770766,
+      0.0031770116995781107
+     ],
+     "p": 9.999000099990002e-05,
+     "sens_p": {
+      "0.005": 9.999000099990002e-05,
+      "0.02": 9.999000099990002e-05
+     },
+     "episodes": 16728,
+     "episodes_delta_pos": 151,
+     "clusters": 559,
+     "clusters_delta_pos": 88,
+     "top10_share": 0.41982010573172873
+    },
+    "coverage": {
+     "episodes_with_events": 17472,
+     "covered": 16728,
+     "covered_share_episodes": 0.9574175824175825,
+     "covered_share_ARU_cost": 0.8127120801259115,
+     "uncovered": 744,
+     "uncovered_share_ARU_cost": 0.1872879198740886,
+     "bounds_full_sample": {
+      "EOU_saving_lower": 0.06316147761759494,
+      "EOU_saving_upper": 0.23478923663080276,
+      "note": "uncovered EOU in [0, OCU]; H8 is not generalised to uncovered episodes"
+     }
+    }
+   },
+   "H9": {
+    "paired": {
+     "ratio": 0.9540504612033588,
+     "ci95": [
+      0.9476258796790803,
+      0.959959367492583
+     ],
+     "upper95": 0.959013270725765,
+     "p": 9.999000099990002e-05,
+     "n_clusters": 559,
+     "n_episodes": 17472
+    },
+    "closed": {
+     "ratio": 0.950467095112407,
+     "ci95": [
+      0.9379930945028753,
+      0.9621956617300946
+     ],
+     "upper95": 0.9604807414959978,
+     "p": 9.999000099990002e-05,
+     "n_clusters": 144,
+     "n_episodes": 4160
+    },
+    "sensitivity_margin_0.005": {
+     "paired_p": 9.999000099990002e-05,
+     "closed_p": 9.999000099990002e-05
+    },
+    "sensitivity_margin_0.02": {
+     "paired_p": 9.999000099990002e-05,
+     "closed_p": 9.999000099990002e-05
+    },
+    "p_group": 9.999000099990002e-05,
+    "closed_available": true,
+    "worse_descriptive": false
+   },
+   "reporting": {
+    "paired_ratio_vs_G_DSTAR": {
+     "G_ASTAR": 5.36135154620723,
+     "G_DSTAR": 1.0,
+     "AR_DSTAR": 1.0601512572470062,
+     "ARU_DSTAR": 0.6600097025030395,
+     "PRED_DSTAR": 0.9457932434478731,
+     "PREDTAU_DSTAR": 0.943872378051991,
+     "PREDGEN_DSTAR": 0.9442530144033241,
+     "K16_DSTAR": 0.6982425668774126,
+     "A_DSTAR": 0.9083349145055786,
+     "MF_OBS_DSTAR": 0.9913450932720365,
+     "MF_OBS_FAM_DSTAR": 0.9746772476960887,
+     "MF_CELL_DSTAR": 0.9266788424895155,
+     "ORACLE_DSTAR": 0.8751675664213818,
+     "ORACLE_U_DSTAR": 0.6600097025030395,
+     "OCU_DSTAR": 0.6195147362465296
+    },
+    "closed_loop": [
+     {
+      "policy": "ARU_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 12899564,
+      "path_len": 771022.6353496002,
+      "ms": 60880.89799996669,
+      "edges_vs_G_DSTAR": 0.5454863223561848,
+      "path_vs_G_DSTAR": 1.0617740512619813,
+      "ms_vs_G_DSTAR": 0.3904540007226391,
+      "edges_all_success_subset_vs_G_DSTAR": 0.5454863223561848
+     },
+     {
+      "policy": "AR_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 26195762,
+      "path_len": 736691.3478690002,
+      "ms": 154501.77440031985,
+      "edges_vs_G_DSTAR": 1.1077451822943702,
+      "path_vs_G_DSTAR": 1.0144964895898936,
+      "ms_vs_G_DSTAR": 0.9908828206407946,
+      "edges_all_success_subset_vs_G_DSTAR": 1.1077451822943702
+     },
+     {
+      "policy": "A_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 20550636,
+      "path_len": 765580.1291518402,
+      "ms": 97704.15239936847,
+      "edges_vs_G_DSTAR": 0.8690286628075659,
+      "path_vs_G_DSTAR": 1.054279184587939,
+      "ms_vs_G_DSTAR": 0.6266165323574683,
+      "edges_all_success_subset_vs_G_DSTAR": 0.8690286628075659
+     },
+     {
+      "policy": "G_ASTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 124664192,
+      "path_len": 726205.3698072401,
+      "ms": 344969.6309002393,
+      "edges_vs_G_DSTAR": 5.271698456132727,
+      "path_vs_G_DSTAR": 1.0000562657914949,
+      "ms_vs_G_DSTAR": 2.2124307777602796,
+      "edges_all_success_subset_vs_G_DSTAR": 5.271698456132727
+     },
+     {
+      "policy": "G_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 23647823,
+      "path_len": 726164.5115862401,
+      "ms": 155923.35559961066,
+      "edges_vs_G_DSTAR": 1.0,
+      "path_vs_G_DSTAR": 1.0,
+      "ms_vs_G_DSTAR": 1.0,
+      "edges_all_success_subset_vs_G_DSTAR": 1.0
+     },
+     {
+      "policy": "K_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 13950128,
+      "path_len": 767438.0471149202,
+      "ms": 73049.79859980085,
+      "edges_vs_G_DSTAR": 0.5899117225293846,
+      "path_vs_G_DSTAR": 1.0568377204753807,
+      "ms_vs_G_DSTAR": 0.46849811767380445,
+      "edges_all_success_subset_vs_G_DSTAR": 0.5899117225293846
+     },
+     {
+      "policy": "MF_OBS_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 23632553,
+      "path_len": 729268.5199528001,
+      "ms": 152662.40979960276,
+      "edges_vs_G_DSTAR": 0.999354274598554,
+      "path_vs_G_DSTAR": 1.004274525010565,
+      "ms_vs_G_DSTAR": 0.979086226130346,
+      "edges_all_success_subset_vs_G_DSTAR": 0.999354274598554
+     },
+     {
+      "policy": "OCU_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 12121812,
+      "path_len": 759887.5943843202,
+      "ms": 374247.5904002713,
+      "edges_vs_G_DSTAR": 0.5125973752425329,
+      "path_vs_G_DSTAR": 1.0464400039660642,
+      "ms_vs_G_DSTAR": 2.4002022593798373,
+      "edges_all_success_subset_vs_G_DSTAR": 0.5125973752425329
+     },
+     {
+      "policy": "ORACLE_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 20688666,
+      "path_len": 736691.3478690002,
+      "ms": 154021.11279944802,
+      "edges_vs_G_DSTAR": 0.8748655637349789,
+      "path_vs_G_DSTAR": 1.0144964895898936,
+      "ms_vs_G_DSTAR": 0.9878001419809914,
+      "edges_all_success_subset_vs_G_DSTAR": 0.8748655637349789
+     },
+     {
+      "policy": "ORACLE_U_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 12899564,
+      "path_len": 771022.6353496002,
+      "ms": 60799.40639999404,
+      "edges_vs_G_DSTAR": 0.5454863223561848,
+      "path_vs_G_DSTAR": 1.0617740512619813,
+      "ms_vs_G_DSTAR": 0.389931361893714,
+      "edges_all_success_subset_vs_G_DSTAR": 0.5454863223561848
+     },
+     {
+      "policy": "PREDGEN_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 22384382,
+      "path_len": 732679.2175700401,
+      "ms": 161879.1587999658,
+      "edges_vs_G_DSTAR": 0.9465726295397255,
+      "path_vs_G_DSTAR": 1.008971391303011,
+      "ms_vs_G_DSTAR": 1.038196992217438,
+      "edges_all_success_subset_vs_G_DSTAR": 0.9465726295397255
+     },
+     {
+      "policy": "PREDTAU_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 22381858,
+      "path_len": 733637.0968617601,
+      "ms": 158618.49859968788,
+      "edges_vs_G_DSTAR": 0.9464658966704884,
+      "path_vs_G_DSTAR": 1.0102904853601242,
+      "ms_vs_G_DSTAR": 1.0172850500152009,
+      "edges_all_success_subset_vs_G_DSTAR": 0.9464658966704884
+     },
+     {
+      "policy": "PRED_DSTAR",
+      "episodes": 4160,
+      "success": 1.0,
+      "collisions": 0,
+      "incomplete": 0,
+      "edges": 22461964,
+      "path_len": 733624.0846685201,
+      "ms": 160556.34249946888,
+      "edges_vs_G_DSTAR": 0.9498533543658543,
+      "path_vs_G_DSTAR": 1.0102725662894008,
+      "ms_vs_G_DSTAR": 1.0297132323893483,
+      "edges_all_success_subset_vs_G_DSTAR": 0.9498533543658543
+     }
+    ],
+    "closed_loop_policies_below_99pct_success": [],
+    "episodes_all_policies_succeeded": 4160
+   },
+   "H6": {
+    "policies": [
+     "G_ASTAR",
+     "G_DSTAR",
+     "AR_DSTAR",
+     "ARU_DSTAR",
+     "PRED_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR",
+     "K16_DSTAR",
+     "A_DSTAR",
+     "MF_OBS_DSTAR"
+    ],
+    "kendall_tau_b": 0.9999999999999999,
+    "ci95": [
+     0.911111111111111,
+     0.9999999999999999
+    ],
+    "common_episodes": 4160,
+    "consistent": true,
+    "paired_ratio": {
+     "G_ASTAR": 5.258175584934437,
+     "G_DSTAR": 1.0,
+     "AR_DSTAR": 1.076083571221293,
+     "ARU_DSTAR": 0.6274812895214572,
+     "PRED_DSTAR": 0.9417770483671776,
+     "PREDTAU_DSTAR": 0.9392205541945889,
+     "PREDGEN_DSTAR": 0.9393883833066764,
+     "K16_DSTAR": 0.6660991520390879,
+     "A_DSTAR": 0.8967417363459059,
+     "MF_OBS_DSTAR": 0.9946222558527187
+    },
+    "closed_ratio": {
+     "G_ASTAR": 5.271698456132727,
+     "G_DSTAR": 1.0,
+     "AR_DSTAR": 1.1077451822943702,
+     "ARU_DSTAR": 0.5454863223561848,
+     "PRED_DSTAR": 0.9498533543658543,
+     "PREDTAU_DSTAR": 0.9464658966704884,
+     "PREDGEN_DSTAR": 0.9465726295397255,
+     "K16_DSTAR": 0.5899117225293846,
+     "A_DSTAR": 0.8690286628075659,
+     "MF_OBS_DSTAR": 0.999354274598554
+    }
+   },
+   "secondary": [
+    {
+     "family": "F3",
+     "group": "V3",
+     "test": "K16_DSTAR/G_DSTAR",
+     "ratio": 0.6982425668774126,
+     "ci95": [
+      0.665957927670924,
+      0.7288188270907661
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F4",
+     "group": "V3",
+     "test": "K_DSTAR/G_DSTAR (closed loop)",
+     "ratio": 0.5899117225293846,
+     "ci95": [
+      0.5321413673374288,
+      0.6445970746125886
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F3",
+     "group": "V3",
+     "test": "K16_DSTAR/AR_DSTAR",
+     "ratio": 0.6586254198203795,
+     "ci95": [
+      0.6295086523486163,
+      0.6878077070992996
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F4",
+     "group": "V3",
+     "test": "K_DSTAR/AR_DSTAR (closed loop)",
+     "ratio": 0.5325337739745841,
+     "ci95": [
+      0.47891174232445327,
+      0.5809029659134491
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F3",
+     "group": "V3",
+     "test": "A_DSTAR/G_DSTAR",
+     "ratio": 0.9083349145055786,
+     "ci95": [
+      0.8809397400037909,
+      0.9337640416363356
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F4",
+     "group": "V3",
+     "test": "A_DSTAR/G_DSTAR (closed loop)",
+     "ratio": 0.8690286628075659,
+     "ci95": [
+      0.8156193683297223,
+      0.9194366018586444
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F3",
+     "group": "V3",
+     "test": "A_DSTAR/AR_DSTAR",
+     "ratio": 0.8567974695085837,
+     "ci95": [
+      0.8372208565301752,
+      0.8759598164731576
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    },
+    {
+     "family": "F4",
+     "group": "V3",
+     "test": "A_DSTAR/AR_DSTAR (closed loop)",
+     "ratio": 0.7845023175886237,
+     "ci95": [
+      0.7467143277358881,
+      0.8221225112148293
+     ],
+     "p": 9.999000099990002e-05,
+     "p_holm": 0.00039996000399960006
+    }
+   ]
+  }
+ },
+ "families_holm": {
+  "F1_H9": [
+   {
+    "group": "V3",
+    "p": 9.999000099990002e-05,
+    "p_holm": 9.999000099990002e-05,
+    "adds_value": true
+   }
+  ],
+  "F2_H8": [
+   {
+    "group": "V3",
+    "p": 9.999000099990002e-05,
+    "p_holm": 9.999000099990002e-05,
+    "below_margin": true,
+    "verdict": "Delta below 1% on covered episodes"
+   }
+  ],
+  "F3": [
+   {
+    "family": "F3",
+    "group": "V3",
+    "test": "K16_DSTAR/G_DSTAR",
+    "ratio": 0.6982425668774126,
+    "ci95": [
+     0.665957927670924,
+     0.7288188270907661
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   },
+   {
+    "family": "F3",
+    "group": "V3",
+    "test": "K16_DSTAR/AR_DSTAR",
+    "ratio": 0.6586254198203795,
+    "ci95": [
+     0.6295086523486163,
+     0.6878077070992996
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   },
+   {
+    "family": "F3",
+    "group": "V3",
+    "test": "A_DSTAR/G_DSTAR",
+    "ratio": 0.9083349145055786,
+    "ci95": [
+     0.8809397400037909,
+     0.9337640416363356
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   },
+   {
+    "family": "F3",
+    "group": "V3",
+    "test": "A_DSTAR/AR_DSTAR",
+    "ratio": 0.8567974695085837,
+    "ci95": [
+     0.8372208565301752,
+     0.8759598164731576
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   }
+  ],
+  "F4": [
+   {
+    "family": "F4",
+    "group": "V3",
+    "test": "K_DSTAR/G_DSTAR (closed loop)",
+    "ratio": 0.5899117225293846,
+    "ci95": [
+     0.5321413673374288,
+     0.6445970746125886
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   },
+   {
+    "family": "F4",
+    "group": "V3",
+    "test": "K_DSTAR/AR_DSTAR (closed loop)",
+    "ratio": 0.5325337739745841,
+    "ci95": [
+     0.47891174232445327,
+     0.5809029659134491
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   },
+   {
+    "family": "F4",
+    "group": "V3",
+    "test": "A_DSTAR/G_DSTAR (closed loop)",
+    "ratio": 0.8690286628075659,
+    "ci95": [
+     0.8156193683297223,
+     0.9194366018586444
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   },
+   {
+    "family": "F4",
+    "group": "V3",
+    "test": "A_DSTAR/AR_DSTAR (closed loop)",
+    "ratio": 0.7845023175886237,
+    "ci95": [
+     0.7467143277358881,
+     0.8221225112148293
+    ],
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006
+   }
+  ]
+ },
+ "status": "DRY RUN on v3 held-out data (exploratory; already seen). MF closed loop derived from AR/G rows.",
+ "reproduction_targets": {
+  "OCU_gap_v3": 0.06135510751271614,
+  "MF_OBS_share_repair": 0.125
+ },
+ "joins": [
+  {
+   "join": "episodes+meta",
+   "rows_before": 17472,
+   "rows_after": 17472
+  },
+  {
+   "join": "event-episodes x episodes.csv",
+   "rows_before": 17472,
+   "rows_after": 17472
+  },
+  {
+   "join": "closed x paired keys V3",
+   "rows_before": 4160,
+   "rows_after": 4160
+  }
+ ],
+ "seeds": {
+  "h9_paired": 2026121901,
+  "h9_closed": 2026121902,
+  "h8": 2026121903,
+  "desc": 2026121910,
+  "v3diff": 2026121920,
+  "f3": 2026121930,
+  "f4": 2026121940,
+  "tau": 2026121950
+ },
+ "B": {
+  "test": 10000,
+  "descriptive": 2000
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "zip_prefix": "akramabdullah2020-local-repair-break-even-9e9147c/",
+ "files_zip": 83,
+ "files_tag": 83,
+ "identical": 83,
+ "different": [],
+ "only_in_zip": [],
+ "only_in_tag": [],
+ "main_tex": {
+  "zip": "03ebbdfac1ce62d1bb7808e0c27425774b96f60b",
+  "tag": "03ebbdfac1ce62d1bb7808e0c27425774b96f60b"
+ },
+ "record": "10.5281/zenodo.24428970",
+ "file": "akramabdullah2020/local-repair-break-even-v1.0.0.zip",
+ "size_bytes": 12745948,
+ "md5_published": "ebba606e4deddffd193a27ad9314869f",
+ "md5_computed": "ebba606e4deddffd193a27ad9314869f",
+ "sha256": "f318a87059acf630712fbcb2a180b0b2013853297a2ef36342ecc17fa049d061",
+ "tag": "v1.0.0",
+ "tag_commit": "9e9147c2d5f5fd0a2521dee25b254486b4d1b41f",
+ "method": "downloaded read-only to an isolated scratch folder; never extracted; git blob SHA-1 of every member compared with git ls-tree -r v1.0.0",
+ "verified_utc": "2026-12-19"
+}

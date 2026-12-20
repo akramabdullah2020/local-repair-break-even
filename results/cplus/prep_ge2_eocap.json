@@ -1,0 +1,43 @@
+{
+ "GE2_events": {
+  "equal": true,
+  "columns_compared": 77,
+  "mismatched_columns": [],
+  "rows": 7022
+ },
+ "GE2_episodes": {
+  "equal": true,
+  "columns_compared": 32,
+  "mismatched_columns": [],
+  "rows": 2496
+ },
+ "GE2_pass": true,
+ "T6_s": 1825.7,
+ "cap8_vs_cap6_events": {
+  "equal": true,
+  "columns_compared": 77,
+  "mismatched_columns": [],
+  "rows": 7022
+ },
+ "cap8_vs_cap6_episodes_non_EOU": {
+  "equal": true,
+  "columns_compared": 29,
+  "mismatched_columns": [],
+  "rows": 2496
+ },
+ "cap6_subset_exact": {
+  "coverage_equal": true,
+  "eou_equal_on_subset": true,
+  "covered_cap6": 2373,
+  "covered_cap8": 2400,
+  "episodes_with_events": 2496
+ },
+ "T8_s": 1729.7,
+ "ratio_T8_T6": 0.9474174289313688,
+ "eo_cap_chosen": 8,
+ "same_resources": {
+  "workers_6": 7,
+  "workers_8": 7,
+  "note": "both runs: same machine, 7 workers, run back to back with no other script of mine"
+ }
+}

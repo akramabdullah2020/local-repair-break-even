@@ -1,0 +1,21 @@
+{
+ "status": "EXPLORATORY: v3 held-out data already seen; precision planning only (addendum for P = 26)",
+ "H9_P_26_proxy": {
+  "median_half_width_90": 0.013173954871998933,
+  "share_upper_below_margin": 1.0,
+  "median_estimate": 0.9568542657377528,
+  "n_clusters": 26
+ },
+ "H8_P_26_proxy": {
+  "median_half_width_90": 0.0003643896187803544,
+  "share_upper_below_margin": 1.0,
+  "median_estimate": 0.0006684853165602885,
+  "n_clusters": 26
+ },
+ "H1_ratio_OCU_over_ARU_P_26_proxy": {
+  "median_half_width_90": 0.02237247990506297,
+  "share_upper_below_margin": 1.0,
+  "median_estimate": 0.929943405382543,
+  "n_clusters": 26
+ }
+}

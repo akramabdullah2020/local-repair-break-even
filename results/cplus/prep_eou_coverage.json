@@ -1,0 +1,33 @@
+{
+ "source": "results/cplus/prep_cap8 (v3 training seeds 0-2; cap 8 run; cap-6 subset exact)",
+ "episodes_with_events": 2496,
+ "wall_time_s": {
+  "cap6": 1825.7,
+  "cap8": 1729.7,
+  "ratio_T8_T6": 0.9474174289313688
+ },
+ "cap6": {
+  "covered_episodes": 2373,
+  "covered_share_episodes": 0.9507211538461539,
+  "uncovered_episodes": 123,
+  "covered_share_ARU_DSTAR_cost": 0.7847178176340895,
+  "covered_share_OCU_DSTAR_cost": 0.7950201381652962,
+  "covered_share_G_DSTAR_cost": 0.7512829468378776,
+  "EOU_edges_on_covered": 7067554.0,
+  "EOU_edges_over_OCU_edges_on_covered": 0.9975141023493166,
+  "EOU_branches_max": 64,
+  "EOU_branches_mean": 3.330804888327012
+ },
+ "cap8": {
+  "covered_episodes": 2400,
+  "covered_share_episodes": 0.9615384615384616,
+  "uncovered_episodes": 96,
+  "covered_share_ARU_DSTAR_cost": 0.8253683952178037,
+  "covered_share_OCU_DSTAR_cost": 0.8361112189565139,
+  "covered_share_G_DSTAR_cost": 0.798586508893995,
+  "EOU_edges_on_covered": 7433755.0,
+  "EOU_edges_over_OCU_edges_on_covered": 0.9976362729635686,
+  "EOU_branches_max": 256,
+  "EOU_branches_mean": 5.48
+ }
+}
