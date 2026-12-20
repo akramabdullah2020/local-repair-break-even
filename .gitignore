@@ -25,3 +25,12 @@ results/benchmark_summary.csv
 results/fixed_results.csv
 results/*.png
 results/*.gif
+
+# Raw event tables larger than 10 MB are archived in the Zenodo data package
+# (see DATA_AVAILABILITY.md); smaller tables and all summaries are kept here.
+results/cplus/e1_closed_loop/events.csv
+results/cplus/e1_closed_loop/episodes.csv
+results/cplus/e1_events/events.csv
+results/v3_events/full_eval/events.csv
+results/v3_events/full_train/events.csv
+results/v3_closed_loop/events.csv
