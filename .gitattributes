@@ -3,3 +3,9 @@
 # verify after checkout on any platform. Earlier v1/v2 files are unchanged.
 results/v3_*/** -text
 results/cplus/** -text
+# Frozen code files whose recorded fingerprints use CRLF line endings
+scripts/cplus_d8_analyze.py -text
+scripts/cplus_e1_audit.py -text
+scripts/phase_b_audit.py -text
+src/event_eval.py -text
+src/policies.py -text
