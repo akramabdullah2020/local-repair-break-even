@@ -12,6 +12,7 @@ Blockages : 'point'   one cell on the path
                       shortened from its ends only if needed to keep the goal reachable
             'multi'   three 3-cell walls at different points of the path
 """
+import os
 import numpy as np
 from src.environment import GridMap
 from src.planners.a_star import AStarPlanner, octile_distance
@@ -49,7 +50,9 @@ def _rooms_map(size, density, rng):
   return gm
 
 
-def _base_map(map_type, size, density, rng, map_split=None):
+def _base_map(map_type, size, density, rng, map_split=None, map_file=None):
+  if map_file is not None:              # C+ E1 manifest: a fixed source file, cropped with the scenario rng
+    return movingai.crop(movingai.load_map_cached(map_file), size, rng), os.path.basename(map_file)
   if map_type == 'random':
     return _random_map(size, density, rng), 'random'
   if map_type == 'rooms':
@@ -124,12 +127,13 @@ def _make_solvable(gm, start, goal, cells, placed):
 
 
 # ---------------------------------------------------------------- public API
-def build(map_type, size, density, blockage, seed, max_tries=20, map_split=None):
+def build(map_type, size, density, blockage, seed, max_tries=20, map_split=None, map_file=None):
   """Returns (true_map, start, goal, events, info) or None if no valid scenario was found.
-  map_split: None (v2: any Moving AI map) or 'train'/'eval' (v3: only maps of that split)."""
+  map_split: None (v2: any Moving AI map) or 'train'/'eval' (v3: only maps of that split).
+  map_file: C+ E1 only; crop this source file instead of drawing a map (default None = v3 behaviour)."""
   rng = np.random.RandomState(seed)
   for _ in range(max_tries):
-    gm, map_name = _base_map(map_type, size, density, rng, map_split)
+    gm, map_name = _base_map(map_type, size, density, rng, map_split, map_file)
     sg = _pick_start_goal(gm, rng)
     if sg is None:
       continue

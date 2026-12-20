@@ -21,6 +21,15 @@ from src.validation import check_move, check_path
 POLICIES = ['G_ASTAR', 'G_DSTAR', 'AR_DSTAR', 'ARU_DSTAR', 'ORACLE_DSTAR', 'ORACLE_U_DSTAR', 'PRED_DSTAR',
             'PREDTAU_DSTAR', 'PREDGEN_DSTAR', 'K_DSTAR', 'A_DSTAR', 'OCU_DSTAR']
 NEEDS_PREDICTOR = {'PRED_DSTAR', 'PREDTAU_DSTAR', 'PREDGEN_DSTAR'}
+# Phase C+ E2 table policies (scripts/fit_cplus.py): one decision per episode, repair-first (as AR_DSTAR) or D* Lite
+# at every event (as G_DSTAR). The runner passes only the context each rule may use (MF_CONTEXT).
+MF_POLICIES = ['MF_OBS_DSTAR', 'MF_OBS_FAM_DSTAR', 'MF_CELL_DSTAR']
+MF_CONTEXT = {'MF_OBS_DSTAR': ('size', 'R'), 'MF_OBS_FAM_DSTAR': ('size', 'R', 'family'),
+              'MF_CELL_DSTAR': ('size', 'R', 'map_type', 'blockage')}
+OPERATIONAL = ['G_ASTAR', 'G_DSTAR', 'AR_DSTAR', 'ARU_DSTAR', 'PRED_DSTAR', 'PREDTAU_DSTAR', 'PREDGEN_DSTAR',
+               'K_DSTAR', 'A_DSTAR', 'MF_OBS_DSTAR']
+REFERENCES = ['ORACLE_DSTAR', 'ORACLE_U_DSTAR', 'OCU_DSTAR', 'MF_CELL_DSTAR']
+SENSITIVITY = ['MF_OBS_FAM_DSTAR']
 
 
 def _features(rp, path, changed, known, pos, R, goal):
@@ -37,10 +46,18 @@ def _features(rp, path, changed, known, pos, R, goal):
 
 
 def run_policy(policy, true_map, start, goal, events, R, predictor=None, budget_mult=4,
-               adapt_scales=(1, 2, 4), max_steps=None, record_events=True, mem_probe=None):
+               adapt_scales=(1, 2, 4), max_steps=None, record_events=True, mem_probe=None, mf_choices=None,
+               mf_ctx=None):
   """mem_probe: optional callable invoked once just before returning, while the planners (and the D* Lite
-  state retained for the whole episode) are still alive; its return value is stored as 'mem_end'."""
+  state retained for the whole episode) are still alive; its return value is stored as 'mem_end'.
+  mf_choices / mf_ctx: C+ table policies only (choices_e2.json and the allowed context, see MF_CONTEXT)."""
   pc = time.perf_counter
+  mf_attempt = None; mf_ms = 0.0
+  if policy in MF_POLICIES:
+    from src.mf_rules import decide
+    allowed = MF_CONTEXT[policy]
+    assert set(mf_ctx) == set(allowed), f'{policy} may only use {allowed}, got {sorted(mf_ctx)}'
+    t_mf = pc(); mf_attempt = bool(decide(mf_choices, policy, mf_ctx)); mf_ms = (pc() - t_mf) * 1000.0
   true_map = true_map.clone()
   events = [dict(e) for e in events]
   known = true_map.clone()
@@ -102,7 +119,7 @@ def run_policy(policy, true_map, start, goal, events, R, predictor=None, budget_
         newp = None
         if policy == 'G_ASTAR':
           newp, n, _ = astar.plan(known, pos, goal); other_edges += 8 * n; action = 'astar'
-        elif policy == 'G_DSTAR':
+        elif policy == 'G_DSTAR' or mf_attempt is False:
           newp = d_plan(); action = 'dstar'
         else:
           tag, kw, charge_fail, attempt = 'B', {}, True, True
@@ -168,8 +185,10 @@ def run_policy(policy, true_map, start, goal, events, R, predictor=None, budget_
   out = dict(policy=policy, success=success, collision=collision, incomplete=int(not success and not collision),
              steps=step, waits=waits, path_len=plen, n_events=n_events, n_dstar_calls=n_dcalls, reinit=reinit,
              n_repair_ok=n_repair_ok, dstar_edges=d_total, other_edges=other_edges,
-             total_edges=d_total + other_edges, total_ms=total_ms,
+             total_edges=d_total + other_edges, total_ms=total_ms + mf_ms,
              event_ms_max=max(ms) if ms else float('nan'))
   if mem_probe:
     out['mem_end'] = mem_end
+  if mf_attempt is not None:
+    out['mf_attempt'] = int(mf_attempt)
   return out, ev_rows

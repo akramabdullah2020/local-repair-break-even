@@ -39,6 +39,19 @@ def load_map(path):
   return gm
 
 
+_CACHE = {}
+
+
+def load_map_cached(path):
+  """load_map with a per-process cache (C+ E1 manifest runs crop the same source file many times).
+  Returns a fresh GridMap each call so callers may modify it."""
+  if path not in _CACHE:
+    _CACHE[path] = load_map(path).grid
+  g = _CACHE[path]
+  gm = GridMap(g.shape[1], g.shape[0]); gm.grid = g.copy()
+  return gm
+
+
 def family_files(family):
   sub, prefix = FAMILIES[family]
   d = os.path.join(MAP_DIR, sub)
