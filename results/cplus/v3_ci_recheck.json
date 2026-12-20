@@ -1,0 +1,166 @@
+{
+ "note": "Read-only re-check of v3 confidence intervals under three cluster definitions (existing v3 data only).\n  A  B-Audit definition: generated families -> one cluster per episode (8,119 clusters), unstratified\n  B  corrected origin (generated map = type|size|density|seed; Moving AI = file), unstratified\n  C  corrected origin, stratified by family (the C+ definition used for E1; = results/cplus/dryrun_v3)\nPercentile CIs, B = 10,000. Writes results/cplus/v3_ci_recheck.json.",
+ "episodes": 17472,
+ "clusters": {
+  "A": 8119,
+  "B": 559
+ },
+ "tests": {
+  "H1_OCU/ARU": {
+   "A_bAudit": {
+    "point": 0.06135510751271611,
+    "ci95": [
+     0.048220458909922326,
+     0.07347813502742362
+    ],
+    "clusters": 8119
+   },
+   "B_origin_unstrat": {
+    "point": 0.06135510751271611,
+    "ci95": [
+     0.04791578479432779,
+     0.07399037526864849
+    ],
+    "clusters": 559
+   },
+   "C_origin_strat": {
+    "point": 0.06135510751271611,
+    "ci95": [
+     0.05192752889631991,
+     0.07103414204468361
+    ],
+    "clusters": 559
+   }
+  },
+  "H2_EOU/ARU_cov6": {
+   "A_bAudit": {
+    "point": 0.058447902914590455,
+    "ci95": [
+     0.04512569237367281,
+     0.07250349294317737
+    ],
+    "clusters": 8005
+   },
+   "B_origin_unstrat": {
+    "point": 0.058447902914590455,
+    "ci95": [
+     0.04455107849090123,
+     0.07274888837459526
+    ],
+    "clusters": 559
+   },
+   "C_origin_strat": {
+    "point": 0.058447902914590455,
+    "ci95": [
+     0.047504804315466886,
+     0.07045061645486894
+    ],
+    "clusters": 559
+   }
+  },
+  "H4_K16/G": {
+   "A_bAudit": {
+    "point": 0.6982425668774126,
+    "ci95": [
+     0.6540881623096004,
+     0.7388823854815153
+    ],
+    "clusters": 8119
+   },
+   "B_origin_unstrat": {
+    "point": 0.6982425668774126,
+    "ci95": [
+     0.6531598038753628,
+     0.7398716695020131
+    ],
+    "clusters": 559
+   },
+   "C_origin_strat": {
+    "point": 0.6982425668774126,
+    "ci95": [
+     0.666775091772295,
+     0.7295769034471218
+    ],
+    "clusters": 559
+   }
+  },
+  "H4_K16/AR": {
+   "A_bAudit": {
+    "point": 0.6586254198203795,
+    "ci95": [
+     0.6218744719382401,
+     0.6927096539826887
+    ],
+    "clusters": 8119
+   },
+   "B_origin_unstrat": {
+    "point": 0.6586254198203795,
+    "ci95": [
+     0.6209670564059117,
+     0.6925995718844888
+    ],
+    "clusters": 559
+   },
+   "C_origin_strat": {
+    "point": 0.6586254198203795,
+    "ci95": [
+     0.6294947153832688,
+     0.6869395670531955
+    ],
+    "clusters": 559
+   }
+  },
+  "H5_A/G": {
+   "A_bAudit": {
+    "point": 0.9083349145055786,
+    "ci95": [
+     0.862635965875828,
+     0.9449009037633815
+    ],
+    "clusters": 8119
+   },
+   "B_origin_unstrat": {
+    "point": 0.9083349145055786,
+    "ci95": [
+     0.8627420176609989,
+     0.9454923505078999
+    ],
+    "clusters": 559
+   },
+   "C_origin_strat": {
+    "point": 0.9083349145055786,
+    "ci95": [
+     0.8810018485805713,
+     0.933307569746939
+    ],
+    "clusters": 559
+   }
+  },
+  "H5_A/AR": {
+   "A_bAudit": {
+    "point": 0.8567974695085837,
+    "ci95": [
+     0.8300141716702424,
+     0.8810062383504882
+    ],
+    "clusters": 8119
+   },
+   "B_origin_unstrat": {
+    "point": 0.8567974695085837,
+    "ci95": [
+     0.8292129627406924,
+     0.8814807866956957
+    ],
+    "clusters": 559
+   },
+   "C_origin_strat": {
+    "point": 0.8567974695085837,
+    "ci95": [
+     0.8363162522208379,
+     0.8761685575298227
+    ],
+    "clusters": 559
+   }
+  }
+ }
+}

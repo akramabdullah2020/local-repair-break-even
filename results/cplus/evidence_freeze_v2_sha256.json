@@ -1,0 +1,12 @@
+{
+ "created": "2026-12-20",
+ "note": "Hashes of evidence-freeze v2 and of the read-only v3 CI re-analysis files written on 2026-12-20. Not hashes of earlier experimental runs.",
+ "files": {
+  "docs/Experimental_Evidence_Freeze_AR_v2.md": "a8f5a4049aa3acb03bd56c702dca0ab3ba126e5a40132bc34cac3a285fa67f1f",
+  "docs/Experimental_Evidence_Freeze_AR.md": "dc5a11962e5af8b241c7819267c251f6245ec325105ae40aab3bae48bdcb4b62",
+  "results/cplus/evidence_freeze_sha256.v1.json": "dfd9e25c711cc9398a4d3688c0802b954f05182e77a40b3717b32c2513f640dd",
+  "results/cplus/evidence_freeze_sha256.json": "dfd9e25c711cc9398a4d3688c0802b954f05182e77a40b3717b32c2513f640dd",
+  "scripts/cplus_v3_ci_recheck.py": "d5e22fb4605377a3af1edd205327e9c0137756f5fcebc29b09e7c1b030a1f908",
+  "results/cplus/v3_ci_recheck.json": "3605e49073eee4eef9db6d896e2b6a1a7ab985077ad5ef7249f937000a9560e8"
+ }
+}
