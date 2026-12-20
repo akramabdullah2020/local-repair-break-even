@@ -1,0 +1,16 @@
+{
+ "checked_utc": "2026-12-19T23:49:02+00:00",
+ "hashes_checked": 155,
+ "mismatches": [],
+ "git_head": "165d1d62a635de50316c6f57a3aafd4b7fcf56eb",
+ "git_diff_head_sha256": "d108fc5b5c9d07d0b55678ed66f7235b195736bc76c4cfcd7c08822491a1c0c0",
+ "protocol_ar": "c305665da0bd52edb3f924ed19a63338c7a2089ff6c07caf67fb66ddb1281630",
+ "manifest_csv": "99bfaf772394696cb01a19293216948da488486bdb878028959c1ee23baa82ae",
+ "files_not_in_freeze_record": [
+  "analyze_v2.py",
+  "fit_predictor.py",
+  "scripts/cplus_e1_integrity.py",
+  "scripts/cplus_verify_freeze.py"
+ ],
+ "pass_": true
+}

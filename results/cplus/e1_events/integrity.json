@@ -1,0 +1,21 @@
+{
+ "episodes": 9472,
+ "manifest_episodes": 9472,
+ "missing_keys": 0,
+ "extra_keys": 0,
+ "duplicate_keys": 0,
+ "duplicate_EP": 0,
+ "not_built": 0,
+ "split_not_external": 0,
+ "episodes_with_events": 9472,
+ "events": 36920,
+ "events_keys_not_in_episodes": 0,
+ "cell_span_max": 1,
+ "by_group": {
+  "G": 3840,
+  "N": 3840,
+  "P": 1664,
+  "S": 128
+ },
+ "pass_": true
+}

@@ -1,0 +1,996 @@
+{
+ "version": 1,
+ "created_note": "deterministic from map geometry and file hashes only; no policy output used",
+ "rules": "Phase C+ E1 manifest (decisions D-1, D-2 and section 1). Deterministic; uses map geometry only.\nNo policy is run and no policy cost or success enters any choice.\n\nGroups\n  G  generated maps (random, rooms), new seeds 1000-1009; cluster = (map_type, size, density, seed) because the\n     generated map, start and goal are shared by every R and blockage of that tuple (generated_cluster_check.json)\n  P  never-used Moving AI generator settings: maze512-1, maze512-2, maze512-32, 64room (10 files each)\n  N  new families: bg512, wc3maps512, da2 (20 independent sources each; dao replaces da2 only if da2 has < 20)\n  S  descriptive only: the two unused street_256 cities (NewYork_2, Shanghai_0)\n\nPre-specified rules (frozen with the protocol)\n  ND  near-duplicate / same-location, union-find within the candidate pool and against every previously used\n      or locally present study map:\n        (a) identical occupancy grid hash;\n        (b) containment: smaller grid A inside larger grid B (both dimensions) at the best integer offset (FFT over\n            all offsets). Game / city maps: Cohen's kappa >= 0.75 on obstacle/free. Synthetic generator maps (both\n            from the Moving AI maze or room generators): at most 1 % of cells differ (see revision note R2);\n        (c) thumbnails, only for grids of DIFFERENT shape (resolution variants): both grids averaged to 64 x 64\n            occupancy fractions, aspect ratios within 10 %, both non-constant, Pearson r >= 0.90;\n        (d) names (location variants): tokens split on '_', variant tokens {n, g, c, f, b, a2, a3} removed; two maps\n            of one family are the same location when one stem is a string prefix of the other and they share the\n            first token, with at least two tokens in the shorter stem.\n      A cluster counts as ONE independent source. A candidate that is ND to a previously used map is excluded.\n      ND is computed only among files that meet the size condition of EL (both dimensions >= 200): smaller files\n      can never be selected, and the best-offset kappa of a tiny map inside a large one is inflated, so they must\n      not link two large maps transitively (rule refined 2026-12-19 before any selection output existed).\n      Revision R2 (2026-12-19, after the first complete run had shown geometry outputs only; no policy was run):\n        - bug: kappa of two constant thumbnails was returned as 1.0; nearest-neighbour thumbnails alias periodic\n          maze/room lattices into constant images, so every maze512-1 file matched every 8room file (kappa 1.0).\n          Thumbnails now use area averages, apply only to different shapes, and a degenerate comparison never\n          matches.\n        - calibration: whole-map kappa is inflated by the fixed lattice that every draw of a synthetic generator\n          shares (independent 8room draws: kappa 0.85-0.86; maze draws ~0.51), so kappa cannot separate\n          independent draws from duplicates there. For synthetic pairs the criterion is raw disagreement <= 1 %\n          (64room files 002/006/007/008/009 differ in 0.06 % of cells: near-duplicates). Game maps keep 0.75.\n  EL  eligibility of a file: parses; height >= 200 and width >= 200 (crop to every size without rescaling);\n      for every size s in {50,100,150,200} and blockage b in {point,wall,barrier,multi} scenarios_v2.build with\n      map_file and seed = scen_seed(grid, s) returns a scenario whose grid is s x s and whose largest free\n      4-connected component covers >= 0.3 s^2. Any failure makes the file ineligible (no retries beyond\n      build()'s own max_tries=20; no replacement of a single cell).\n  SEL a cluster is eligible if it has an eligible member; its representative is the eligible member with the\n      smallest grid SHA-256. Clusters are ordered by the representative's grid SHA-256 and the first k are\n      taken (N: k = 20 per family; P: every eligible cluster, at most 10, shortfall reported and not a GE1 failure when\n      every file was checked (R2); S: both, descriptive).\n  KEY episode key = group|family|source(grid sha 16)|size|density|seed|R|blockage ; split = 'external'.\n\n  python scripts/build_e1_manifest.py            -> results/cplus/e1_manifest.json, e1_manifest_episodes.csv,\n                                                    e1_map_audit.csv\n",
+ "kappa_threshold": 0.75,
+ "g_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009
+ ],
+ "n_families": [
+  "bg512",
+  "wc3maps512",
+  "dao"
+ ],
+ "p_sets": [
+  "maze512-1",
+  "maze512-2",
+  "maze512-32",
+  "64room"
+ ],
+ "s_files": [
+  "street/NewYork_2_256.map",
+  "street/Shanghai_0_256.map"
+ ],
+ "selection": {
+  "maze512-1": {
+   "files_total": 10,
+   "clusters_total": 10,
+   "eligible_files": 0,
+   "eligible_clusters": 0,
+   "selected": [],
+   "enough": false,
+   "shortfall": 10
+  },
+  "maze512-2": {
+   "files_total": 10,
+   "clusters_total": 10,
+   "eligible_files": 10,
+   "eligible_clusters": 10,
+   "selected": [
+    "maze/maze512-2-2.map",
+    "maze/maze512-2-1.map",
+    "maze/maze512-2-0.map",
+    "maze/maze512-2-3.map",
+    "maze/maze512-2-4.map",
+    "maze/maze512-2-6.map",
+    "maze/maze512-2-9.map",
+    "maze/maze512-2-7.map",
+    "maze/maze512-2-5.map",
+    "maze/maze512-2-8.map"
+   ],
+   "enough": true,
+   "shortfall": 0
+  },
+  "maze512-32": {
+   "files_total": 10,
+   "clusters_total": 10,
+   "eligible_files": 10,
+   "eligible_clusters": 10,
+   "selected": [
+    "maze/maze512-32-2.map",
+    "maze/maze512-32-5.map",
+    "maze/maze512-32-9.map",
+    "maze/maze512-32-7.map",
+    "maze/maze512-32-1.map",
+    "maze/maze512-32-4.map",
+    "maze/maze512-32-0.map",
+    "maze/maze512-32-8.map",
+    "maze/maze512-32-6.map",
+    "maze/maze512-32-3.map"
+   ],
+   "enough": true,
+   "shortfall": 0
+  },
+  "64room": {
+   "files_total": 10,
+   "clusters_total": 6,
+   "eligible_files": 10,
+   "eligible_clusters": 6,
+   "selected": [
+    "room/64room_006.map",
+    "room/64room_005.map",
+    "room/64room_003.map",
+    "room/64room_004.map",
+    "room/64room_000.map",
+    "room/64room_001.map"
+   ],
+   "enough": true,
+   "shortfall": 4
+  },
+  "bg512": {
+   "files_total": 75,
+   "clusters_total": 73,
+   "eligible_files": 72,
+   "eligible_clusters": 70,
+   "selected": [
+    "bg512/AR0509SR.map",
+    "bg512/AR0502SR.map",
+    "bg512/AR0305SR.map",
+    "bg512/AR0310SR.map",
+    "bg512/AR0404SR.map",
+    "bg512/AR0070SR.map",
+    "bg512/AR0605SR.map",
+    "bg512/AR0410SR.map",
+    "bg512/AR0711SR.map",
+    "bg512/AR0513SR.map",
+    "bg512/AR0042SR.map",
+    "bg512/AR0013SR.map",
+    "bg512/AR0020SR.map",
+    "bg512/AR0307SR.map",
+    "bg512/AR0314SR.map",
+    "bg512/AR0702SR.map",
+    "bg512/AR0043SR.map",
+    "bg512/AR0016SR.map",
+    "bg512/AR0405SR.map",
+    "bg512/AR0014SR.map"
+   ],
+   "enough": true,
+   "shortfall": 0
+  },
+  "wc3maps512": {
+   "files_total": 36,
+   "clusters_total": 36,
+   "eligible_files": 36,
+   "eligible_clusters": 36,
+   "selected": [
+    "wc3maps512/losttemple.map",
+    "wc3maps512/gardenofwar.map",
+    "wc3maps512/harvestmoon.map",
+    "wc3maps512/drywatergulch.map",
+    "wc3maps512/battleground.map",
+    "wc3maps512/nighthaven.map",
+    "wc3maps512/heart2heart.map",
+    "wc3maps512/duskwood.map",
+    "wc3maps512/golemsinthemist.map",
+    "wc3maps512/deadwaterdrop.map",
+    "wc3maps512/plainsofsnow.map",
+    "wc3maps512/icecrown.map",
+    "wc3maps512/stromguarde.map",
+    "wc3maps512/isleofdread.map",
+    "wc3maps512/moonglade.map",
+    "wc3maps512/dragonfire.map",
+    "wc3maps512/gnollwood.map",
+    "wc3maps512/petrifiedforest.map",
+    "wc3maps512/frostsabre.map",
+    "wc3maps512/mysticisles.map"
+   ],
+   "enough": true,
+   "shortfall": 0
+  },
+  "da2": {
+   "files_total": 67,
+   "clusters_total": 45,
+   "eligible_files": 23,
+   "eligible_clusters": 8,
+   "selected": [
+    "da2/ht_mansion2.map",
+    "da2/w_bonepitdestroyed_a3.map",
+    "da2/dr_slavers.map",
+    "da2/ht_0_hightown.map",
+    "da2/lt_0_lowtown_a3_n_c.map",
+    "da2/w_encounter2_camp.map",
+    "da2/dr_0_deeproads.map",
+    "da2/lt_gallowscourtyard.map"
+   ],
+   "enough": false,
+   "shortfall": 12
+  },
+  "dao": {
+   "files_total": 156,
+   "clusters_total": 150,
+   "eligible_files": 46,
+   "eligible_clusters": 41,
+   "selected": [
+    "dao/den000d.map",
+    "dao/brc204d.map",
+    "dao/brc503d.map",
+    "dao/den520d.map",
+    "dao/lgt601d.map",
+    "dao/lgt602d.map",
+    "dao/orz100d.map",
+    "dao/den500d.map",
+    "dao/orz703d.map",
+    "dao/orz303d.map",
+    "dao/orz999d.map",
+    "dao/brc000d.map",
+    "dao/lak401d.map",
+    "dao/hrt000d.map",
+    "dao/lak100c.map",
+    "dao/lgt603d.map",
+    "dao/den502d.map",
+    "dao/brc997d.map",
+    "dao/orz702d.map",
+    "dao/den501d.map"
+   ],
+   "enough": true,
+   "shortfall": 0
+  },
+  "S": {
+   "files_total": 2,
+   "clusters_total": 2,
+   "eligible_files": 2,
+   "eligible_clusters": 2,
+   "selected": [
+    "street/NewYork_2_256.map",
+    "street/Shanghai_0_256.map"
+   ],
+   "enough": true,
+   "shortfall": 0
+  }
+ },
+ "nd_edges": [
+  [
+   "da2/ca_caverns1.map",
+   "da2/ca_caverns1_mines.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ca_caverns2.map",
+   "da2/ca_caverns2prc.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_0_hightown.map",
+   "da2/ht_0_hightown_a2.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_0_hightown.map",
+   "da2/ht_0_hightown_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_0_hightown.map",
+   "da2/ht_0_hightown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_0_hightown_a2.map",
+   "da2/ht_0_hightown_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_0_hightown_a2.map",
+   "da2/ht_0_hightown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_0_hightown_a3.map",
+   "da2/ht_0_hightown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_keep.map",
+   "da2/ht_keep_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/ht_mansion2.map",
+   "da2/ht_mansion2b.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a2.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a2_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_docks.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_a2_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_docks.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_docks.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_docks.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "da2/lt_0_lowtown_docks.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_n.map",
+   "da2/lt_0_lowtown_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/lt_gallowscourtyard.map",
+   "da2/lt_gallowscourtyard_n.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/w_bonepit.map",
+   "da2/w_bonepitdestroyed_a3.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/w_bonepit.map",
+   "da2/w_bonepitmining_a2.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "da2/w_encounter2.map",
+   "da2/w_encounter2_camp.map",
+   "d_name",
+   1.0
+  ],
+  [
+   "bg512/AR0316SR.map",
+   "bg512/AR0317SR.map",
+   "b_containment_kappa",
+   0.8605
+  ],
+  [
+   "bg512/AR0331SR.map",
+   "bg512/AR0526SR.map",
+   "a_identical",
+   1.0
+  ],
+  [
+   "da2/ca_cavern1_haunted.map",
+   "da2/ca_caverns1.map",
+   "c_thumbnail_pearson",
+   0.993
+  ],
+  [
+   "da2/ca_cavern1_haunted.map",
+   "da2/ca_caverns1.map",
+   "b_containment_kappa",
+   0.9554
+  ],
+  [
+   "da2/ca_cavern1_haunted.map",
+   "da2/ca_caverns1_mines.map",
+   "b_containment_kappa",
+   0.9982
+  ],
+  [
+   "da2/ca_caverns1.map",
+   "da2/ca_caverns1_mines.map",
+   "c_thumbnail_pearson",
+   0.993
+  ],
+  [
+   "da2/ca_caverns1.map",
+   "da2/ca_caverns1_mines.map",
+   "b_containment_kappa",
+   0.9557
+  ],
+  [
+   "da2/dr_dungeon.map",
+   "da2/dr_slavers.map",
+   "c_thumbnail_pearson",
+   0.951
+  ],
+  [
+   "da2/ht_0_hightown.map",
+   "da2/ht_0_hightown_a2.map",
+   "b_containment_kappa",
+   0.9978
+  ],
+  [
+   "da2/ht_0_hightown.map",
+   "da2/ht_0_hightown_a3.map",
+   "b_containment_kappa",
+   0.9972
+  ],
+  [
+   "da2/ht_0_hightown.map",
+   "da2/ht_0_hightown_n.map",
+   "b_containment_kappa",
+   0.9962
+  ],
+  [
+   "da2/ht_0_hightown_a2.map",
+   "da2/ht_0_hightown_a3.map",
+   "b_containment_kappa",
+   0.9989
+  ],
+  [
+   "da2/ht_0_hightown_a2.map",
+   "da2/ht_0_hightown_n.map",
+   "b_containment_kappa",
+   0.9981
+  ],
+  [
+   "da2/ht_0_hightown_a3.map",
+   "da2/ht_0_hightown_n.map",
+   "b_containment_kappa",
+   0.9972
+  ],
+  [
+   "da2/ht_keep.map",
+   "da2/ht_keep_n.map",
+   "b_containment_kappa",
+   0.9998
+  ],
+  [
+   "da2/ht_mansion2.map",
+   "da2/ht_mansion2b.map",
+   "b_containment_kappa",
+   0.8816
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a2.map",
+   "b_containment_kappa",
+   0.9708
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a2_n.map",
+   "b_containment_kappa",
+   0.9682
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "b_containment_kappa",
+   0.8227
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "b_containment_kappa",
+   0.8217
+  ],
+  [
+   "da2/lt_0_lowtown.map",
+   "da2/lt_0_lowtown_n.map",
+   "b_containment_kappa",
+   0.9972
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_a2_n.map",
+   "b_containment_kappa",
+   0.9952
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "b_containment_kappa",
+   0.8425
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "b_containment_kappa",
+   0.8465
+  ],
+  [
+   "da2/lt_0_lowtown_a2.map",
+   "da2/lt_0_lowtown_n.map",
+   "b_containment_kappa",
+   0.9711
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "b_containment_kappa",
+   0.841
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "b_containment_kappa",
+   0.8439
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n.map",
+   "da2/lt_0_lowtown_n.map",
+   "b_containment_kappa",
+   0.9681
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "b_containment_kappa",
+   0.9895
+  ],
+  [
+   "da2/lt_0_lowtown_a2_n_c.map",
+   "da2/lt_0_lowtown_n.map",
+   "b_containment_kappa",
+   0.8236
+  ],
+  [
+   "da2/lt_0_lowtown_a3_n_c.map",
+   "da2/lt_0_lowtown_n.map",
+   "b_containment_kappa",
+   0.8226
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_docks_a3.map",
+   "b_containment_kappa",
+   0.8234
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "b_containment_kappa",
+   0.8234
+  ],
+  [
+   "da2/lt_0_lowtown_docks.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "a_identical",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3.map",
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "a_identical",
+   1.0
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "b_containment_kappa",
+   0.8234
+  ],
+  [
+   "da2/lt_0_lowtown_docks_a3_n.map",
+   "da2/lt_0_lowtown_docks_n.map",
+   "b_containment_kappa",
+   0.8234
+  ],
+  [
+   "da2/w_bonepit.map",
+   "da2/w_bonepitmining_a2.map",
+   "b_containment_kappa",
+   0.856
+  ],
+  [
+   "da2/w_encounter2.map",
+   "da2/w_encounter2_camp.map",
+   "b_containment_kappa",
+   0.9293
+  ],
+  [
+   "dao/den200d.map",
+   "dao/den200n.map",
+   "b_containment_kappa",
+   0.939
+  ],
+  [
+   "dao/den400d.map",
+   "dao/den520d.map",
+   "b_containment_kappa",
+   0.836
+  ],
+  [
+   "dao/den500d.map",
+   "dao/den505d.map",
+   "b_containment_kappa",
+   0.9975
+  ],
+  [
+   "dao/lak100c.map",
+   "dao/lak100d.map",
+   "c_thumbnail_pearson",
+   0.9419
+  ],
+  [
+   "dao/lak100c.map",
+   "dao/lak100d.map",
+   "b_containment_kappa",
+   0.9111
+  ],
+  [
+   "dao/lak100c.map",
+   "dao/lak100n.map",
+   "b_containment_kappa",
+   0.9915
+  ],
+  [
+   "dao/lak100d.map",
+   "dao/lak100n.map",
+   "c_thumbnail_pearson",
+   0.9387
+  ],
+  [
+   "dao/lak100d.map",
+   "dao/lak100n.map",
+   "b_containment_kappa",
+   0.9025
+  ],
+  [
+   "dao/ost000a.map",
+   "dao/ost000t.map",
+   "b_containment_kappa",
+   0.8394
+  ],
+  [
+   "room/64room_002.map",
+   "room/64room_006.map",
+   "b_containment_disagreement",
+   0.0007
+  ],
+  [
+   "room/64room_002.map",
+   "room/64room_007.map",
+   "b_containment_disagreement",
+   0.0007
+  ],
+  [
+   "room/64room_002.map",
+   "room/64room_008.map",
+   "b_containment_disagreement",
+   0.0008
+  ],
+  [
+   "room/64room_002.map",
+   "room/64room_009.map",
+   "b_containment_disagreement",
+   0.0007
+  ],
+  [
+   "room/64room_006.map",
+   "room/64room_007.map",
+   "b_containment_disagreement",
+   0.0007
+  ],
+  [
+   "room/64room_006.map",
+   "room/64room_008.map",
+   "b_containment_disagreement",
+   0.0006
+  ],
+  [
+   "room/64room_006.map",
+   "room/64room_009.map",
+   "b_containment_disagreement",
+   0.0007
+  ],
+  [
+   "room/64room_007.map",
+   "room/64room_008.map",
+   "b_containment_disagreement",
+   0.0006
+  ],
+  [
+   "room/64room_007.map",
+   "room/64room_009.map",
+   "b_containment_disagreement",
+   0.0006
+  ],
+  [
+   "room/64room_008.map",
+   "room/64room_009.map",
+   "b_containment_disagreement",
+   0.0006
+  ]
+ ],
+ "counts": {
+  "G": {
+   "episodes": 3840,
+   "sources": 240
+  },
+  "N": {
+   "episodes": 3840,
+   "sources": 60
+  },
+  "P": {
+   "episodes": 1664,
+   "sources": 26
+  },
+  "S": {
+   "episodes": 128,
+   "sources": 2
+  }
+ },
+ "n_episodes": 9472,
+ "ge1": {
+  "unreadable_files": 0,
+  "selected_name_or_content_match_with_used": 0,
+  "selected_clusters_spanning_families": 0,
+  "g_seeds_in_any_used_seed_list": [],
+  "scenario_seeds_in_used_seed_lists": [],
+  "duplicate_selected_grids": 0,
+  "one_source_per_cluster": true,
+  "enough_sources": {
+   "bg512": true,
+   "wc3maps512": true,
+   "dao": true,
+   "S": true
+  },
+  "p_sources_by_setting": {
+   "maze512-1": 0,
+   "maze512-2": 10,
+   "maze512-32": 10,
+   "64room": 6
+  },
+  "p_shortfall_by_setting": {
+   "maze512-1": 10,
+   "maze512-2": 0,
+   "maze512-32": 0,
+   "64room": 4
+  },
+  "all_candidate_files_checked": true,
+  "pass": true
+ },
+ "archives": {
+  "bg512": {
+   "archive_sha256": "babe4274380df5a757913ed520b988375a80879aefb43acc875caa2b32d1ed71",
+   "extracted": 75,
+   "skipped": []
+  },
+  "wc3maps512": {
+   "archive_sha256": "12ef51dea736c0dedfd4fc0a04234751af27c7247cb4ae53e9d0ff467976c17a",
+   "extracted": 36,
+   "skipped": []
+  },
+  "da2": {
+   "archive_sha256": "76bcbbe7956bcdf6de579bfc1335bc0937365125305b2ada8ec4f20e4befe4e0",
+   "extracted": 67,
+   "skipped": []
+  },
+  "dao": {
+   "archive_sha256": "229393af31caaec732e5f4fd923940845ab056e94dadfb96b8afc24da472d3af",
+   "extracted": 156,
+   "skipped": []
+  }
+ },
+ "episodes_csv_sha256": "99bfaf772394696cb01a19293216948da488486bdb878028959c1ee23baa82ae",
+ "map_audit_csv_sha256": "3b92bafe9250a5d77fd720658c9bc8c27c4b5aa960b290f0c4aacc124cb3f684"
+}

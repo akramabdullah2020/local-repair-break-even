@@ -1,0 +1,87 @@
+{
+ "runs": 142080,
+ "expected_runs": 142080,
+ "policies": 15,
+ "per_policy": [
+  {
+   "policy": "ARU_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "AR_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "A_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "G_ASTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "G_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "K_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "MF_CELL_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "MF_OBS_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "MF_OBS_FAM_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "OCU_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "ORACLE_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "ORACLE_U_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "PREDGEN_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "PREDTAU_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  },
+  {
+   "policy": "PRED_DSTAR",
+   "runs": 9472,
+   "keys": 9472
+  }
+ ],
+ "missing_keys_any_policy": 0,
+ "duplicate_runs": 0,
+ "not_built": 0,
+ "order_is_permutation": true,
+ "pass_": true
+}

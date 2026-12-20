@@ -1,0 +1,29 @@
+{
+ "G2": {
+  "pass_": null,
+  "note": "not applicable: run without --verify"
+ },
+ "G3": {
+  "pass_": true,
+  "violations": 0,
+  "events": 36920
+ },
+ "G4": {
+  "pass_": true,
+  "violations": 0,
+  "covered_episodes": 8690,
+  "episodes_with_events": 9472,
+  "coverage": 0.9174408783783784
+ },
+ "G7": {
+  "pass_": true,
+  "episodes_with_uncharged": 0
+ },
+ "info": {
+  "episodes": 9472,
+  "built": 9472,
+  "events": 36920,
+  "success_rate": 1.0,
+  "collisions": 0
+ }
+}

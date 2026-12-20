@@ -1,0 +1,112 @@
+{
+ "G6": {
+  "pass_": true,
+  "by_policy": [
+   {
+    "policy": "ARU_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_ASTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "n": 9472,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   }
+  ]
+ }
+}

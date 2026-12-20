@@ -1,0 +1,473 @@
+{
+ "status": "supplement to the frozen analysis; see the docstring for what is pre-registered, deviation or exploratory",
+ "eou_coverage_cap6_cap8": {
+  "G": {
+   "episodes_with_events": 3840,
+   "cap6": {
+    "covered": 3773,
+    "share_episodes": 0.9825520833333333,
+    "share_ARU_DSTAR_cost": 0.9061422507865803,
+    "share_OCU_DSTAR_cost": 0.907907757480677,
+    "share_G_DSTAR_cost": 0.9050220322236929
+   },
+   "cap8": {
+    "covered": 3793,
+    "share_episodes": 0.9877604166666667,
+    "share_ARU_DSTAR_cost": 0.9303975423430225,
+    "share_OCU_DSTAR_cost": 0.9318966420627095,
+    "share_G_DSTAR_cost": 0.928456485681777
+   }
+  },
+  "N": {
+   "episodes_with_events": 3840,
+   "cap6": {
+    "covered": 3251,
+    "share_episodes": 0.8466145833333333,
+    "share_ARU_DSTAR_cost": 0.47731787984891333,
+    "share_OCU_DSTAR_cost": 0.49018604267350513,
+    "share_G_DSTAR_cost": 0.4022290373889731
+   },
+   "cap8": {
+    "covered": 3311,
+    "share_episodes": 0.8622395833333333,
+    "share_ARU_DSTAR_cost": 0.520169850968904,
+    "share_OCU_DSTAR_cost": 0.5337006929378582,
+    "share_G_DSTAR_cost": 0.44263403517881383
+   }
+  },
+  "P": {
+   "episodes_with_events": 1664,
+   "cap6": {
+    "covered": 1456,
+    "share_episodes": 0.875,
+    "share_ARU_DSTAR_cost": 0.5495472800426866,
+    "share_OCU_DSTAR_cost": 0.5488006073262005,
+    "share_G_DSTAR_cost": 0.47700207135835326
+   },
+   "cap8": {
+    "covered": 1475,
+    "share_episodes": 0.8864182692307693,
+    "share_ARU_DSTAR_cost": 0.5962845104906419,
+    "share_OCU_DSTAR_cost": 0.5958841398381703,
+    "share_G_DSTAR_cost": 0.513972842779807
+   }
+  },
+  "S": {
+   "episodes_with_events": 128,
+   "cap6": {
+    "covered": 110,
+    "share_episodes": 0.859375,
+    "share_ARU_DSTAR_cost": 0.7836430486276528,
+    "share_OCU_DSTAR_cost": 0.7830435293919997,
+    "share_G_DSTAR_cost": 0.6572779389608662
+   },
+   "cap8": {
+    "covered": 111,
+    "share_episodes": 0.8671875,
+    "share_ARU_DSTAR_cost": 0.7913359947546208,
+    "share_OCU_DSTAR_cost": 0.7888102078188264,
+    "share_G_DSTAR_cost": 0.6640310252865695
+   }
+  }
+ },
+ "H3a_E_groupG_DEVIATION_post_run_implementation": {
+  "astar": {
+   "cells_train": 576,
+   "cells_e1": 128,
+   "cells_both": 128,
+   "oos_original": {
+    "cells": 128,
+    "correct": 115,
+    "agreement": 0.8984375,
+    "ci95_wilson": [
+     0.8339751360943011,
+     0.9396813515196301
+    ],
+    "weighted_by_events": 0.8776095434732737,
+    "errors_pred_repair_but_fallback_cheaper": 7,
+    "errors_pred_fallback_but_repair_cheaper": 6
+   },
+   "oos_generalized": {
+    "cells": 128,
+    "correct": 116,
+    "agreement": 0.90625,
+    "ci95_wilson": [
+     0.8432700268329906,
+     0.9455561958321942
+    ],
+    "weighted_by_events": 0.8903418215186969,
+    "errors_pred_repair_but_fallback_cheaper": 6,
+    "errors_pred_fallback_but_repair_cheaper": 6
+   },
+   "mcnemar_original_vs_generalized": {
+    "only_first_correct": 3,
+    "only_second_correct": 4,
+    "p": 1.0
+   },
+   "decision": "no evidence that the generalized condition predicts better"
+  },
+  "dstar": {
+   "cells_train": 576,
+   "cells_e1": 128,
+   "cells_both": 128,
+   "oos_original": {
+    "cells": 128,
+    "correct": 113,
+    "agreement": 0.8828125,
+    "ci95_wilson": [
+     0.8156338407297717,
+     0.9276831767816524
+    ],
+    "weighted_by_events": 0.8982564808442304,
+    "errors_pred_repair_but_fallback_cheaper": 10,
+    "errors_pred_fallback_but_repair_cheaper": 5
+   },
+   "oos_generalized": {
+    "cells": 128,
+    "correct": 116,
+    "agreement": 0.90625,
+    "ci95_wilson": [
+     0.8432700268329906,
+     0.9455561958321942
+    ],
+    "weighted_by_events": 0.9169534296857077,
+    "errors_pred_repair_but_fallback_cheaper": 5,
+    "errors_pred_fallback_but_repair_cheaper": 7
+   },
+   "mcnemar_original_vs_generalized": {
+    "only_first_correct": 3,
+    "only_second_correct": 6,
+    "p": 0.5078125
+   },
+   "decision": "no evidence that the generalized condition predicts better"
+  }
+ },
+ "EXPLORATORY_per_family": [
+  {
+   "group": "N",
+   "family": "bg512",
+   "episodes": 1280,
+   "clusters": 20,
+   "theta_paired": {
+    "ratio": 0.9299366896950639,
+    "ci95": [
+     0.9112869443302477,
+     0.9465808776925859
+    ]
+   },
+   "theta_closed": {
+    "ratio": 0.9215158799248645,
+    "ci95": [
+     0.9012092070352021,
+     0.9400898814782265
+    ]
+   },
+   "PRED_vs_G_paired": {
+    "ratio": 0.9894767605973019,
+    "ci95": [
+     0.979741873979128,
+     0.9988336392221143
+    ]
+   },
+   "AR_vs_G_paired": {
+    "ratio": 1.317759118714057,
+    "ci95": [
+     1.2606733897889475,
+     1.3774459209733363
+    ]
+   },
+   "MF_OBS_vs_G_paired": {
+    "ratio": 1.0640259402193948,
+    "ci95": [
+     1.0457023997545245,
+     1.0846223929907033
+    ]
+   },
+   "K16_vs_G_paired": {
+    "ratio": 0.6796459275857172,
+    "ci95": [
+     0.6183786665300284,
+     0.7331063981342514
+    ]
+   }
+  },
+  {
+   "group": "N",
+   "family": "dao",
+   "episodes": 1280,
+   "clusters": 20,
+   "theta_paired": {
+    "ratio": 0.9247345494923255,
+    "ci95": [
+     0.9046733067888227,
+     0.9410063053401637
+    ]
+   },
+   "theta_closed": {
+    "ratio": 0.9251894228134685,
+    "ci95": [
+     0.9045106938855656,
+     0.943041884334537
+    ]
+   },
+   "PRED_vs_G_paired": {
+    "ratio": 0.9833365863700346,
+    "ci95": [
+     0.955361528741368,
+     1.0061337836734385
+    ]
+   },
+   "AR_vs_G_paired": {
+    "ratio": 1.2537276485758497,
+    "ci95": [
+     1.1949139086856229,
+     1.3054363046348154
+    ]
+   },
+   "MF_OBS_vs_G_paired": {
+    "ratio": 1.063371739392544,
+    "ci95": [
+     1.0384043912834575,
+     1.084490640111171
+    ]
+   },
+   "K16_vs_G_paired": {
+    "ratio": 0.5792093086965526,
+    "ci95": [
+     0.49512846255023385,
+     0.6623472234826842
+    ]
+   }
+  },
+  {
+   "group": "N",
+   "family": "wc3maps512",
+   "episodes": 1280,
+   "clusters": 20,
+   "theta_paired": {
+    "ratio": 0.9163573178834985,
+    "ci95": [
+     0.8917513875204768,
+     0.9391846141350682
+    ]
+   },
+   "theta_closed": {
+    "ratio": 0.9162180635794966,
+    "ci95": [
+     0.8868168393176206,
+     0.9449292690305983
+    ]
+   },
+   "PRED_vs_G_paired": {
+    "ratio": 0.9890761834747732,
+    "ci95": [
+     0.971666724029671,
+     1.0083006960085714
+    ]
+   },
+   "AR_vs_G_paired": {
+    "ratio": 1.2945404608377205,
+    "ci95": [
+     1.2435572527150522,
+     1.3579686694763138
+    ]
+   },
+   "MF_OBS_vs_G_paired": {
+    "ratio": 1.0793564520870884,
+    "ci95": [
+     1.0593940034918121,
+     1.100584284284533
+    ]
+   },
+   "K16_vs_G_paired": {
+    "ratio": 0.6563214065437624,
+    "ci95": [
+     0.5673124881886551,
+     0.7321033191826404
+    ]
+   }
+  },
+  {
+   "group": "P",
+   "family": "64room",
+   "episodes": 384,
+   "clusters": 6,
+   "theta_paired": {
+    "ratio": 0.9177979237686399,
+    "ci95": [
+     0.8784746660585946,
+     0.9466414540121387
+    ]
+   },
+   "theta_closed": {
+    "ratio": 0.9065641368314432,
+    "ci95": [
+     0.8556958712873399,
+     0.94166258436265
+    ]
+   },
+   "PRED_vs_G_paired": {
+    "ratio": 0.9995844345052071,
+    "ci95": [
+     0.9711377961520755,
+     1.0410275998893042
+    ]
+   },
+   "AR_vs_G_paired": {
+    "ratio": 1.3771702459949149,
+    "ci95": [
+     1.2933195654964433,
+     1.4858590102866296
+    ]
+   },
+   "MF_OBS_vs_G_paired": {
+    "ratio": 1.0891116754772525,
+    "ci95": [
+     1.0661667271800368,
+     1.121864772746542
+    ]
+   },
+   "K16_vs_G_paired": {
+    "ratio": 0.4988340675555474,
+    "ci95": [
+     0.29330791636343184,
+     0.6610440368010357
+    ]
+   }
+  },
+  {
+   "group": "P",
+   "family": "maze512-2",
+   "episodes": 640,
+   "clusters": 10,
+   "theta_paired": {
+    "ratio": 1.041244299807089,
+    "ci95": [
+     0.8750005558238084,
+     1.1572464200777515
+    ]
+   },
+   "theta_closed": {
+    "ratio": 1.0463644130169971,
+    "ci95": [
+     0.8739862304972684,
+     1.1612741973205027
+    ]
+   },
+   "PRED_vs_G_paired": {
+    "ratio": 0.8377510589145076,
+    "ci95": [
+     0.7245847969036593,
+     0.9037091356153667
+    ]
+   },
+   "AR_vs_G_paired": {
+    "ratio": 0.44516512036181777,
+    "ci95": [
+     0.4071845143465427,
+     0.4995746197928906
+    ]
+   },
+   "MF_OBS_vs_G_paired": {
+    "ratio": 0.804567246197379,
+    "ci95": [
+     0.7814472102392891,
+     0.8382676922079456
+    ]
+   },
+   "K16_vs_G_paired": {
+    "ratio": 0.1497251411397806,
+    "ci95": [
+     0.09076777067659994,
+     0.24350038367940427
+    ]
+   }
+  },
+  {
+   "group": "P",
+   "family": "maze512-32",
+   "episodes": 640,
+   "clusters": 10,
+   "theta_paired": {
+    "ratio": 0.8993236544156634,
+    "ci95": [
+     0.8723787201818587,
+     0.921378829864544
+    ]
+   },
+   "theta_closed": {
+    "ratio": 0.9006881211185415,
+    "ci95": [
+     0.8779750072553306,
+     0.9203728303396599
+    ]
+   },
+   "PRED_vs_G_paired": {
+    "ratio": 0.982009425750824,
+    "ci95": [
+     0.9614983657298042,
+     1.002728541824074
+    ]
+   },
+   "AR_vs_G_paired": {
+    "ratio": 1.4069640452614587,
+    "ci95": [
+     1.3668411026108005,
+     1.4498487969584462
+    ]
+   },
+   "MF_OBS_vs_G_paired": {
+    "ratio": 1.0919421733534693,
+    "ci95": [
+     1.0693404545895793,
+     1.118765492658789
+    ]
+   },
+   "K16_vs_G_paired": {
+    "ratio": 0.4922776913977935,
+    "ci95": [
+     0.3995343860850448,
+     0.5822582619428333
+    ]
+   }
+  }
+ ],
+ "EXPLORATORY_predictor_quality": {
+  "G": {
+   "events": 8718,
+   "failure_rate": 0.7397338839183298,
+   "auc": 0.9476261552742435,
+   "ece": 0.036821688300806205
+  },
+  "N": {
+   "events": 20413,
+   "failure_rate": 0.9007985107529516,
+   "auc": 0.9579337436922094,
+   "ece": 0.06495479626808981
+  },
+  "P": {
+   "events": 7132,
+   "failure_rate": 0.8512338754907459,
+   "auc": 0.8603837467753171,
+   "ece": 0.05256893348828207
+  },
+  "S": {
+   "events": 657,
+   "failure_rate": 0.9147640791476408,
+   "auc": 0.9405455193724743,
+   "ece": 0.0927381724427734
+  }
+ },
+ "EXPLORATORY_MF_OBS_FAM_vs_MF_OBS": {
+  "G": 0.9938329191459115,
+  "N": 1.0,
+  "P": 0.9839936912294185,
+  "S": 0.9593541412395806
+ },
+ "EXPLORATORY_MF_OBS_share_repair": {
+  "G": 0.125,
+  "N": 0.125,
+  "P": 0.125,
+  "S": 0.125
+ }
+}

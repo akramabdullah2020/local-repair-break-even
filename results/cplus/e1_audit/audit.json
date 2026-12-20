@@ -1,0 +1,1919 @@
+{
+ "status": "E1-Audit on existing data; new comparisons are exploratory or sensitivity analyses",
+ "A_holm_recomputed": {
+  "F1_H9": {
+   "n": 3,
+   "max_abs_diff": 0.0,
+   "groups": [
+    "G",
+    "N",
+    "P"
+   ]
+  },
+  "F2_H8": {
+   "n": 3,
+   "max_abs_diff": 0.0,
+   "groups": [
+    "G",
+    "N",
+    "P"
+   ]
+  },
+  "F3": {
+   "n": 12,
+   "max_abs_diff": 0.0,
+   "groups": [
+    "G",
+    "N",
+    "P"
+   ]
+  },
+  "F4": {
+   "n": 12,
+   "max_abs_diff": 0.0,
+   "groups": [
+    "G",
+    "N",
+    "P"
+   ]
+  }
+ },
+ "A_event_to_episode_consistency_max_abs_diff": {
+  "ARU_DSTAR": 0.0,
+  "K16_DSTAR": 0.0,
+  "G_DSTAR": 0.0
+ },
+ "B_ARU_vs_K16_EXPLORATORY": {
+  "G": {
+   "paired_ARU_over_K16": {
+    "ratio": 0.9859507562852221,
+    "ci95": [
+     0.9699435788525521,
+     0.9977004972449185
+    ]
+   },
+   "closed_ARU_over_K": {
+    "ratio": 0.9915388472140411,
+    "ci95": [
+     0.981916554311727,
+     0.9988074326037507
+    ]
+   },
+   "closed_path_ARU_over_K": {
+    "ratio": 1.0004204737470277,
+    "ci95": [
+     1.0001108352609236,
+     1.0008396993417898
+    ]
+   },
+   "event_cost_ARU_DSTAR": {
+    "mean": 1133.919821059876,
+    "p50": 658.0,
+    "p99": 7414.129999999999,
+    "p999": 23581.052000001575,
+    "max": 30072.0
+   },
+   "event_cost_K16_DSTAR": {
+    "mean": 1150.0775407203487,
+    "p50": 658.0,
+    "p99": 7655.259999999998,
+    "p999": 25528.188000000046,
+    "max": 48054.0
+   },
+   "event_cost_G_DSTAR": {
+    "mean": 1716.942303280569,
+    "p50": 1178.5,
+    "p99": 10079.239999999998,
+    "p999": 30495.0,
+    "max": 41440.0
+   },
+   "repair_attempt_work": {
+    "U_max": 28584.0,
+    "K16_max": 27320.0,
+    "U_p99": 4874.399999999994,
+    "K16_p99": 4874.399999999994,
+    "U_success": 0.552534985088323,
+    "K16_success": 0.5512732278045424,
+    "events": 8718
+   },
+   "events_ARU_costlier": {
+    "share": 0.00022941041523285156,
+    "share_K16_costlier": 0.0012617572837806837,
+    "sum_excess_ARU": 179.0,
+    "sum_excess_K16": 141042.0
+   }
+  },
+  "P": {
+   "paired_ARU_over_K16": {
+    "ratio": 0.904650398875612,
+    "ci95": [
+     0.771223502003829,
+     1.0
+    ]
+   },
+   "closed_ARU_over_K": {
+    "ratio": 0.9276404261026835,
+    "ci95": [
+     0.8427763147795801,
+     1.0
+    ]
+   },
+   "closed_path_ARU_over_K": {
+    "ratio": 1.000222409015873,
+    "ci95": [
+     1.0,
+     1.0006859352125357
+    ]
+   },
+   "event_cost_ARU_DSTAR": {
+    "mean": 645.6425967470556,
+    "p50": 104.0,
+    "p99": 4109.069999999999,
+    "p999": 13314.323000000577,
+    "max": 94526.0
+   },
+   "event_cost_K16_DSTAR": {
+    "mean": 713.692933258553,
+    "p50": 104.0,
+    "p99": 4109.069999999999,
+    "p999": 13314.323000000577,
+    "max": 260863.0
+   },
+   "event_cost_G_DSTAR": {
+    "mean": 1691.8785754346607,
+    "p50": 1197.0,
+    "p99": 8137.0,
+    "p999": 63215.0,
+    "max": 181732.0
+   },
+   "repair_attempt_work": {
+    "U_max": 94312.0,
+    "K16_max": 80000.0,
+    "U_p99": 2336.0,
+    "K16_p99": 2336.0,
+    "U_success": 0.7058328659562535,
+    "K16_success": 0.7052720134604599,
+    "events": 7132
+   },
+   "events_ARU_costlier": {
+    "share": 0.0,
+    "share_K16_costlier": 0.0005608524957936063,
+    "sum_excess_ARU": 0.0,
+    "sum_excess_K16": 485335.0
+   }
+  },
+  "N": {
+   "paired_ARU_over_K16": {
+    "ratio": 0.9633887818390888,
+    "ci95": [
+     0.9381024428026719,
+     0.9884897710400282
+    ]
+   },
+   "closed_ARU_over_K": {
+    "ratio": 0.9202447279819315,
+    "ci95": [
+     0.8778931053192988,
+     0.9639430450741763
+    ]
+   },
+   "closed_path_ARU_over_K": {
+    "ratio": 1.0104805612219294,
+    "ci95": [
+     1.0056731062624884,
+     1.01576100107477
+    ]
+   },
+   "event_cost_ARU_DSTAR": {
+    "mean": 1011.9152500857297,
+    "p50": 184.0,
+    "p99": 8788.0,
+    "p999": 60489.644000000044,
+    "max": 117305.0
+   },
+   "event_cost_K16_DSTAR": {
+    "mean": 1050.370597168471,
+    "p50": 184.0,
+    "p99": 8895.92000000006,
+    "p999": 68359.54400000148,
+    "max": 151820.0
+   },
+   "event_cost_G_DSTAR": {
+    "mean": 1630.6860334100818,
+    "p50": 1122.0,
+    "p99": 9540.1200000001,
+    "p999": 55792.896000004024,
+    "max": 98183.0
+   },
+   "repair_attempt_work": {
+    "U_max": 117232.0,
+    "K16_max": 80000.0,
+    "U_p99": 3048.0,
+    "K16_p99": 3048.0,
+    "U_success": 0.6023612403860286,
+    "K16_success": 0.6000097976779504,
+    "events": 20413
+   },
+   "events_ARU_costlier": {
+    "share": 0.0016166168618037525,
+    "share_K16_costlier": 0.0017145936413070103,
+    "sum_excess_ARU": 215164.0,
+    "sum_excess_K16": 1000153.0
+   }
+  },
+  "S": {
+   "paired_ARU_over_K16": {
+    "ratio": 0.9444286804946989,
+    "ci95": [
+     0.873473656407163,
+     1.0
+    ]
+   },
+   "closed_ARU_over_K": {
+    "ratio": 0.9283322129807066,
+    "ci95": [
+     0.8440533212241351,
+     1.0
+    ]
+   },
+   "closed_path_ARU_over_K": {
+    "ratio": 1.0042403776007907,
+    "ci95": [
+     1.0,
+     1.0087790154940293
+    ]
+   },
+   "event_cost_ARU_DSTAR": {
+    "mean": 1833.896499238965,
+    "p50": 144.0,
+    "p99": 35464.0,
+    "p999": 66211.0,
+    "max": 66211.0
+   },
+   "event_cost_K16_DSTAR": {
+    "mean": 1941.8051750380519,
+    "p50": 144.0,
+    "p99": 35464.0,
+    "p999": 66211.0,
+    "max": 66211.0
+   },
+   "event_cost_G_DSTAR": {
+    "mean": 2597.380517503805,
+    "p50": 1184.0,
+    "p99": 62523.11999999998,
+    "p999": 66211.0,
+    "max": 66211.0
+   },
+   "repair_attempt_work": {
+    "U_max": 35208.0,
+    "K16_max": 35208.0,
+    "U_p99": 19536.0,
+    "K16_p99": 19536.0,
+    "U_success": 0.6423135464231354,
+    "K16_success": 0.634703196347032,
+    "events": 657
+   },
+   "events_ARU_costlier": {
+    "share": 0.0030441400304414,
+    "share_K16_costlier": 0.0076103500761035,
+    "sum_excess_ARU": 41.0,
+    "sum_excess_K16": 70937.0
+   }
+  }
+ },
+ "C_OCU_gap_covered_vs_uncovered": {
+  "G": {
+   "cap6": {
+    "gap_all": 0.04144104610453703,
+    "gap_covered": 0.03957341191319497,
+    "gap_uncovered": 0.05947197337449017,
+    "episodes_covered": 3773,
+    "episodes_uncovered": 67,
+    "ARU_share_uncovered": 0.09385774921341968,
+    "OCU_saving_share_uncovered": 0.13469509307582275,
+    "OCU_saving_total": 409666.0
+   },
+   "cap8": {
+    "gap_all": 0.04144104610453703,
+    "gap_covered": 0.0398965714109889,
+    "gap_uncovered": 0.06208651621379657,
+    "episodes_covered": 3793,
+    "episodes_uncovered": 47,
+    "ARU_share_uncovered": 0.06960245765697744,
+    "OCU_saving_share_uncovered": 0.10427763104577875,
+    "OCU_saving_total": 409666.0
+   }
+  },
+  "P": {
+   "cap6": {
+    "gap_all": 0.007355056970853591,
+    "gap_covered": 0.00870376876151202,
+    "gap_uncovered": 0.005709643671566567,
+    "episodes_covered": 1456,
+    "episodes_uncovered": 208,
+    "ARU_share_uncovered": 0.4504527199573134,
+    "OCU_saving_share_uncovered": 0.34968111491673554,
+    "OCU_saving_total": 33868.0
+   },
+   "cap8": {
+    "gap_all": 0.007355056970853591,
+    "gap_covered": 0.008021560789955307,
+    "gap_uncovered": 0.006370636224460657,
+    "episodes_covered": 1475,
+    "episodes_uncovered": 189,
+    "ARU_share_uncovered": 0.4037154895093581,
+    "OCU_saving_share_uncovered": 0.34968111491673554,
+    "OCU_saving_total": 33868.0
+   }
+  },
+  "N": {
+   "cap6": {
+    "gap_all": 0.040799369642837924,
+    "gap_covered": 0.014939978210038452,
+    "gap_uncovered": 0.06441439188488274,
+    "episodes_covered": 3251,
+    "episodes_uncovered": 589,
+    "ARU_share_uncovered": 0.5226821201510866,
+    "OCU_saving_share_uncovered": 0.8252149779118872,
+    "OCU_saving_total": 842761.0
+   },
+   "cap8": {
+    "gap_all": 0.040799369642837924,
+    "gap_covered": 0.01584830390592762,
+    "gap_uncovered": 0.06784809130422498,
+    "episodes_covered": 3311,
+    "episodes_uncovered": 529,
+    "ARU_share_uncovered": 0.479830149031096,
+    "OCU_saving_share_uncovered": 0.7979427144825164,
+    "OCU_saving_total": 842761.0
+   }
+  },
+  "S": {
+   "cap6": {
+    "gap_all": 0.01195979649256762,
+    "gap_covered": 0.012715687977394308,
+    "gap_uncovered": 0.009221963925395649,
+    "episodes_covered": 110,
+    "episodes_uncovered": 18,
+    "ARU_share_uncovered": 0.21635695137234723,
+    "OCU_saving_share_uncovered": 0.16682859125607216,
+    "OCU_saving_total": 14410.0
+   },
+   "cap8": {
+    "gap_all": 0.01195979649256762,
+    "gap_covered": 0.015113424097783157,
+    "gap_uncovered": 0.0,
+    "episodes_covered": 111,
+    "episodes_uncovered": 17,
+    "ARU_share_uncovered": 0.20866400524537917,
+    "OCU_saving_share_uncovered": 0.0,
+    "OCU_saving_total": 14410.0
+   }
+  }
+ },
+ "D_H8_leave_one_cluster_out_SENSITIVITY": {
+  "G": {
+   "cap6": {
+    "delta": 0.0011499628084545542,
+    "upper95": 0.0017439320553551808,
+    "clusters": 240,
+    "positive_clusters": 21,
+    "top_cluster_share": 0.19687408989418503,
+    "share_draws_exactly_zero": 0.0,
+    "loco_delta_min": 0.0009303780756007253,
+    "loco_delta_max": 0.0011880344482703897,
+    "loco_upper95_max": 0.001815528435566009,
+    "loco_worst_cluster": "random|200|0.05|1001",
+    "loco_worst_delta": 0.0011878537485774526,
+    "without_all_positive_clusters": {
+     "delta": 0.0,
+     "upper95": 0.0
+    }
+   },
+   "cap8": {
+    "delta": 0.0013289542968235677,
+    "upper95": 0.0019524310738268885,
+    "clusters": 240,
+    "positive_clusters": 24,
+    "top_cluster_share": 0.1659167143909024,
+    "share_draws_exactly_zero": 0.0,
+    "loco_delta_min": 0.0011164209700980962,
+    "loco_delta_max": 0.001371767821871072,
+    "loco_upper95_max": 0.002029632254794466,
+    "loco_worst_cluster": "rooms|200|0.25|1002",
+    "loco_worst_delta": 0.001341885921143261,
+    "without_all_positive_clusters": {
+     "delta": 0.0,
+     "upper95": 0.0
+    }
+   }
+  },
+  "P": {
+   "cap6": {
+    "delta": 0.0003382713307538827,
+    "upper95": 0.00086297007740065,
+    "clusters": 26,
+    "positive_clusters": 1,
+    "top_cluster_share": 1.0,
+    "share_draws_exactly_zero": 0.333,
+    "loco_delta_min": 0.0,
+    "loco_delta_max": 0.0004035388851672589,
+    "loco_upper95_max": 0.0009807643293767664,
+    "loco_worst_cluster": "64room:f68f51d12e15",
+    "loco_worst_delta": 0.0004035388851672589,
+    "without_all_positive_clusters": {
+     "delta": 0.0,
+     "upper95": 0.0
+    }
+   },
+   "cap8": {
+    "delta": 0.00038605468501033425,
+    "upper95": 0.0009604866208588488,
+    "clusters": 26,
+    "positive_clusters": 2,
+    "top_cluster_share": 0.9528301886792453,
+    "share_draws_exactly_zero": 0.128,
+    "loco_delta_min": 2.050388712692152e-05,
+    "loco_delta_max": 0.0004545078387594852,
+    "loco_upper95_max": 0.0010661812134458778,
+    "loco_worst_cluster": "64room:f68f51d12e15",
+    "loco_worst_delta": 0.0004545078387594852,
+    "without_all_positive_clusters": {
+     "delta": 0.0,
+     "upper95": 0.0
+    }
+   }
+  },
+  "N": {
+   "cap6": {
+    "delta": 0.0025027420015404298,
+    "upper95": 0.0042737135000868965,
+    "clusters": 60,
+    "positive_clusters": 26,
+    "top_cluster_share": 0.4373480304749554,
+    "share_draws_exactly_zero": 0.0,
+    "loco_delta_min": 0.0014978440173030975,
+    "loco_delta_max": 0.0025985973724216745,
+    "loco_upper95_max": 0.004546293337124629,
+    "loco_worst_cluster": "bg512:26d27f41ed3c",
+    "loco_worst_delta": 0.0025560485074297137,
+    "without_all_positive_clusters": {
+     "delta": 0.0,
+     "upper95": 0.0
+    }
+   },
+   "cap8": {
+    "delta": 0.0027221676529161323,
+    "upper95": 0.004750485021061881,
+    "clusters": 60,
+    "positive_clusters": 31,
+    "top_cluster_share": 0.45916099695716095,
+    "share_draws_exactly_zero": 0.0,
+    "loco_delta_min": 0.0015710674896588026,
+    "loco_delta_max": 0.0028175371821661235,
+    "loco_upper95_max": 0.004843142134624417,
+    "loco_worst_cluster": "wc3maps512:73c56f679f40",
+    "loco_worst_delta": 0.0028175371821661235,
+    "without_all_positive_clusters": {
+     "delta": 0.0,
+     "upper95": 0.0
+    }
+   }
+  }
+ },
+ "E_delta_needed_on_uncovered_EXPLORATORY": {
+  "G": {
+   "cap6": {
+    "delta_covered": 0.0011499628084545542,
+    "delta_needed_on_uncovered": 0.09544198734253616,
+    "ratio_needed_to_covered": 82.99571659261011,
+    "full_sample_delta_if_uncovered_like_covered": 0.0011499628084545542,
+    "trivial_upper_bound_uncovered": 0.9405280266255098,
+    "note": "Delta_unc = sum(OCU - EOU)/sum(ARU) on uncovered episodes; EOU unknown there"
+   },
+   "cap8": {
+    "delta_covered": 0.0013289542968235677,
+    "delta_needed_on_uncovered": 0.1259085452346902,
+    "ratio_needed_to_covered": 94.74256980517205,
+    "full_sample_delta_if_uncovered_like_covered": 0.0013289542968235677,
+    "trivial_upper_bound_uncovered": 0.9379134837862034,
+    "note": "Delta_unc = sum(OCU - EOU)/sum(ARU) on uncovered episodes; EOU unknown there"
+   }
+  },
+  "P": {
+   "cap6": {
+    "delta_covered": 0.0003382713307538827,
+    "delta_needed_on_uncovered": 0.021787200910226064,
+    "ratio_needed_to_covered": 64.40747095436787,
+    "full_sample_delta_if_uncovered_like_covered": 0.0003382713307538827,
+    "trivial_upper_bound_uncovered": 0.9942903563284334,
+    "note": "Delta_unc = sum(OCU - EOU)/sum(ARU) on uncovered episodes; EOU unknown there"
+   },
+   "cap8": {
+    "delta_covered": 0.00038605468501033425,
+    "delta_needed_on_uncovered": 0.024199719418740634,
+    "ratio_needed_to_covered": 62.68469301983172,
+    "full_sample_delta_if_uncovered_like_covered": 0.00038605468501033425,
+    "trivial_upper_bound_uncovered": 0.9936293637755393,
+    "note": "Delta_unc = sum(OCU - EOU)/sum(ARU) on uncovered episodes; EOU unknown there"
+   }
+  },
+  "N": {
+   "cap6": {
+    "delta_covered": 0.0025027420015404298,
+    "delta_needed_on_uncovered": 0.016846561522844146,
+    "ratio_needed_to_covered": 6.731241779006842,
+    "full_sample_delta_if_uncovered_like_covered": 0.0025027420015404298,
+    "trivial_upper_bound_uncovered": 0.9355856081151173,
+    "note": "Delta_unc = sum(OCU - EOU)/sum(ARU) on uncovered episodes; EOU unknown there"
+   },
+   "cap8": {
+    "delta_covered": 0.0027221676529161323,
+    "delta_needed_on_uncovered": 0.017889685496010686,
+    "ratio_needed_to_covered": 6.571852941109741,
+    "full_sample_delta_if_uncovered_like_covered": 0.0027221676529161323,
+    "trivial_upper_bound_uncovered": 0.932151908695775,
+    "note": "Delta_unc = sum(OCU - EOU)/sum(ARU) on uncovered episodes; EOU unknown there"
+   }
+  }
+ },
+ "F_H2E_minus_v3_cap6_COMPLETION": {
+  "G": {
+   "g2_e1": 0.04072337472164955,
+   "g2_v3": 0.058447902914590455,
+   "diff": -0.017724528192940903,
+   "ci95": [
+    -0.03504156193020923,
+    -0.0002632471862092526
+   ],
+   "v3_episodes": 16728,
+   "e1_episodes": 3773
+  },
+  "P": {
+   "g2_e1": 0.009042040092265835,
+   "g2_v3": 0.058447902914590455,
+   "diff": -0.04940586282232462,
+   "ci95": [
+    -0.0653282434266824,
+    -0.030181275882439684
+   ],
+   "v3_episodes": 16728,
+   "e1_episodes": 1456
+  },
+  "N": {
+   "g2_e1": 0.017442720211578888,
+   "g2_v3": 0.058447902914590455,
+   "diff": -0.04100518270301157,
+   "ci95": [
+    -0.05785933119299505,
+    -0.023723222300652085
+   ],
+   "v3_episodes": 16728,
+   "e1_episodes": 3251
+  }
+ },
+ "G_closed_loop_unified_table": {
+  "G": [
+   {
+    "policy": "G_ASTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 17434.772916666665,
+    "edges_vs_G_DSTAR": 4.547614024329193,
+    "edges_ci95": [
+     4.035498749886653,
+     5.100054775038987
+    ],
+    "path_vs_G_DSTAR": 1.000049032654393,
+    "path_ci95": [
+     0.9997010022135556,
+     1.000415569350125
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3833.828645833333,
+    "edges_vs_G_DSTAR": 1.0,
+    "edges_ci95": [
+     1.0,
+     1.0
+    ],
+    "path_vs_G_DSTAR": 1.0,
+    "path_ci95": [
+     1.0,
+     1.0
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3904.6041666666665,
+    "edges_vs_G_DSTAR": 1.0184607939925154,
+    "edges_ci95": [
+     0.9769740286309828,
+     1.0578719561973982
+    ],
+    "path_vs_G_DSTAR": 1.0220194602944643,
+    "path_ci95": [
+     1.020025846634412,
+     1.0241645072378605
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 2044.0622395833334,
+    "edges_vs_G_DSTAR": 0.533164736458645,
+    "edges_ci95": [
+     0.4945996179393583,
+     0.5743878228083553
+    ],
+    "path_vs_G_DSTAR": 1.0709757767076717,
+    "path_ci95": [
+     1.0647161326765675,
+     1.0774702432896517
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3531.12109375,
+    "edges_vs_G_DSTAR": 0.9210430146865534,
+    "edges_ci95": [
+     0.9009484077669907,
+     0.9398331123112879
+    ],
+    "path_vs_G_DSTAR": 1.0161611360820275,
+    "path_ci95": [
+     1.0146912470068177,
+     1.017674737516012
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3524.75078125,
+    "edges_vs_G_DSTAR": 0.9193814087337356,
+    "edges_ci95": [
+     0.903221220216592,
+     0.9347510390775066
+    ],
+    "path_vs_G_DSTAR": 1.0158649012995298,
+    "path_ci95": [
+     1.0143237457912195,
+     1.0174465721909198
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3551.4140625,
+    "edges_vs_G_DSTAR": 0.9263361486851359,
+    "edges_ci95": [
+     0.9090747512700357,
+     0.9419316641947527
+    ],
+    "path_vs_G_DSTAR": 1.0142329425118306,
+    "path_ci95": [
+     1.0128213578933,
+     1.0157025392411645
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 2061.504947916667,
+    "edges_vs_G_DSTAR": 0.5377144203242217,
+    "edges_ci95": [
+     0.49957509930524713,
+     0.5784899162309594
+    ],
+    "path_vs_G_DSTAR": 1.0705256487768413,
+    "path_ci95": [
+     1.0643538797829466,
+     1.0770559849572154
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3089.174739583333,
+    "edges_vs_G_DSTAR": 0.8057675563931889,
+    "edges_ci95": [
+     0.7576101704118701,
+     0.8567463126677725
+    ],
+    "path_vs_G_DSTAR": 1.0670948221055432,
+    "path_ci95": [
+     1.061443628813211,
+     1.0726488312980416
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3734.7184895833334,
+    "edges_vs_G_DSTAR": 0.9741485169511385,
+    "edges_ci95": [
+     0.95733908860953,
+     0.9919106170027104
+    ],
+    "path_vs_G_DSTAR": 1.006768823720608,
+    "path_ci95": [
+     1.0058297338354332,
+     1.0077383997819447
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 3142.491666666667,
+    "edges_vs_G_DSTAR": 0.8196745230337765,
+    "edges_ci95": [
+     0.7987700090813038,
+     0.8398860729182712
+    ],
+    "path_vs_G_DSTAR": 1.0220194602944643,
+    "path_ci95": [
+     1.020025846634412,
+     1.0241645072378605
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 2044.0622395833334,
+    "edges_vs_G_DSTAR": 0.533164736458645,
+    "edges_ci95": [
+     0.4945996179393583,
+     0.5743878228083553
+    ],
+    "path_vs_G_DSTAR": 1.0709757767076717,
+    "path_ci95": [
+     1.0647161326765675,
+     1.0774702432896517
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 1895.0973958333334,
+    "edges_vs_G_DSTAR": 0.4943093630157299,
+    "edges_ci95": [
+     0.4593343406928549,
+     0.5295215898369268
+    ],
+    "path_vs_G_DSTAR": 1.0519470212293784,
+    "path_ci95": [
+     1.047006368990015,
+     1.056878192850504
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 3739.10234375,
+    "edges_vs_G_DSTAR": 0.975291983332045,
+    "edges_ci95": [
+     0.9512795452988023,
+     0.9997113641107714
+    ],
+    "path_vs_G_DSTAR": 1.011807608056622,
+    "path_ci95": [
+     1.010637381844356,
+     1.0130342883326564
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 3538.3786458333334,
+    "edges_vs_G_DSTAR": 0.9229360445409839,
+    "edges_ci95": [
+     0.9064389079080529,
+     0.9387369944985616
+    ],
+    "path_vs_G_DSTAR": 1.0170436985640872,
+    "path_ci95": [
+     1.015587301034548,
+     1.0186861712201551
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   }
+  ],
+  "P": [
+   {
+    "policy": "G_ASTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 53242.24038461538,
+    "edges_vs_G_DSTAR": 7.390338356956617,
+    "edges_ci95": [
+     5.184300562149383,
+     10.161168866344887
+    ],
+    "path_vs_G_DSTAR": 1.0001810300493987,
+    "path_ci95": [
+     0.9997707327117814,
+     1.0005035116491596
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 7204.303485576923,
+    "edges_vs_G_DSTAR": 1.0,
+    "edges_ci95": [
+     1.0,
+     1.0
+    ],
+    "path_vs_G_DSTAR": 1.0,
+    "path_ci95": [
+     1.0,
+     1.0
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 8867.22295673077,
+    "edges_vs_G_DSTAR": 1.2308230732482364,
+    "edges_ci95": [
+     1.1297674088256788,
+     1.321678454981629
+    ],
+    "path_vs_G_DSTAR": 1.0058266807287575,
+    "path_ci95": [
+     1.005422689639884,
+     1.0062614056491446
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 2254.748798076923,
+    "edges_vs_G_DSTAR": 0.3129724896502416,
+    "edges_ci95": [
+     0.2519446248696043,
+     0.3765211931327577
+    ],
+    "path_vs_G_DSTAR": 1.0261186983789508,
+    "path_ci95": [
+     1.0202869603524571,
+     1.032883041541729
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 6950.203125,
+    "edges_vs_G_DSTAR": 0.9647293647351706,
+    "edges_ci95": [
+     0.9453096443028419,
+     0.9840421103396624
+    ],
+    "path_vs_G_DSTAR": 1.0037039331588236,
+    "path_ci95": [
+     1.003349064583793,
+     1.00409297708854
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 6921.399038461538,
+    "edges_vs_G_DSTAR": 0.9607311868965873,
+    "edges_ci95": [
+     0.9514388426473736,
+     0.9690955763308027
+    ],
+    "path_vs_G_DSTAR": 1.0034105024497293,
+    "path_ci95": [
+     1.0030531993984828,
+     1.0037729507158837
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 6882.388822115385,
+    "edges_vs_G_DSTAR": 0.955316337782547,
+    "edges_ci95": [
+     0.9419450933321665,
+     0.9660692247198445
+    ],
+    "path_vs_G_DSTAR": 1.0031310803418092,
+    "path_ci95": [
+     1.0027370028652172,
+     1.0035797310373122
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 2430.6280048076924,
+    "edges_vs_G_DSTAR": 0.3373855654018227,
+    "edges_ci95": [
+     0.2520997229976625,
+     0.4355340792533544
+    ],
+    "path_vs_G_DSTAR": 1.0258905310755408,
+    "path_ci95": [
+     1.020001698880175,
+     1.0327001916021894
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 5250.708533653846,
+    "edges_vs_G_DSTAR": 0.7288294481438503,
+    "edges_ci95": [
+     0.6305537952627853,
+     0.8196331406160319
+    ],
+    "path_vs_G_DSTAR": 1.024644024215914,
+    "path_ci95": [
+     1.0194582354860178,
+     1.0304568401450716
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "kind": "operational",
+    "episodes": 1664,
+    "edges_per_episode": 7500.837740384615,
+    "edges_vs_G_DSTAR": 1.041160711150128,
+    "edges_ci95": [
+     1.005960818029016,
+     1.0717257337691353
+    ],
+    "path_vs_G_DSTAR": 1.001489540380866,
+    "path_ci95": [
+     1.0013531462047236,
+     1.0016281632281279
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "kind": "reference",
+    "episodes": 1664,
+    "edges_per_episode": 6090.8671875,
+    "edges_vs_G_DSTAR": 0.8454484461536036,
+    "edges_ci95": [
+     0.7929463300100877,
+     0.8895446915903183
+    ],
+    "path_vs_G_DSTAR": 1.0058266807287575,
+    "path_ci95": [
+     1.005422689639884,
+     1.0062614056491446
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "kind": "reference",
+    "episodes": 1664,
+    "edges_per_episode": 2254.748798076923,
+    "edges_vs_G_DSTAR": 0.3129724896502416,
+    "edges_ci95": [
+     0.2519446248696043,
+     0.3765211931327577
+    ],
+    "path_vs_G_DSTAR": 1.0261186983789508,
+    "path_ci95": [
+     1.0202869603524571,
+     1.032883041541729
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "kind": "reference",
+    "episodes": 1664,
+    "edges_per_episode": 2260.2908653846152,
+    "edges_vs_G_DSTAR": 0.31374176142214677,
+    "edges_ci95": [
+     0.252296865384183,
+     0.3763447511849396
+    ],
+    "path_vs_G_DSTAR": 1.0255338179108529,
+    "path_ci95": [
+     1.0200073474643374,
+     1.0318199269265549
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "kind": "reference",
+    "episodes": 1664,
+    "edges_per_episode": 7435.921875,
+    "edges_vs_G_DSTAR": 1.0321500044920067,
+    "edges_ci95": [
+     0.9935414002006264,
+     1.0682798189704052
+    ],
+    "path_vs_G_DSTAR": 1.0018023403250214,
+    "path_ci95": [
+     1.0016388575314146,
+     1.0019727410483197
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "kind": "reference",
+    "episodes": 1664,
+    "edges_per_episode": 6404.659254807692,
+    "edges_vs_G_DSTAR": 0.8890046439090017,
+    "edges_ci95": [
+     0.8581045143531234,
+     0.9169541380687107
+    ],
+    "path_vs_G_DSTAR": 1.005215298708368,
+    "path_ci95": [
+     1.0049129961997159,
+     1.0055464127941767
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   }
+  ],
+  "N": [
+   {
+    "policy": "G_ASTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 32312.76875,
+    "edges_vs_G_DSTAR": 3.806428755599887,
+    "edges_ci95": [
+     3.211881408774906,
+     4.543349131647887
+    ],
+    "path_vs_G_DSTAR": 1.0003139520698319,
+    "path_ci95": [
+     0.9992552700826471,
+     1.0014083309880417
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 8488.998697916666,
+    "edges_vs_G_DSTAR": 1.0,
+    "edges_ci95": [
+     1.0,
+     1.0
+    ],
+    "path_vs_G_DSTAR": 1.0,
+    "path_ci95": [
+     1.0,
+     1.0
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 11650.150260416667,
+    "edges_vs_G_DSTAR": 1.3723821471754727,
+    "edges_ci95": [
+     1.332774800367412,
+     1.4123972889097862
+    ],
+    "path_vs_G_DSTAR": 1.0129742136833069,
+    "path_ci95": [
+     1.012104984428871,
+     1.0138470582015489
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3408.2200520833335,
+    "edges_vs_G_DSTAR": 0.40148669747349164,
+    "edges_ci95": [
+     0.3605268544346322,
+     0.4424562673422146
+    ],
+    "path_vs_G_DSTAR": 1.0863001690057095,
+    "path_ci95": [
+     1.0754296376067167,
+     1.097085190888199
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 8503.464583333332,
+    "edges_vs_G_DSTAR": 1.001704074406351,
+    "edges_ci95": [
+     0.9896061167567057,
+     1.0139634017455323
+    ],
+    "path_vs_G_DSTAR": 1.009882991271481,
+    "path_ci95": [
+     1.0092275537387985,
+     1.0105304115961515
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 8282.980208333332,
+    "edges_vs_G_DSTAR": 0.9757311201338865,
+    "edges_ci95": [
+     0.9689918116499445,
+     0.9820267339054094
+    ],
+    "path_vs_G_DSTAR": 1.0094536329177874,
+    "path_ci95": [
+     1.0087962384955493,
+     1.0101384814428398
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 8206.99140625,
+    "edges_vs_G_DSTAR": 0.9667796754715163,
+    "edges_ci95": [
+     0.9611976396680615,
+     0.9714509800466058
+    ],
+    "path_vs_G_DSTAR": 1.0086887193010112,
+    "path_ci95": [
+     1.0080374192996184,
+     1.0092853045032721
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 3703.6018229166666,
+    "edges_vs_G_DSTAR": 0.4362825292723379,
+    "edges_ci95": [
+     0.38789483217809395,
+     0.48437093513940604
+    ],
+    "path_vs_G_DSTAR": 1.0750332175535318,
+    "path_ci95": [
+     1.0670766126660214,
+     1.083022061172474
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 7627.5078125,
+    "edges_vs_G_DSTAR": 0.898516784361377,
+    "edges_ci95": [
+     0.8542292050379682,
+     0.9403124716755641
+    ],
+    "path_vs_G_DSTAR": 1.0682373312703142,
+    "path_ci95": [
+     1.0610386693279945,
+     1.0757818710427394
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "kind": "operational",
+    "episodes": 3840,
+    "edges_per_episode": 9237.744010416667,
+    "edges_vs_G_DSTAR": 1.0882018408936445,
+    "edges_ci95": [
+     1.0748423108555152,
+     1.1014281652332862
+    ],
+    "path_vs_G_DSTAR": 1.003643219926302,
+    "path_ci95": [
+     1.003409102511035,
+     1.003860488971523
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 7969.348177083333,
+    "edges_vs_G_DSTAR": 0.9387854163576602,
+    "edges_ci95": [
+     0.9312938681458541,
+     0.9451296452120085
+    ],
+    "path_vs_G_DSTAR": 1.0129742136833069,
+    "path_ci95": [
+     1.012104984428871,
+     1.0138470582015489
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 3408.2200520833335,
+    "edges_vs_G_DSTAR": 0.40148669747349164,
+    "edges_ci95": [
+     0.3605268544346322,
+     0.4424562673422146
+    ],
+    "path_vs_G_DSTAR": 1.0863001690057095,
+    "path_ci95": [
+     1.0754296376067167,
+     1.097085190888199
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 3235.9765625,
+    "edges_vs_G_DSTAR": 0.3811964965071981,
+    "edges_ci95": [
+     0.3479494231415602,
+     0.4150130118640558
+    ],
+    "path_vs_G_DSTAR": 1.0725823804424057,
+    "path_ci95": [
+     1.0646754241788192,
+     1.08044440400942
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 9237.744010416667,
+    "edges_vs_G_DSTAR": 1.0882018408936445,
+    "edges_ci95": [
+     1.0748423108555152,
+     1.1014281652332862
+    ],
+    "path_vs_G_DSTAR": 1.003643219926302,
+    "path_ci95": [
+     1.003409102511035,
+     1.003860488971523
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "kind": "reference",
+    "episodes": 3840,
+    "edges_per_episode": 8140.922135416667,
+    "edges_vs_G_DSTAR": 0.9589967468618621,
+    "edges_ci95": [
+     0.9534254632547101,
+     0.9639863818868706
+    ],
+    "path_vs_G_DSTAR": 1.0114437427517005,
+    "path_ci95": [
+     1.010777146797639,
+     1.0121137117764822
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   }
+  ],
+  "S": [
+   {
+    "policy": "G_ASTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 25986.875,
+    "edges_vs_G_DSTAR": 2.0123780196378553,
+    "edges_ci95": [
+     1.4976280376716244,
+     2.6287724392082414
+    ],
+    "path_vs_G_DSTAR": 1.0004366337389954,
+    "path_ci95": [
+     1.0004340872763187,
+     1.0004393279799406
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 12913.515625,
+    "edges_vs_G_DSTAR": 1.0,
+    "edges_ci95": [
+     1.0,
+     1.0
+    ],
+    "path_vs_G_DSTAR": 1.0,
+    "path_ci95": [
+     1.0,
+     1.0
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 16488.53125,
+    "edges_vs_G_DSTAR": 1.2768429395074201,
+    "edges_ci95": [
+     1.2453251858768044,
+     1.3145843054829904
+    ],
+    "path_vs_G_DSTAR": 1.0087364293842422,
+    "path_ci95": [
+     1.007425130003757,
+     1.0099758044060345
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 7228.734375,
+    "edges_vs_G_DSTAR": 0.5597805109714264,
+    "edges_ci95": [
+     0.5139889842980382,
+     0.5980209407692196
+    ],
+    "path_vs_G_DSTAR": 1.0793488081232532,
+    "path_ci95": [
+     1.0777826236663355,
+     1.080829087855182
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 13144.5390625,
+    "edges_vs_G_DSTAR": 1.0178900497903722,
+    "edges_ci95": [
+     0.9877545702666448,
+     1.0430561399574345
+    ],
+    "path_vs_G_DSTAR": 1.0068053638684034,
+    "path_ci95": [
+     1.0052374627945544,
+     1.0082872660613642
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 13072.265625,
+    "edges_vs_G_DSTAR": 1.0122933215562668,
+    "edges_ci95": [
+     0.9970978424592428,
+     1.0249830415518062
+    ],
+    "path_vs_G_DSTAR": 1.0063065507121194,
+    "path_ci95": [
+     1.005460048481816,
+     1.0071066225612657
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 12855.8984375,
+    "edges_vs_G_DSTAR": 0.9955382260591797,
+    "edges_ci95": [
+     0.9891970077067371,
+     1.000833767240164
+    ],
+    "path_vs_G_DSTAR": 1.0061983961233745,
+    "path_ci95": [
+     1.0050049018167773,
+     1.0073264276425387
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 7786.796875,
+    "edges_vs_G_DSTAR": 0.6029958921430429,
+    "edges_ci95": [
+     0.5980209407692196,
+     0.6089532158378301
+    ],
+    "path_vs_G_DSTAR": 1.0747912872233862,
+    "path_ci95": [
+     1.0684030963297872,
+     1.080829087855182
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 12574.9140625,
+    "edges_vs_G_DSTAR": 0.9737792888991065,
+    "edges_ci95": [
+     0.9365304402757316,
+     1.0183834331074622
+    ],
+    "path_vs_G_DSTAR": 1.0652218869110799,
+    "path_ci95": [
+     1.0602245635455383,
+     1.0699451086613863
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_DSTAR",
+    "kind": "operational",
+    "episodes": 128,
+    "edges_per_episode": 13633.640625,
+    "edges_vs_G_DSTAR": 1.0557652169178369,
+    "edges_ci95": [
+     1.0417483133144079,
+     1.0725499502126432
+    ],
+    "path_vs_G_DSTAR": 1.0031429933138887,
+    "path_ci95": [
+     1.0031117484867171,
+     1.0031760513647558
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "kind": "reference",
+    "episodes": 128,
+    "edges_per_episode": 12518.96875,
+    "edges_vs_G_DSTAR": 0.9694469820258571,
+    "edges_ci95": [
+     0.9583806944704792,
+     0.978688420849288
+    ],
+    "path_vs_G_DSTAR": 1.0087364293842422,
+    "path_ci95": [
+     1.007425130003757,
+     1.0099758044060345
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "kind": "reference",
+    "episodes": 128,
+    "edges_per_episode": 7228.734375,
+    "edges_vs_G_DSTAR": 0.5597805109714264,
+    "edges_ci95": [
+     0.5139889842980382,
+     0.5980209407692196
+    ],
+    "path_vs_G_DSTAR": 1.0793488081232532,
+    "path_ci95": [
+     1.0777826236663355,
+     1.080829087855182
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "kind": "reference",
+    "episodes": 128,
+    "edges_per_episode": 7153.8515625,
+    "edges_vs_G_DSTAR": 0.5539817173141028,
+    "edges_ci95": [
+     0.5088440691891375,
+     0.5916760941946042
+    ],
+    "path_vs_G_DSTAR": 1.0622980420854458,
+    "path_ci95": [
+     1.0593042949249452,
+     1.0651275831555505
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_OBS_FAM_DSTAR",
+    "kind": "reference",
+    "episodes": 128,
+    "edges_per_episode": 12913.515625,
+    "edges_vs_G_DSTAR": 1.0,
+    "edges_ci95": [
+     1.0,
+     1.0
+    ],
+    "path_vs_G_DSTAR": 1.0,
+    "path_ci95": [
+     1.0,
+     1.0
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "MF_CELL_DSTAR",
+    "kind": "reference",
+    "episodes": 128,
+    "edges_per_episode": 12695.203125,
+    "edges_vs_G_DSTAR": 0.983094262914945,
+    "edges_ci95": [
+     0.9706327713809776,
+     0.9935008343223448
+    ],
+    "path_vs_G_DSTAR": 1.0085435236018592,
+    "path_ci95": [
+     1.007425130003757,
+     1.0096005736627744
+    ],
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   }
+  ]
+ },
+ "G_pareto_edges_vs_path_EXPLORATORY": {
+  "G": {
+   "nondominated": [
+    "ARU_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "PREDTAU_DSTAR",
+    "PREDGEN_DSTAR",
+    "MF_OBS_DSTAR",
+    "G_DSTAR"
+   ],
+   "dominated_by": {
+    "G_ASTAR": [
+     "G_DSTAR"
+    ],
+    "G_DSTAR": [],
+    "AR_DSTAR": [
+     "G_DSTAR",
+     "PRED_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR",
+     "MF_OBS_DSTAR"
+    ],
+    "ARU_DSTAR": [],
+    "PRED_DSTAR": [
+     "PREDTAU_DSTAR"
+    ],
+    "PREDTAU_DSTAR": [],
+    "PREDGEN_DSTAR": [],
+    "K_DSTAR": [],
+    "A_DSTAR": [],
+    "MF_OBS_DSTAR": []
+   },
+   "bootstrap_share_nondominated": {
+    "G_ASTAR": 0.367,
+    "G_DSTAR": 1.0,
+    "AR_DSTAR": 0.0,
+    "ARU_DSTAR": 0.995,
+    "PRED_DSTAR": 0.493,
+    "PREDTAU_DSTAR": 0.909,
+    "PREDGEN_DSTAR": 1.0,
+    "K_DSTAR": 1.0,
+    "A_DSTAR": 1.0,
+    "MF_OBS_DSTAR": 0.999
+   }
+  },
+  "P": {
+   "nondominated": [
+    "ARU_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "PREDGEN_DSTAR",
+    "G_DSTAR"
+   ],
+   "dominated_by": {
+    "G_ASTAR": [
+     "G_DSTAR"
+    ],
+    "G_DSTAR": [],
+    "AR_DSTAR": [
+     "G_DSTAR",
+     "PRED_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR",
+     "MF_OBS_DSTAR"
+    ],
+    "ARU_DSTAR": [],
+    "PRED_DSTAR": [
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR"
+    ],
+    "PREDTAU_DSTAR": [
+     "PREDGEN_DSTAR"
+    ],
+    "PREDGEN_DSTAR": [],
+    "K_DSTAR": [],
+    "A_DSTAR": [],
+    "MF_OBS_DSTAR": [
+     "G_DSTAR"
+    ]
+   },
+   "bootstrap_share_nondominated": {
+    "G_ASTAR": 0.131,
+    "G_DSTAR": 1.0,
+    "AR_DSTAR": 0.0,
+    "ARU_DSTAR": 1.0,
+    "PRED_DSTAR": 0.137,
+    "PREDTAU_DSTAR": 0.016,
+    "PREDGEN_DSTAR": 1.0,
+    "K_DSTAR": 1.0,
+    "A_DSTAR": 1.0,
+    "MF_OBS_DSTAR": 0.019
+   }
+  },
+  "N": {
+   "nondominated": [
+    "ARU_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "PREDGEN_DSTAR",
+    "G_DSTAR"
+   ],
+   "dominated_by": {
+    "G_ASTAR": [
+     "G_DSTAR"
+    ],
+    "G_DSTAR": [],
+    "AR_DSTAR": [
+     "G_DSTAR",
+     "PRED_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR",
+     "MF_OBS_DSTAR"
+    ],
+    "ARU_DSTAR": [],
+    "PRED_DSTAR": [
+     "G_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR"
+    ],
+    "PREDTAU_DSTAR": [
+     "PREDGEN_DSTAR"
+    ],
+    "PREDGEN_DSTAR": [],
+    "K_DSTAR": [],
+    "A_DSTAR": [],
+    "MF_OBS_DSTAR": [
+     "G_DSTAR"
+    ]
+   },
+   "bootstrap_share_nondominated": {
+    "G_ASTAR": 0.26,
+    "G_DSTAR": 1.0,
+    "AR_DSTAR": 0.0,
+    "ARU_DSTAR": 1.0,
+    "PRED_DSTAR": 0.0,
+    "PREDTAU_DSTAR": 0.0,
+    "PREDGEN_DSTAR": 1.0,
+    "K_DSTAR": 1.0,
+    "A_DSTAR": 1.0,
+    "MF_OBS_DSTAR": 0.0
+   }
+  },
+  "S": {
+   "nondominated": [
+    "ARU_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "PREDGEN_DSTAR",
+    "G_DSTAR"
+   ],
+   "dominated_by": {
+    "G_ASTAR": [
+     "G_DSTAR"
+    ],
+    "G_DSTAR": [],
+    "AR_DSTAR": [
+     "G_DSTAR",
+     "PRED_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR",
+     "MF_OBS_DSTAR"
+    ],
+    "ARU_DSTAR": [],
+    "PRED_DSTAR": [
+     "G_DSTAR",
+     "PREDTAU_DSTAR",
+     "PREDGEN_DSTAR"
+    ],
+    "PREDTAU_DSTAR": [
+     "G_DSTAR",
+     "PREDGEN_DSTAR"
+    ],
+    "PREDGEN_DSTAR": [],
+    "K_DSTAR": [],
+    "A_DSTAR": [],
+    "MF_OBS_DSTAR": [
+     "G_DSTAR"
+    ]
+   },
+   "bootstrap_share_nondominated": {
+    "G_ASTAR": 0.0,
+    "G_DSTAR": 1.0,
+    "AR_DSTAR": 0.0,
+    "ARU_DSTAR": 1.0,
+    "PRED_DSTAR": 0.242,
+    "PREDTAU_DSTAR": 0.0,
+    "PREDGEN_DSTAR": 0.76,
+    "K_DSTAR": 1.0,
+    "A_DSTAR": 0.758,
+    "MF_OBS_DSTAR": 0.0
+   }
+  }
+ }
+}
