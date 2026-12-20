@@ -1,18 +1,39 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "When Does Local Path Repair Pay Off? Code and data"
+title: "When Does Local Path Repair Pay Off? Counterfactual Oracles and Closed-Loop Evaluation for Mobile Robots with Limited Perception: Code and Data"
 type: software
 authors:
   - family-names: "Abdullah"
-    given-names: "Akram Ahmed Ahmed"
-version: "1.0.1"
-date-released: "2026-11-22"
+    given-names: "Akram A."
+    orcid: "https://orcid.org/0009-0009-7724-8729"
+version: "2.0.0"
 license: MIT
-keywords:
-  - path replanning
-  - local path repair
-  - D* Lite
-  - mobile robot navigation
-  - break-even analysis
 doi: "10.5281/zenodo.24428969"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24428969"
+    description: "Concept DOI (all versions; resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.24429438"
+    description: "Version 1.0.1 (superseded)"
+  - type: doi
+    value: "10.5281/zenodo.24428970"
+    description: "Version 1.0.0 (superseded)"
 repository-code: "https://github.com/akramabdullah2020/local-repair-break-even"
+abstract: >-
+  Code, result tables and audit outputs for a study of when local path repair
+  pays off for a mobile robot with a limited perception range, compared with
+  incremental (D* Lite) and from-scratch (A*) replanning. It includes exact
+  myopic and episode-level counterfactual oracles within an explicit decision
+  space, paired event-level and closed-loop evaluation, a frozen external
+  holdout (E1), observable model-free baselines, budgeted and adaptive repair,
+  and run-time and memory measurements (D-8).
+keywords:
+  - mobile robot navigation
+  - local path repair
+  - incremental replanning
+  - D* Lite
+  - counterfactual oracle
+  - closed-loop evaluation
+  - limited perception
+  - external validation

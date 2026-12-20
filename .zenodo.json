@@ -1,0 +1,32 @@
+{
+  "title": "When Does Local Path Repair Pay Off? Counterfactual Oracles and Closed-Loop Evaluation for Mobile Robots with Limited Perception: Code and Data",
+  "upload_type": "software",
+  "version": "2.0.0",
+  "creators": [
+    {
+      "name": "Abdullah, Akram A.",
+      "orcid": "0009-0009-7724-8729"
+    }
+  ],
+  "description": "<p>Code, result tables and audit outputs for a study of when local path repair pays off for a mobile robot with a limited perception range, compared with incremental (D* Lite) and from-scratch (A*) replanning.</p><p>Version 2.0.0 adds exact myopic (OCU) and episode-level (EOU) counterfactual oracles within an explicit decision space, paired event-level and closed-loop evaluation, an external holdout (E1) run once after the protocol, code and analysis were frozen by SHA-256, observable model-free baselines, budgeted and adaptive repair, and run-time and memory measurements (D-8). It withdraws the v1.0.1 claim that 'always repair, then D* Lite' coincides with its oracle. See CHANGELOG.md for all corrected and withdrawn claims.</p><p>Moving AI benchmark maps are not redistributed; scripts/download_movingai.py and DATA_AVAILABILITY.md describe how to obtain them.</p>",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "mobile robot navigation",
+    "local path repair",
+    "incremental replanning",
+    "D* Lite",
+    "counterfactual oracle",
+    "closed-loop evaluation",
+    "limited perception",
+    "external validation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24429438",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Supersedes v1.0.1 (10.5281/zenodo.24429438). Concept DOI: 10.5281/zenodo.24428969."
+}
