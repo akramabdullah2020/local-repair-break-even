@@ -1,0 +1,30 @@
+{
+  "n_train_events": 7022,
+  "tau": 0.4,
+  "train_auc": 0.9345,
+  "features": [
+    "risk_ratio",
+    "risk_prox",
+    "risk_bottle",
+    "n_invalid",
+    "invalid_span",
+    "splice_in_window",
+    "window_free",
+    "R",
+    "first_invalid",
+    "n_blocked_changed",
+    "n_changed"
+  ],
+  "c_l_by_R": {
+    "3": 104.8,
+    "5": 249.6,
+    "8": 673.3,
+    "12": 1194.4
+  },
+  "kappa_R": {
+    "3": 1.0115,
+    "5": 1.0384,
+    "8": 1.1152,
+    "12": 1.4018
+  }
+}

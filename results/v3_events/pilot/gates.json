@@ -1,0 +1,48 @@
+{
+ "G1": {
+  "pass_": true,
+  "events_compared": 2574,
+  "unmatched_events": 0,
+  "columns_compared": 38,
+  "columns_with_differences": {},
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "G2": {
+  "pass_": true,
+  "DF": {
+   "checked": 5700,
+   "mismatches": 0
+  },
+  "DUF": {
+   "checked": 2878,
+   "mismatches": 0
+  }
+ },
+ "G3": {
+  "pass_": true,
+  "violations": 0,
+  "events": 7022
+ },
+ "G4": {
+  "pass_": true,
+  "violations": 0,
+  "covered_episodes": 2373,
+  "episodes_with_events": 2496,
+  "coverage": 0.9507211538461539
+ },
+ "G7": {
+  "pass_": true,
+  "episodes_with_uncharged": 0
+ },
+ "info": {
+  "episodes": 2496,
+  "built": 2496,
+  "events": 7022,
+  "success_rate": 1.0,
+  "collisions": 0
+ }
+}

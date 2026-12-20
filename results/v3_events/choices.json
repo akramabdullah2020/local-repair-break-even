@@ -1,0 +1,18 @@
+{
+  "budget_mult": 16,
+  "budget_cost_vs_dstar_train": {
+    "1": 0.7121015930477295,
+    "4": 0.691727239947162,
+    "16": 0.6600372341226035
+  },
+  "tau": 0.475,
+  "kappa_R": {
+    "3": 1.0134,
+    "5": 1.0446,
+    "8": 1.1363,
+    "12": 1.4501
+  },
+  "fitted_on": "results/v3_events/full_train",
+  "n_train_events": 21484,
+  "protocol_sha256": "72c4eda581ec9e36fd4fee6ac61b93dabd4a2777ebe39e6070c1a26379fb464c"
+}

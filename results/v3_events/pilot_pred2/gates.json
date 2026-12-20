@@ -1,0 +1,125 @@
+{
+ "G2": {
+  "pass_": true,
+  "DF": {
+   "checked": 352,
+   "mismatches": 0
+  },
+  "DUF": {
+   "checked": 174,
+   "mismatches": 0
+  }
+ },
+ "G3": {
+  "pass_": true,
+  "violations": 0,
+  "events": 413
+ },
+ "G4": {
+  "pass_": true,
+  "violations": 0,
+  "covered_episodes": 110,
+  "episodes_with_events": 119,
+  "coverage": 0.9243697478991597
+ },
+ "G7": {
+  "pass_": true,
+  "episodes_with_uncharged": 0
+ },
+ "info": {
+  "episodes": 119,
+  "built": 119,
+  "events": 413,
+  "success_rate": 1.0,
+  "collisions": 0
+ },
+ "G6": {
+  "pass_": true,
+  "by_policy": [
+   {
+    "policy": "ARU_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "AR_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "A_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_ASTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "G_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "K_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "n": 119,
+    "success": 1.0,
+    "collisions": 0,
+    "incomplete": 0
+   }
+  ]
+ }
+}

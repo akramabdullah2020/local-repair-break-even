@@ -1,0 +1,88 @@
+{
+  "created_utc": "2026-12-18T04:06:56+00:00",
+  "python": "3.11.7",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "seeds": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "split": "eval",
+  "predictor": "results/v3_events/predictor.pkl",
+  "families": [
+    "room8",
+    "room16",
+    "room32",
+    "maze4",
+    "maze8",
+    "maze16",
+    "street"
+  ],
+  "sizes": [
+    50,
+    100,
+    150,
+    200
+  ],
+  "densities": [
+    0.05,
+    0.15,
+    0.25
+  ],
+  "radii": [
+    3,
+    5,
+    8,
+    12
+  ],
+  "blockages": [
+    "point",
+    "wall",
+    "barrier",
+    "multi"
+  ],
+  "n_episodes": 17472,
+  "n_events": 48938,
+  "runtime_s": 11933.5,
+  "code_sha256": {
+    "src/__init__.py": "bedf9eca4b3b6285",
+    "src/closed_loop.py": "c084e01acec330fc",
+    "src/environment.py": "6619a616b010d451",
+    "src/event_eval.py": "f11126e9a1b34e4b",
+    "src/movingai.py": "c56a43d6e997f874",
+    "src/planners/__init__.py": "8a323e6dc011a57b",
+    "src/planners/a_star.py": "6d9ccab2787ddc2f",
+    "src/planners/d_star_lite.py": "d95f3c969fb0f095",
+    "src/planners/risk_adaptive_planner.py": "5e741ca16bcfec97",
+    "src/policies.py": "71c5ad7a325239b1",
+    "src/scenarios.py": "17adfbae42f89c48",
+    "src/scenarios_v2.py": "3a4eb5dda95c7626",
+    "src/simulation.py": "97946588049c495e",
+    "src/validation.py": "c58371d9c2c7c6a1"
+  },
+  "options": {
+    "extended": true,
+    "map_split": true,
+    "verify": false
+  },
+  "sample_mod": null,
+  "protocol_sha256": "72c4eda581ec9e36fd4fee6ac61b93dabd4a2777ebe39e6070c1a26379fb464c"
+}

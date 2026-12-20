@@ -1,0 +1,2490 @@
+{
+ "representativeness": {
+  "closed_loop_main": {
+   "episodes": 4160,
+   "blockage": {
+    "barrier": 1040,
+    "multi": 1040,
+    "point": 1040,
+    "wall": 1040
+   },
+   "map_type": {
+    "maze16": 320,
+    "maze4": 320,
+    "maze8": 320,
+    "random": 960,
+    "room16": 320,
+    "room32": 320,
+    "room8": 320,
+    "rooms": 960,
+    "street": 320
+   },
+   "size": {
+    "50": 1040,
+    "100": 1040,
+    "150": 1040,
+    "200": 1040
+   },
+   "R": {
+    "3": 1040,
+    "5": 1040,
+    "8": 1040,
+    "12": 1040
+   },
+   "seed": {
+    "3": 832,
+    "4": 832,
+    "5": 832,
+    "6": 832,
+    "7": 832
+   }
+  },
+  "timing_original": {
+   "episodes": 416,
+   "blockage": {
+    "multi": 208,
+    "point": 208
+   },
+   "map_type": {
+    "maze16": 32,
+    "maze4": 32,
+    "maze8": 32,
+    "random": 96,
+    "room16": 32,
+    "room32": 32,
+    "room8": 32,
+    "rooms": 96,
+    "street": 32
+   },
+   "size": {
+    "50": 104,
+    "100": 104,
+    "150": 104,
+    "200": 104
+   },
+   "R": {
+    "3": 104,
+    "5": 104,
+    "8": 104,
+    "12": 104
+   },
+   "seed": {
+    "3": 208,
+    "4": 208
+   }
+  },
+  "memory_original": {
+   "episodes": 208,
+   "blockage": {
+    "multi": 208
+   },
+   "map_type": {
+    "maze16": 16,
+    "maze4": 16,
+    "maze8": 16,
+    "random": 48,
+    "room16": 16,
+    "room32": 16,
+    "room8": 16,
+    "rooms": 48,
+    "street": 16
+   },
+   "size": {
+    "50": 52,
+    "100": 52,
+    "150": 52,
+    "200": 52
+   },
+   "R": {
+    "3": 52,
+    "5": 52,
+    "8": 52,
+    "12": 52
+   },
+   "seed": {
+    "3": 208
+   }
+  },
+  "timing_d3": {
+   "episodes": 576,
+   "blockage": {
+    "barrier": 144,
+    "multi": 144,
+    "point": 144,
+    "wall": 144
+   },
+   "map_type": {
+    "maze16": 64,
+    "maze4": 64,
+    "maze8": 64,
+    "random": 64,
+    "room16": 64,
+    "room32": 64,
+    "room8": 64,
+    "rooms": 64,
+    "street": 64
+   },
+   "size": {
+    "50": 144,
+    "100": 144,
+    "150": 144,
+    "200": 144
+   },
+   "R": {
+    "3": 144,
+    "5": 144,
+    "8": 144,
+    "12": 144
+   },
+   "seed": {
+    "3": 288,
+    "4": 288
+   }
+  },
+  "memory_d3": {
+   "episodes": 576,
+   "blockage": {
+    "barrier": 144,
+    "multi": 144,
+    "point": 144,
+    "wall": 144
+   },
+   "map_type": {
+    "maze16": 64,
+    "maze4": 64,
+    "maze8": 64,
+    "random": 64,
+    "room16": 64,
+    "room32": 64,
+    "room8": 64,
+    "rooms": 64,
+    "street": 64
+   },
+   "size": {
+    "50": 144,
+    "100": 144,
+    "150": 144,
+    "200": 144
+   },
+   "R": {
+    "3": 144,
+    "5": 144,
+    "8": 144,
+    "12": 144
+   },
+   "seed": {
+    "3": 288,
+    "4": 288
+   }
+  }
+ },
+ "closed_loop_oracle_u": {
+  "episodes": 4160,
+  "identical_share": {
+   "success": 1.0,
+   "total_edges": 1.0,
+   "dstar_edges": 1.0,
+   "other_edges": 1.0,
+   "path_len": 1.0,
+   "steps": 1.0,
+   "n_events": 1.0,
+   "n_dstar_calls": 1.0,
+   "n_repair_ok": 1.0,
+   "waits": 1.0
+  },
+  "paired_failed_U_attempts": 20424,
+  "failed_U_attempts_with_zero_cost": 20424
+ },
+ "kendall": {
+  "prespecified_12": {
+   "n_policies": 12,
+   "pairs": 66,
+   "concordant": 64,
+   "discordant": 1,
+   "tied_event_only": 0,
+   "tied_closed_only": 0,
+   "tied_both": 1,
+   "tau_b": 0.9692307692307693,
+   "p_asymptotic": 1.4224127020014562e-05,
+   "tau_c": 0.9625,
+   "p_permutation_one_sided": 9.99990000099999e-06,
+   "discordant_pairs": [
+    [
+     "ORACLE_DSTAR",
+     "A_DSTAR"
+    ]
+   ],
+   "policies": [
+    "G_ASTAR",
+    "G_DSTAR",
+    "AR_DSTAR",
+    "ARU_DSTAR",
+    "ORACLE_DSTAR",
+    "ORACLE_U_DSTAR",
+    "PRED_DSTAR",
+    "PREDTAU_DSTAR",
+    "PREDGEN_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "OCU_DSTAR"
+   ]
+  },
+  "without_ORACLE_U_11": {
+   "n_policies": 11,
+   "pairs": 55,
+   "concordant": 54,
+   "discordant": 1,
+   "tied_event_only": 0,
+   "tied_closed_only": 0,
+   "tied_both": 0,
+   "tau_b": 0.9636363636363636,
+   "p_asymptotic": 5.511463844797178e-07,
+   "tau_c": 0.9636363636363636,
+   "p_permutation_one_sided": 9.99990000099999e-06,
+   "discordant_pairs": [
+    [
+     "ORACLE_DSTAR",
+     "A_DSTAR"
+    ]
+   ],
+   "policies": [
+    "G_ASTAR",
+    "G_DSTAR",
+    "AR_DSTAR",
+    "ARU_DSTAR",
+    "ORACLE_DSTAR",
+    "PRED_DSTAR",
+    "PREDTAU_DSTAR",
+    "PREDGEN_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "OCU_DSTAR"
+   ]
+  },
+  "without_ORACLE_U_and_reference_10": {
+   "n_policies": 10,
+   "pairs": 45,
+   "concordant": 44,
+   "discordant": 1,
+   "tied_event_only": 0,
+   "tied_closed_only": 0,
+   "tied_both": 0,
+   "tau_b": 0.9555555555555554,
+   "p_asymptotic": 5.5114638447971785e-06,
+   "tau_c": 0.9555555555555556,
+   "p_permutation_one_sided": 9.99990000099999e-06,
+   "discordant_pairs": [
+    [
+     "ORACLE_DSTAR",
+     "A_DSTAR"
+    ]
+   ],
+   "policies": [
+    "G_ASTAR",
+    "AR_DSTAR",
+    "ARU_DSTAR",
+    "ORACLE_DSTAR",
+    "PRED_DSTAR",
+    "PREDTAU_DSTAR",
+    "PREDGEN_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "OCU_DSTAR"
+   ]
+  }
+ },
+ "oracle_gaps": {
+  "H1": {
+   "numerator": "OCU_DSTAR",
+   "denominator": "ARU_DSTAR (unbounded repair, then D* Lite on failure)",
+   "definition": "g = 1 - sum_episodes(OCU_DSTAR) / sum_episodes(ARU_DSTAR)",
+   "episodes": 17472,
+   "of_episodes": 17472,
+   "coverage": 1.0,
+   "sum_num": 62218990.0,
+   "sum_den": 66285973.0,
+   "gap": 0.06135510751271611,
+   "ci_episode": [
+    0.054819537013611974,
+    0.06825094181490787
+   ],
+   "ci_source_map": [
+    0.047545796327159606,
+    0.07378795699540819
+   ],
+   "n_source_clusters": 8119,
+   "rule": "claim \"within 5%\" only if the upper 95% bound < 0.05",
+   "decision_episode_ci": "not supported",
+   "decision_source_map_ci": "not supported"
+  },
+  "H2": {
+   "numerator": "EOU_total_edges",
+   "denominator": "ARU_DSTAR (unbounded repair, then D* Lite on failure)",
+   "definition": "g = 1 - sum_episodes(EOU_total_edges) / sum_episodes(ARU_DSTAR)",
+   "episodes": 16728,
+   "of_episodes": 17472,
+   "coverage": 0.9574175824175825,
+   "sum_num": 50722740.0,
+   "sum_den": 53871411.0,
+   "gap": 0.058447902914590455,
+   "ci_episode": [
+    0.052463198566362834,
+    0.0647886561059523
+   ],
+   "ci_source_map": [
+    0.044817589416141224,
+    0.07266871129526453
+   ],
+   "n_source_clusters": 8005,
+   "rule": "claim \"within 5%\" only if the upper 95% bound < 0.05",
+   "decision_episode_ci": "not supported",
+   "decision_source_map_ci": "not supported",
+   "myopic_gap_same_covered_episodes": 0.056225258328578054,
+   "max_branches": 64
+  },
+  "decision_space": "At each event: the unbounded repair is tried first. If it fails, D* Lite is called (no choice). If it succeeds, the oracle chooses between accepting the repaired path and calling D* Lite instead. OCU chooses per event by the cheaper option along its own history (myopic); EOU enumerates every accept/D* sequence of the episode (<= 6 successful repairs, <= 64 branches). Not in the space: other radii, other budgets, A* fallback, skipping the repair attempt, waiting, replanning timing."
+ },
+ "H3a_with_model_free": {
+  "astar": {
+   "original_p_star": {
+    "cells": 576,
+    "correct": 512,
+    "agreement": 0.8888888888888888,
+    "ci95_wilson": [
+     0.8606033442992003,
+     0.9120216433385215
+    ]
+   },
+   "generalized_p_star_gen": {
+    "cells": 576,
+    "correct": 513,
+    "agreement": 0.890625,
+    "ci95_wilson": [
+     0.8625017554511031,
+     0.9135724508814301
+    ]
+   },
+   "model_free_train_winner": {
+    "cells": 576,
+    "correct": 513,
+    "agreement": 0.890625,
+    "ci95_wilson": [
+     0.8625017554511031,
+     0.9135724508814301
+    ]
+   },
+   "always_repair": {
+    "cells": 576,
+    "correct": 434,
+    "agreement": 0.7534722222222222,
+    "ci95_wilson": [
+     0.7166727604381864,
+     0.7869131690042572
+    ]
+   },
+   "never_repair": {
+    "cells": 576,
+    "correct": 142,
+    "agreement": 0.2465277777777778,
+    "ci95_wilson": [
+     0.21308683099574263,
+     0.2833272395618135
+    ]
+   },
+   "mcnemar": {
+    "original_p_star__vs__generalized_p_star_gen": {
+     "only_first_correct": 8,
+     "only_second_correct": 9,
+     "p": 1.0
+    },
+    "generalized_p_star_gen__vs__model_free_train_winner": {
+     "only_first_correct": 0,
+     "only_second_correct": 0,
+     "p": 1.0
+    },
+    "original_p_star__vs__model_free_train_winner": {
+     "only_first_correct": 8,
+     "only_second_correct": 9,
+     "p": 1.0
+    }
+   },
+   "generalized_equals_train_winner_cells": 1.0
+  },
+  "dstar": {
+   "original_p_star": {
+    "cells": 576,
+    "correct": 490,
+    "agreement": 0.8506944444444444,
+    "ci95_wilson": [
+     0.8192701634121243,
+     0.8774720129397499
+    ]
+   },
+   "generalized_p_star_gen": {
+    "cells": 576,
+    "correct": 490,
+    "agreement": 0.8506944444444444,
+    "ci95_wilson": [
+     0.8192701634121243,
+     0.8774720129397499
+    ]
+   },
+   "model_free_train_winner": {
+    "cells": 576,
+    "correct": 489,
+    "agreement": 0.8489583333333334,
+    "ci95_wilson": [
+     0.8174085283200582,
+     0.8758844293370048
+    ]
+   },
+   "always_repair": {
+    "cells": 576,
+    "correct": 328,
+    "agreement": 0.5694444444444444,
+    "ci95_wilson": [
+     0.5286790852249805,
+     0.6092896625674697
+    ]
+   },
+   "never_repair": {
+    "cells": 576,
+    "correct": 248,
+    "agreement": 0.4305555555555556,
+    "ci95_wilson": [
+     0.39071033743253014,
+     0.4713209147750195
+    ]
+   },
+   "mcnemar": {
+    "original_p_star__vs__generalized_p_star_gen": {
+     "only_first_correct": 29,
+     "only_second_correct": 29,
+     "p": 1.0
+    },
+    "generalized_p_star_gen__vs__model_free_train_winner": {
+     "only_first_correct": 1,
+     "only_second_correct": 0,
+     "p": 1.0
+    },
+    "original_p_star__vs__model_free_train_winner": {
+     "only_first_correct": 30,
+     "only_second_correct": 29,
+     "p": 1.0
+    }
+   },
+   "generalized_equals_train_winner_cells": 0.9982638888888888
+  }
+ },
+ "p_recompute_max_abs_log10_diff": 0.0,
+ "secondary_descriptive": [
+  {
+   "policy": "K1_DSTAR",
+   "versus": "G_DSTAR",
+   "ratio": 0.7371170008516026,
+   "ci_episode": [
+    0.7269116727449731,
+    0.7476148711637265
+   ],
+   "ci_source_map": [
+    0.6963383145866271,
+    0.773164321929682
+   ],
+   "rank_biserial": -0.7650683265369651,
+   "log10_p": -1235.9517725675742,
+   "note": "descriptive, outside the Holm families (not prespecified)"
+  },
+  {
+   "policy": "K4_DSTAR",
+   "versus": "G_DSTAR",
+   "ratio": 0.7203000391828024,
+   "ci_episode": [
+    0.7083143631154453,
+    0.7322593640444747
+   ],
+   "ci_source_map": [
+    0.6772720004907948,
+    0.7573636938654666
+   ],
+   "rank_biserial": -0.7863745037845352,
+   "log10_p": -1305.7353825366686,
+   "note": "descriptive, outside the Holm families (not prespecified)"
+  },
+  {
+   "policy": "K16_DSTAR",
+   "versus": "ARU_DSTAR",
+   "ratio": 1.0579277308036197,
+   "ci_episode": [
+    1.045128104909432,
+    1.0716755182172557
+   ],
+   "ci_source_map": [
+    1.0330889408948656,
+    1.0780670893797941
+   ],
+   "rank_biserial": 0.7627247579529737,
+   "log10_p": -23.898411631038975,
+   "note": "descriptive, outside the Holm families (not prespecified)"
+  },
+  {
+   "policy": "A_DSTAR",
+   "versus": "K16_DSTAR",
+   "ratio": 1.3008873385759234,
+   "ci_episode": [
+    1.2807901358409528,
+    1.3218646613393406
+   ],
+   "ci_source_map": [
+    1.264808155874721,
+    1.3424294139896604
+   ],
+   "rank_biserial": 0.8680634858834719,
+   "log10_p": -838.1754632937958,
+   "note": "descriptive, outside the Holm families (not prespecified)"
+  },
+  {
+   "policy": "A_DSTAR",
+   "versus": "ARU_DSTAR",
+   "ratio": 1.3762447901307868,
+   "ci_episode": [
+    1.355513974671726,
+    1.3977190536528683
+   ],
+   "ci_source_map": [
+    1.3418600018139928,
+    1.413614021135582
+   ],
+   "rank_biserial": 0.9198950587468164,
+   "log10_p": -941.0502426861972,
+   "note": "descriptive, outside the Holm families (not prespecified)"
+  }
+ ],
+ "hypothesis_table_rows": 44,
+ "independence": {
+  "movingai_v3_eval_maps": 55,
+  "movingai_v3_train_maps": 25,
+  "overlap_v3_eval_train": 0,
+  "movingai_v3_eval_maps_seen_in_v2": 46,
+  "movingai_v3_eval_maps_seen_in_v2_train": 28,
+  "movingai_eval_episodes": 9408,
+  "movingai_eval_episodes_on_map_seen_in_v2": 8576,
+  "movingai_eval_episodes_on_map_seen_in_v2_train": 5432,
+  "movingai_eval_episodes_identical_to_v2_episode": 384,
+  "generated_eval_episodes": 8064,
+  "generated_matched_in_v2": 8064,
+  "generated_identical_to_v2": 8064,
+  "note": "v3 split: no Moving AI source map is shared between v3 train and v3 eval (fitted parameters never saw an eval map). Researcher-level exposure: Phase A and v2 analysed episodes drawn from all maps, including many v3 eval maps; the generated-family eval episodes are the same as in v2."
+ },
+ "reproducibility": {
+  "frozen_protocols": {
+   "v3_protocol_2026-12-18.md": "4c3401a1302eb3e371aff4939ec91a08a0dad99fa620e49ddafbe7ba6ca077bc",
+   "v3_protocol_amend1_D1.md": "72c4eda581ec9e36fd4fee6ac61b93dabd4a2777ebe39e6070c1a26379fb464c",
+   "v3_protocol_amend2_D2.md": "b6b42ad6e9cdd729ba6bf29bcdc44d139c25e462fe8655436c47695ac1432c8d",
+   "v3_protocol_amend3_D3.md": "3aa02e0c303de40156b5ec127f6eb0b48d5b445fc24caa5c40be52680bed9117"
+  },
+  "runs": [
+   {
+    "run": "results/v3_events/pilot",
+    "created_utc": "2026-12-17T23:19:20+00:00",
+    "protocol": "v3_protocol_2026-12-18.md",
+    "protocol_sha256": "4c3401a1302e",
+    "code_matches_current_src": true,
+    "predictor": "None",
+    "budget_mult": "None"
+   },
+   {
+    "run": "results/v3_events/pilot_pred",
+    "created_utc": "2026-12-17T23:20:54+00:00",
+    "protocol": "v3_protocol_2026-12-18.md",
+    "protocol_sha256": "4c3401a1302e",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/pilot/predictor.pkl",
+    "budget_mult": "None"
+   },
+   {
+    "run": "results/v3_events/pilot_pred2",
+    "created_utc": "2026-12-17T23:24:07+00:00",
+    "protocol": "v3_protocol_2026-12-18.md",
+    "protocol_sha256": "4c3401a1302e",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/pilot/predictor.pkl",
+    "budget_mult": "None"
+   },
+   {
+    "run": "results/v3_events/full_train",
+    "created_utc": "2026-12-18T00:47:21+00:00",
+    "protocol": "v3_protocol_amend1_D1.md",
+    "protocol_sha256": "72c4eda581ec",
+    "code_matches_current_src": true,
+    "predictor": "None",
+    "budget_mult": "None"
+   },
+   {
+    "run": "results/v3_events/full_eval",
+    "created_utc": "2026-12-18T04:06:56+00:00",
+    "protocol": "v3_protocol_amend1_D1.md",
+    "protocol_sha256": "72c4eda581ec",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/predictor.pkl",
+    "budget_mult": "None"
+   },
+   {
+    "run": "results/v3_closed_loop_pilot",
+    "created_utc": "2026-12-17T23:22:11+00:00",
+    "protocol": "v3_protocol_2026-12-18.md",
+    "protocol_sha256": "4c3401a1302e",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/pilot/predictor.pkl",
+    "budget_mult": 16
+   },
+   {
+    "run": "results/v3_closed_loop_pilot2",
+    "created_utc": "2026-12-17T23:25:54+00:00",
+    "protocol": "v3_protocol_2026-12-18.md",
+    "protocol_sha256": "4c3401a1302e",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/pilot/predictor.pkl",
+    "budget_mult": 16
+   },
+   {
+    "run": "results/v3_closed_loop",
+    "created_utc": "2026-12-18T04:56:47+00:00",
+    "protocol": "v3_protocol_amend2_D2.md",
+    "protocol_sha256": "b6b42ad6e9cd",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/predictor.pkl",
+    "budget_mult": 16
+   },
+   {
+    "run": "results/v3_resources/timing",
+    "created_utc": "2026-12-18T05:17:20+00:00",
+    "protocol": "v3_protocol_amend2_D2.md",
+    "protocol_sha256": "b6b42ad6e9cd",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/predictor.pkl",
+    "budget_mult": 16
+   },
+   {
+    "run": "results/v3_resources/memory",
+    "created_utc": "2026-12-18T05:33:19+00:00",
+    "protocol": "v3_protocol_amend2_D2.md",
+    "protocol_sha256": "b6b42ad6e9cd",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/predictor.pkl",
+    "budget_mult": 16
+   },
+   {
+    "run": "results/v3_resources/timing_d3",
+    "created_utc": "2026-12-18T07:28:33+00:00",
+    "protocol": "v3_protocol_amend3_D3.md",
+    "protocol_sha256": "3aa02e0c303d",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/predictor.pkl",
+    "budget_mult": 16
+   },
+   {
+    "run": "results/v3_resources/memory_d3",
+    "created_utc": "2026-12-18T06:57:46+00:00",
+    "protocol": "v3_protocol_amend3_D3.md",
+    "protocol_sha256": "3aa02e0c303d",
+    "code_matches_current_src": true,
+    "predictor": "results/v3_events/predictor.pkl",
+    "budget_mult": 16
+   }
+  ],
+  "choices_sha256": "7762695e477166bc1c9e6e5f04361fcb86f124b505143099ff7abe8d983e7c16",
+  "predictor_pkl_sha256": "546eb3cb0865756ac1b9cc8a881b795e2a5f961c48d324a66d5bd4120ee67996",
+  "predictor_pkl_mtime_utc": "2026-12-18T00:47:54.596040+00:00",
+  "eval_created_utc": "2026-12-18T04:06:56+00:00",
+  "choices_protocol_sha256": "72c4eda581ec9e36fd4fee6ac61b93dabd4a2777ebe39e6070c1a26379fb464c",
+  "choices": {
+   "budget_mult": 16,
+   "budget_cost_vs_dstar_train": {
+    "1": 0.7121015930477295,
+    "4": 0.691727239947162,
+    "16": 0.6600372341226035
+   },
+   "tau": 0.475,
+   "kappa_R": {
+    "3": 1.0134,
+    "5": 1.0446,
+    "8": 1.1363,
+    "12": 1.4501
+   },
+   "fitted_on": "results/v3_events/full_train",
+   "n_train_events": 21484
+  },
+  "working_protocol_sha256": "3aa02e0c303de40156b5ec127f6eb0b48d5b445fc24caa5c40be52680bed9117",
+  "limitation": "code_sha256 covers src/*.py only; the runners (run_events.py, run_closed_loop.py) and analysis scripts are not fingerprinted in run metadata."
+ },
+ "resources_compare": {
+  "timing_original": [
+   {
+    "policy": "ARU_DSTAR",
+    "events": 855,
+    "episodes": 416,
+    "p50": 1.1111999992863275,
+    "p95": 8.890120001888135,
+    "p99": 36.23753000312747,
+    "max": 154.98139999544946
+   },
+   {
+    "policy": "AR_DSTAR",
+    "events": 802,
+    "episodes": 416,
+    "p50": 1.9558000021788757,
+    "p95": 13.782199998240676,
+    "p99": 123.27975300366236,
+    "max": 193.5637000060524
+   },
+   {
+    "policy": "A_DSTAR",
+    "events": 849,
+    "episodes": 416,
+    "p50": 1.480800005083438,
+    "p95": 12.268559998483344,
+    "p99": 92.57732400001176,
+    "max": 178.19500000041444
+   },
+   {
+    "policy": "G_ASTAR",
+    "events": 770,
+    "episodes": 416,
+    "p50": 10.615899998811074,
+    "p95": 98.17755499643677,
+    "p99": 148.67668199803992,
+    "max": 247.1109999969485
+   },
+   {
+    "policy": "G_DSTAR",
+    "events": 743,
+    "episodes": 416,
+    "p50": 3.472299998975359,
+    "p95": 18.936969996866537,
+    "p99": 118.82347200007659,
+    "max": 194.88739999360405
+   },
+   {
+    "policy": "K_DSTAR",
+    "events": 854,
+    "episodes": 416,
+    "p50": 1.054399996064603,
+    "p95": 9.56410500366471,
+    "p99": 41.03502699857941,
+    "max": 177.7841000002809
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "events": 844,
+    "episodes": 416,
+    "p50": 4.062849999172613,
+    "p95": 25.43351999920556,
+    "p99": 127.9717330012497,
+    "max": 267.0432000013534
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "events": 802,
+    "episodes": 416,
+    "p50": 1.9796499982476234,
+    "p95": 17.120955001519164,
+    "p99": 121.58124000430689,
+    "max": 167.9662999958964
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "events": 855,
+    "episodes": 416,
+    "p50": 1.0803999975905754,
+    "p95": 9.105639997869726,
+    "p99": 33.08207199806937,
+    "max": 140.24590000190074
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "events": 783,
+    "episodes": 416,
+    "p50": 3.248300003178884,
+    "p95": 18.569160001061384,
+    "p99": 126.1233080016971,
+    "max": 201.86319999629632
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "events": 783,
+    "episodes": 416,
+    "p50": 3.15509999927599,
+    "p95": 17.91882000179611,
+    "p99": 116.74740000060358,
+    "max": 169.12430000229506
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "events": 789,
+    "episodes": 416,
+    "p50": 3.27619999734452,
+    "p95": 17.41114000324157,
+    "p99": 124.97385999740801,
+    "max": 167.47400000167545
+   }
+  ],
+  "timing_original_by_blockage": [
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "multi",
+    "events": 647,
+    "episodes": 208,
+    "p50": 1.404099995852448,
+    "p95": 9.94101999967823,
+    "p99": 43.50541200095887,
+    "max": 154.98139999544946
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "multi",
+    "events": 594,
+    "episodes": 208,
+    "p50": 2.7134500014653895,
+    "p95": 19.82905000113537,
+    "p99": 136.67418899771317,
+    "max": 193.5637000060524
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "multi",
+    "events": 641,
+    "episodes": 208,
+    "p50": 1.7527000018162653,
+    "p95": 14.673799996671733,
+    "p99": 115.69741999992402,
+    "max": 178.19500000041444
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "multi",
+    "events": 562,
+    "episodes": 208,
+    "p50": 11.931200002436526,
+    "p95": 105.02324499648226,
+    "p99": 156.17645099824583,
+    "max": 247.1109999969485
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "multi",
+    "events": 535,
+    "episodes": 208,
+    "p50": 4.317300001275726,
+    "p95": 24.93164000406976,
+    "p99": 134.3618060025614,
+    "max": 194.88739999360405
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "multi",
+    "events": 646,
+    "episodes": 208,
+    "p50": 1.4115999983914662,
+    "p95": 10.795424999741954,
+    "p99": 53.56950000241325,
+    "max": 177.7841000002809
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "multi",
+    "events": 636,
+    "episodes": 208,
+    "p50": 4.945549997501075,
+    "p95": 29.098450002493337,
+    "p99": 135.48218499745417,
+    "max": 267.0432000013534
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "multi",
+    "events": 594,
+    "episodes": 208,
+    "p50": 2.5687499983177986,
+    "p95": 21.763540005486004,
+    "p99": 129.10490600159395,
+    "max": 167.9662999958964
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "multi",
+    "events": 647,
+    "episodes": 208,
+    "p50": 1.393300000927411,
+    "p95": 10.726819997944395,
+    "p99": 46.24614199768955,
+    "max": 140.24590000190074
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "multi",
+    "events": 575,
+    "episodes": 208,
+    "p50": 4.115199997613672,
+    "p95": 24.736669997946546,
+    "p99": 145.60473799981983,
+    "max": 201.86319999629632
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "multi",
+    "events": 575,
+    "episodes": 208,
+    "p50": 3.940599999623373,
+    "p95": 20.43495000034454,
+    "p99": 129.54335000220453,
+    "max": 169.12430000229506
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "multi",
+    "events": 581,
+    "episodes": 208,
+    "p50": 4.105499996512663,
+    "p95": 22.400699999707285,
+    "p99": 130.6396399988449,
+    "max": 167.47400000167545
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 0.5860000019310974,
+    "p95": 4.8110250016179545,
+    "p99": 12.250447996048027,
+    "max": 13.507600000593811
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 0.6063500004529487,
+    "p95": 5.738839998957695,
+    "p99": 12.441319997742541,
+    "max": 21.83050000166986
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 0.6563499991898425,
+    "p95": 4.955150001114806,
+    "p99": 14.470434002796557,
+    "max": 22.08190000237664
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 7.027899999229703,
+    "p95": 62.86334999822422,
+    "p99": 101.03740999991717,
+    "max": 104.3093000043882
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 1.630399998248322,
+    "p95": 8.531625003160983,
+    "p99": 13.081986994584444,
+    "max": 15.08839999587508
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 0.5948500001977663,
+    "p95": 4.888175002270145,
+    "p99": 13.849319001165002,
+    "max": 21.288299998559523
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 2.0626500008802395,
+    "p95": 8.748124999692644,
+    "p99": 17.62765599734849,
+    "max": 25.038400002813432
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 0.6364999971992802,
+    "p95": 5.122169997412127,
+    "p99": 15.161204999749334,
+    "max": 20.874200003163423
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 0.55265000264626,
+    "p95": 5.159209999328592,
+    "p99": 14.285455998615376,
+    "max": 18.44089999940479
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 1.844800000981195,
+    "p95": 9.612194998771873,
+    "p99": 15.560637999515167,
+    "max": 21.06120000098599
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 1.785050000762567,
+    "p95": 7.956595003997756,
+    "p99": 13.53705600362446,
+    "max": 20.547200001601595
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "point",
+    "events": 208,
+    "episodes": 208,
+    "p50": 1.8125499991583638,
+    "p95": 6.722650001756828,
+    "p99": 13.428345000138506,
+    "max": 14.83659999939846
+   }
+  ],
+  "timing_d3": [
+   {
+    "policy": "ARU_DSTAR",
+    "events": 1726,
+    "episodes": 576,
+    "p50": 0.5905500001972541,
+    "p95": 9.210950000124285,
+    "p99": 42.55045000354585,
+    "max": 182.34949999896344
+   },
+   {
+    "policy": "AR_DSTAR",
+    "events": 1713,
+    "episodes": 576,
+    "p50": 3.62479999603238,
+    "p95": 22.087080001074334,
+    "p99": 118.49651600059569,
+    "max": 197.27090000378664
+   },
+   {
+    "policy": "A_DSTAR",
+    "events": 1719,
+    "episodes": 576,
+    "p50": 1.6475000011269003,
+    "p95": 11.399100005655766,
+    "p99": 88.51856599954691,
+    "max": 282.7376999994158
+   },
+   {
+    "policy": "G_ASTAR",
+    "events": 1696,
+    "episodes": 576,
+    "p50": 9.50330000341637,
+    "p95": 73.23087499935355,
+    "p99": 146.44007500137374,
+    "max": 210.9827000022051
+   },
+   {
+    "policy": "G_DSTAR",
+    "events": 1674,
+    "episodes": 576,
+    "p50": 3.74434999685036,
+    "p95": 20.444015002431115,
+    "p99": 114.28052200019009,
+    "max": 225.60930000327065
+   },
+   {
+    "policy": "K_DSTAR",
+    "events": 1726,
+    "episodes": 576,
+    "p50": 0.6226999976206571,
+    "p95": 9.967949996280366,
+    "p99": 69.29557500188821,
+    "max": 319.79900000442285
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "events": 1722,
+    "episodes": 576,
+    "p50": 6.535300002724398,
+    "p95": 77.39764500292947,
+    "p99": 139.81380500124928,
+    "max": 345.2151000019512
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "events": 1713,
+    "episodes": 576,
+    "p50": 3.7450999952852726,
+    "p95": 22.685839998302963,
+    "p99": 121.28963999944928,
+    "max": 221.57660000084437
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "events": 1726,
+    "episodes": 576,
+    "p50": 0.5957999965175986,
+    "p95": 9.730000001582084,
+    "p99": 42.24470000008296,
+    "max": 152.1948000008706
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "events": 1705,
+    "episodes": 576,
+    "p50": 4.21259999711765,
+    "p95": 21.711259997391586,
+    "p99": 116.21892799623326,
+    "max": 243.3577999981935
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "events": 1705,
+    "episodes": 576,
+    "p50": 3.957000000809785,
+    "p95": 22.20989999768789,
+    "p99": 119.38850400212696,
+    "max": 199.1173000060371
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "events": 1707,
+    "episodes": 576,
+    "p50": 4.122199999983423,
+    "p95": 22.140920001402222,
+    "p99": 118.48445599942393,
+    "max": 204.3097000059788
+   }
+  ],
+  "timing_d3_by_blockage": [
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "barrier",
+    "events": 930,
+    "episodes": 144,
+    "p50": 0.4091500013601035,
+    "p95": 8.354774997860659,
+    "p99": 34.482760000392005,
+    "max": 182.34949999896344
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "barrier",
+    "events": 939,
+    "episodes": 144,
+    "p50": 5.089700003736652,
+    "p95": 26.121440003043933,
+    "p99": 92.25094599896694,
+    "max": 179.65640000329586
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "barrier",
+    "events": 927,
+    "episodes": 144,
+    "p50": 1.8235000025015324,
+    "p95": 11.74597000062931,
+    "p99": 72.98894999737969,
+    "max": 282.7376999994158
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "barrier",
+    "events": 936,
+    "episodes": 144,
+    "p50": 9.862250000878703,
+    "p95": 64.28245000097377,
+    "p99": 149.33079500442537,
+    "max": 198.58890000614335
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "barrier",
+    "events": 939,
+    "episodes": 144,
+    "p50": 4.195900000922848,
+    "p95": 20.57254000028468,
+    "p99": 98.37821400054966,
+    "max": 185.6479999987641
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "barrier",
+    "events": 930,
+    "episodes": 144,
+    "p50": 0.455000001238659,
+    "p95": 9.967589997904723,
+    "p99": 55.61805500350617,
+    "max": 319.79900000442285
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "barrier",
+    "events": 930,
+    "episodes": 144,
+    "p50": 15.528349998930935,
+    "p95": 89.65047500205398,
+    "p99": 143.8780529991349,
+    "max": 345.2151000019512
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "barrier",
+    "events": 939,
+    "episodes": 144,
+    "p50": 5.2937000000383705,
+    "p95": 25.135029997909385,
+    "p99": 105.6572479974421,
+    "max": 221.57660000084437
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "barrier",
+    "events": 930,
+    "episodes": 144,
+    "p50": 0.41495000186841935,
+    "p95": 8.745680004358277,
+    "p99": 35.93605400063099,
+    "max": 114.52760000247508
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "barrier",
+    "events": 939,
+    "episodes": 144,
+    "p50": 5.056399997556582,
+    "p95": 24.984260000928767,
+    "p99": 96.32145199691882,
+    "max": 243.3577999981935
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "barrier",
+    "events": 939,
+    "episodes": 144,
+    "p50": 4.644299995561596,
+    "p95": 24.546229997213207,
+    "p99": 94.70001199675612,
+    "max": 177.02209999697516
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "barrier",
+    "events": 939,
+    "episodes": 144,
+    "p50": 4.929700000502635,
+    "p95": 23.667720004596042,
+    "p99": 89.47289399991861,
+    "max": 204.3097000059788
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "multi",
+    "events": 446,
+    "episodes": 144,
+    "p50": 1.0477499963599257,
+    "p95": 10.879749996092869,
+    "p99": 63.141990004442206,
+    "max": 150.71639999951003
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "multi",
+    "events": 421,
+    "episodes": 144,
+    "p50": 1.95690000691684,
+    "p95": 16.068600001744926,
+    "p99": 131.05655999825106,
+    "max": 149.03849999973318
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "multi",
+    "events": 443,
+    "episodes": 144,
+    "p50": 1.3669000036315992,
+    "p95": 11.551219996908909,
+    "p99": 115.47225599890217,
+    "max": 193.3486999987508
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "multi",
+    "events": 406,
+    "episodes": 144,
+    "p50": 9.0319000009913,
+    "p95": 96.25964999759164,
+    "p99": 132.80842000167465,
+    "max": 177.0468000031542
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "multi",
+    "events": 381,
+    "episodes": 144,
+    "p50": 3.3435000004828908,
+    "p95": 25.347499999043063,
+    "p99": 122.81459999794595,
+    "max": 156.83529999660095
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "multi",
+    "events": 446,
+    "episodes": 144,
+    "p50": 1.0458000033395365,
+    "p95": 9.653475004597567,
+    "p99": 60.76053499964499,
+    "max": 155.9071999945445
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "multi",
+    "events": 442,
+    "episodes": 144,
+    "p50": 3.9487499998358544,
+    "p95": 29.073695001716235,
+    "p99": 131.80860299951732,
+    "max": 212.34309999999823
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "multi",
+    "events": 421,
+    "episodes": 144,
+    "p50": 1.971099998627324,
+    "p95": 20.93310000054771,
+    "p99": 137.9881599961665,
+    "max": 161.05809999862686
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "multi",
+    "events": 446,
+    "episodes": 144,
+    "p50": 1.0363000001234468,
+    "p95": 11.000699998476195,
+    "p99": 76.48715500145066,
+    "max": 152.1948000008706
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "multi",
+    "events": 412,
+    "episodes": 144,
+    "p50": 3.2102500008477364,
+    "p95": 18.07430000008025,
+    "p99": 123.6507699992216,
+    "max": 153.13330000208225
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "multi",
+    "events": 412,
+    "episodes": 144,
+    "p50": 2.971300003991928,
+    "p95": 23.14367499893703,
+    "p99": 126.2135030029457,
+    "max": 159.06359999644337
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "multi",
+    "events": 414,
+    "episodes": 144,
+    "p50": 2.924449996498879,
+    "p95": 20.578989998102763,
+    "p99": 120.81541899518925,
+    "max": 169.4435000026715
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 0.6529999991471414,
+    "p95": 6.93601500315708,
+    "p99": 42.20629300121795,
+    "max": 64.54479999956675
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 0.9700500013423152,
+    "p95": 7.881309996810159,
+    "p99": 115.73934599611617,
+    "max": 197.27090000378664
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 0.835699996969197,
+    "p95": 7.182405002822634,
+    "p99": 79.31578600073391,
+    "max": 171.69689999718685
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 8.388750000449363,
+    "p95": 74.95869999584102,
+    "p99": 147.96137000368591,
+    "max": 210.9827000022051
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 2.1312499993655365,
+    "p95": 10.566700002891594,
+    "p99": 118.56028599890055,
+    "max": 178.9976999934879
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 0.7672000028833281,
+    "p95": 6.804509997527928,
+    "p99": 54.187553002411576,
+    "max": 165.6446999986656
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 2.3988499997358304,
+    "p95": 12.97367999977722,
+    "p99": 151.71768400206872,
+    "max": 194.3807999996352
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 0.9449500030314084,
+    "p95": 9.793524996348408,
+    "p99": 122.98701700019568,
+    "max": 152.0020999960252
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 0.6515499990200624,
+    "p95": 11.225834999640922,
+    "p99": 38.31498399871632,
+    "max": 60.06450000131736
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 2.5353499986522365,
+    "p95": 9.397035000438333,
+    "p99": 109.77599499798033,
+    "max": 160.71039999951608
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 2.2807000059401616,
+    "p95": 11.538595004822124,
+    "p99": 117.92516899877168,
+    "max": 199.1173000060371
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "point",
+    "events": 144,
+    "episodes": 144,
+    "p50": 2.4384999996982515,
+    "p95": 12.837215000399729,
+    "p99": 107.09039499939482,
+    "max": 164.85710000415563
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "wall",
+    "events": 206,
+    "episodes": 144,
+    "p50": 1.0323000024072826,
+    "p95": 11.616674997640075,
+    "p99": 43.3571300036419,
+    "max": 161.91690000414383
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "wall",
+    "events": 209,
+    "episodes": 144,
+    "p50": 2.57910000073025,
+    "p95": 14.634739999019075,
+    "p99": 64.07674800226216,
+    "max": 176.7485000018496
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "wall",
+    "events": 205,
+    "episodes": 144,
+    "p50": 1.956899999640882,
+    "p95": 8.830319998378393,
+    "p99": 68.38340000074831,
+    "max": 156.8671999993967
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "wall",
+    "events": 210,
+    "episodes": 144,
+    "p50": 7.3649500009196345,
+    "p95": 71.5940350000892,
+    "p99": 129.8546929966687,
+    "max": 148.60260000568817
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "wall",
+    "events": 210,
+    "episodes": 144,
+    "p50": 3.460350002569612,
+    "p95": 15.212719997725783,
+    "p99": 54.839601999119616,
+    "max": 225.60930000327065
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "wall",
+    "events": 206,
+    "episodes": 144,
+    "p50": 1.2798499992641155,
+    "p95": 13.178574999983539,
+    "p99": 77.31628999899837,
+    "max": 165.96019999997225
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "wall",
+    "events": 206,
+    "episodes": 144,
+    "p50": 3.783550000662217,
+    "p95": 21.44867499737302,
+    "p99": 108.28191999498812,
+    "max": 212.38870000524912
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "wall",
+    "events": 209,
+    "episodes": 144,
+    "p50": 2.644399995915592,
+    "p95": 16.055079997749992,
+    "p99": 66.86469199892589,
+    "max": 145.6566999986535
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "wall",
+    "events": 206,
+    "episodes": 144,
+    "p50": 1.2608999968506396,
+    "p95": 12.273999996978091,
+    "p99": 44.55938500104809,
+    "max": 139.67739999498008
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "wall",
+    "events": 210,
+    "episodes": 144,
+    "p50": 3.622250002081274,
+    "p95": 15.323365000222106,
+    "p99": 61.082922001223764,
+    "max": 168.74599999573547
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "wall",
+    "events": 210,
+    "episodes": 144,
+    "p50": 3.296899998531444,
+    "p95": 14.66253000180586,
+    "p99": 59.31968499768117,
+    "max": 161.1849000037182
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "wall",
+    "events": 210,
+    "episodes": 144,
+    "p50": 3.555950002919417,
+    "p95": 20.978879999893202,
+    "p99": 70.02739500203458,
+    "max": 149.95120000094175
+   }
+  ],
+  "memory_original": [
+   {
+    "policy": "ARU_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 583.0234375,
+    "retained_end_kib_max": 3112.6328125
+   },
+   {
+    "policy": "AR_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 594.8984375,
+    "retained_end_kib_max": 3113.890625
+   },
+   {
+    "policy": "A_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 590.58984375,
+    "retained_end_kib_max": 3113.359375
+   },
+   {
+    "policy": "G_ASTAR",
+    "episodes": 208,
+    "peak_kib_median": 709.1015625,
+    "peak_kib_max": 5797.38671875,
+    "retained_end_kib_median": 99.20703125,
+    "retained_end_kib_max": 328.87890625
+   },
+   {
+    "policy": "G_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 603.37890625,
+    "retained_end_kib_max": 3113.5390625
+   },
+   {
+    "policy": "K_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 588.31640625,
+    "retained_end_kib_max": 3113.3828125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 851.15625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 621.2890625,
+    "retained_end_kib_max": 4282.4765625
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 594.8984375,
+    "retained_end_kib_max": 3113.828125
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5806.921875,
+    "retained_end_kib_median": 583.0234375,
+    "retained_end_kib_max": 3112.6328125
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 602.2373046875,
+    "retained_end_kib_max": 3115.73046875
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 601.7490234375,
+    "retained_end_kib_max": 3115.138671875
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 602.64453125,
+    "retained_end_kib_max": 3115.931640625
+   }
+  ],
+  "memory_original_by_blockage": [
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 583.0234375,
+    "retained_end_kib_max": 3112.6328125
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 594.8984375,
+    "retained_end_kib_max": 3113.890625
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 590.58984375,
+    "retained_end_kib_max": 3113.359375
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 709.1015625,
+    "peak_kib_max": 5797.38671875,
+    "retained_end_kib_median": 99.20703125,
+    "retained_end_kib_max": 328.87890625
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 603.37890625,
+    "retained_end_kib_max": 3113.5390625
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 588.31640625,
+    "retained_end_kib_max": 3113.3828125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 851.15625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 621.2890625,
+    "retained_end_kib_max": 4282.4765625
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 594.8984375,
+    "retained_end_kib_max": 3113.828125
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5806.921875,
+    "retained_end_kib_median": 583.0234375,
+    "retained_end_kib_max": 3112.6328125
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 602.2373046875,
+    "retained_end_kib_max": 3115.73046875
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 601.7490234375,
+    "retained_end_kib_max": 3115.138671875
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "multi",
+    "episodes": 208,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 602.64453125,
+    "retained_end_kib_max": 3115.931640625
+   }
+  ],
+  "memory_d3": [
+   {
+    "policy": "ARU_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5801.359375,
+    "retained_end_kib_median": 581.33984375,
+    "retained_end_kib_max": 3113.59375
+   },
+   {
+    "policy": "AR_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 740.359375,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 631.234375,
+    "retained_end_kib_max": 3113.890625
+   },
+   {
+    "policy": "A_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 592.4140625,
+    "retained_end_kib_max": 3113.8125
+   },
+   {
+    "policy": "G_ASTAR",
+    "episodes": 576,
+    "peak_kib_median": 726.49609375,
+    "peak_kib_max": 5797.38671875,
+    "retained_end_kib_median": 134.96484375,
+    "retained_end_kib_max": 340.05859375
+   },
+   {
+    "policy": "G_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 740.34375,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 634.296875,
+    "retained_end_kib_max": 3113.578125
+   },
+   {
+    "policy": "K_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 591.84375,
+    "retained_end_kib_max": 3115.28125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 891.81640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 769.984375,
+    "retained_end_kib_max": 4282.4765625
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 740.34375,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 631.015625,
+    "retained_end_kib_max": 3113.828125
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 581.33984375,
+    "retained_end_kib_max": 3113.59375
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 740.7822265625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 632.953125,
+    "retained_end_kib_max": 3116.1142578125
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 740.73828125,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 636.3115234375,
+    "retained_end_kib_max": 3115.419921875
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "episodes": 576,
+    "peak_kib_median": 740.76513671875,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 633.2021484375,
+    "retained_end_kib_max": 3116.220703125
+   }
+  ],
+  "memory_d3_by_blockage": [
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 852.6015625,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 580.64453125,
+    "retained_end_kib_max": 3113.59375
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 803.83984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 756.3203125,
+    "retained_end_kib_max": 3113.640625
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 760.69140625,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 614.875,
+    "retained_end_kib_max": 3113.8125
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 737.234375,
+    "peak_kib_max": 5797.02734375,
+    "retained_end_kib_median": 135.8046875,
+    "retained_end_kib_max": 340.05859375
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 780.921875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 755.953125,
+    "retained_end_kib_max": 3113.578125
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 792.8671875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 598.0390625,
+    "retained_end_kib_max": 3115.28125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 1146.96484375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 957.25390625,
+    "retained_end_kib_max": 4279.3203125
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 803.82421875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 756.2890625,
+    "retained_end_kib_max": 3113.578125
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 852.6015625,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 580.64453125,
+    "retained_end_kib_max": 3113.59375
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 780.921875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 759.70263671875,
+    "retained_end_kib_max": 3116.1142578125
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 780.921875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 759.4072265625,
+    "retained_end_kib_max": 3115.419921875
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "barrier",
+    "episodes": 144,
+    "peak_kib_median": 780.921875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 760.05908203125,
+    "retained_end_kib_max": 3116.220703125
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5801.359375,
+    "retained_end_kib_median": 585.77734375,
+    "retained_end_kib_max": 3112.6328125
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 599.34375,
+    "retained_end_kib_max": 3113.890625
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 599.34375,
+    "retained_end_kib_max": 3113.359375
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 691.34765625,
+    "peak_kib_max": 5797.38671875,
+    "retained_end_kib_median": 132.9921875,
+    "retained_end_kib_max": 328.87890625
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 612.5703125,
+    "retained_end_kib_max": 3113.5390625
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 586.16796875,
+    "retained_end_kib_max": 3113.3828125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 836.6875,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 660.26171875,
+    "retained_end_kib_max": 4282.4765625
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 599.34375,
+    "retained_end_kib_max": 3113.828125
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 585.77734375,
+    "retained_end_kib_max": 3112.6328125
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 613.740234375,
+    "retained_end_kib_max": 3115.7421875
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 607.11962890625,
+    "retained_end_kib_max": 3115.19140625
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "multi",
+    "episodes": 144,
+    "peak_kib_median": 737.56640625,
+    "peak_kib_max": 5797.359375,
+    "retained_end_kib_median": 607.623046875,
+    "retained_end_kib_max": 3115.7080078125
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 573.640625,
+    "retained_end_kib_max": 3104.2421875
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 579.94140625,
+    "retained_end_kib_max": 3104.2421875
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 573.640625,
+    "retained_end_kib_max": 3104.2421875
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 708.7421875,
+    "peak_kib_max": 5797.02734375,
+    "retained_end_kib_median": 133.203125,
+    "retained_end_kib_max": 337.73046875
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 579.52734375,
+    "retained_end_kib_max": 3103.78125
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 575.41015625,
+    "retained_end_kib_max": 3104.453125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 800.4765625,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 740.78515625,
+    "retained_end_kib_max": 4261.3203125
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 579.94140625,
+    "retained_end_kib_max": 3104.2421875
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 573.640625,
+    "retained_end_kib_max": 3104.2421875
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 580.45703125,
+    "retained_end_kib_max": 3104.7109375
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 580.29296875,
+    "retained_end_kib_max": 3104.546875
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "point",
+    "episodes": 144,
+    "peak_kib_median": 739.984375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 580.43359375,
+    "retained_end_kib_max": 3105.203125
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.02734375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 599.94921875,
+    "retained_end_kib_max": 3110.546875
+   },
+   {
+    "policy": "AR_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.02734375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 599.71484375,
+    "retained_end_kib_max": 3110.546875
+   },
+   {
+    "policy": "A_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.02734375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 599.71484375,
+    "retained_end_kib_max": 3110.546875
+   },
+   {
+    "policy": "G_ASTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 690.98828125,
+    "peak_kib_max": 5797.02734375,
+    "retained_end_kib_median": 133.6640625,
+    "retained_end_kib_max": 337.83984375
+   },
+   {
+    "policy": "G_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.02734375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 600.9140625,
+    "retained_end_kib_max": 3110.5625
+   },
+   {
+    "policy": "K_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.1328125,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 600.16015625,
+    "retained_end_kib_max": 3110.7578125
+   },
+   {
+    "policy": "OCU_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 741.4140625,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 696.265625,
+    "retained_end_kib_max": 4277.828125
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.02734375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 599.71484375,
+    "retained_end_kib_max": 3110.546875
+   },
+   {
+    "policy": "ORACLE_U_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.02734375,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 599.94921875,
+    "retained_end_kib_max": 3110.546875
+   },
+   {
+    "policy": "PREDGEN_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.544921875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 600.7763671875,
+    "retained_end_kib_max": 3111.4638671875
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.41015625,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 600.533203125,
+    "retained_end_kib_max": 3111.365234375
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "blockage": "wall",
+    "episodes": 144,
+    "peak_kib_median": 732.5341796875,
+    "peak_kib_max": 5797.0,
+    "retained_end_kib_median": 600.7548828125,
+    "retained_end_kib_max": 3111.5078125
+   }
+  ]
+ },
+ "H3_error_direction_exploratory": {
+  "rows": [
+   {
+    "fallback": "astar",
+    "rule": "original",
+    "cells": 576,
+    "err_repair_but_fallback_cheaper": 22,
+    "err_fallback_but_repair_cheaper": 42,
+    "agreement_cells": 0.8888888888888888,
+    "agreement_weighted_by_events": 0.9128489108668111,
+    "events_in_error_cells": 4265,
+    "regret_share_of_best_cost": 0.003360451378602139
+   },
+   {
+    "fallback": "astar",
+    "rule": "generalized",
+    "cells": 576,
+    "err_repair_but_fallback_cheaper": 18,
+    "err_fallback_but_repair_cheaper": 45,
+    "agreement_cells": 0.890625,
+    "agreement_weighted_by_events": 0.9233519964036128,
+    "events_in_error_cells": 3751,
+    "regret_share_of_best_cost": 0.0037113472124226487
+   },
+   {
+    "fallback": "astar",
+    "rule": "train_winner",
+    "cells": 576,
+    "err_repair_but_fallback_cheaper": 18,
+    "err_fallback_but_repair_cheaper": 45,
+    "agreement_cells": 0.890625,
+    "agreement_weighted_by_events": 0.9233519964036128,
+    "events_in_error_cells": 3751,
+    "regret_share_of_best_cost": 0.0037113472124226487
+   },
+   {
+    "fallback": "dstar",
+    "rule": "original",
+    "cells": 576,
+    "err_repair_but_fallback_cheaper": 61,
+    "err_fallback_but_repair_cheaper": 25,
+    "agreement_cells": 0.8506944444444444,
+    "agreement_weighted_by_events": 0.904082716907107,
+    "events_in_error_cells": 4694,
+    "regret_share_of_best_cost": 0.005780224772459495
+   },
+   {
+    "fallback": "dstar",
+    "rule": "generalized",
+    "cells": 576,
+    "err_repair_but_fallback_cheaper": 33,
+    "err_fallback_but_repair_cheaper": 53,
+    "agreement_cells": 0.8506944444444444,
+    "agreement_weighted_by_events": 0.9194899668968899,
+    "events_in_error_cells": 3940,
+    "regret_share_of_best_cost": 0.005649983505618372
+   },
+   {
+    "fallback": "dstar",
+    "rule": "train_winner",
+    "cells": 576,
+    "err_repair_but_fallback_cheaper": 33,
+    "err_fallback_but_repair_cheaper": 54,
+    "agreement_cells": 0.8489583333333334,
+    "agreement_weighted_by_events": 0.9190608525072541,
+    "events_in_error_cells": 3961,
+    "regret_share_of_best_cost": 0.005666581081812511
+   }
+  ],
+  "note": "exploratory, post hoc; weighted accuracy and regret were not prespecified and carry no test. No predictive superiority is claimed from them."
+ },
+ "strict_json": {
+  "source": "results\\v3_analysis\\summary.json",
+  "source_sha256": "8388e1329bd21e0f1cc55fda1c2d21d18e69150de2d8a6ae582a2715fba0a41f",
+  "output": "results\\v3_audit\\v3_summary_publication.json",
+  "output_sha256": "286d956083d7530913fc6db00689c265efa59edd1ac97eb1f018b2cde9263a94",
+  "replaced_with_null": [
+   "/closed_loop/summary[4]/edges_ci_low",
+   "/closed_loop/summary[4]/edges_ci_high",
+   "/closed_loop/summary[4]/median_path_increase_pct"
+  ],
+  "strict_parse": "ok",
+  "note": "the original summary.json is kept unchanged"
+ }
+}

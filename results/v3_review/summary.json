@@ -1,0 +1,891 @@
+{
+ "n_train_events": 20449,
+ "n_eval_events": 48422,
+ "min_cell_events": 5,
+ "lambdas": [
+  0,
+  10,
+  100,
+  1000,
+  10000
+ ],
+ "n_boot": 2000,
+ "A1_generalized_break_even": {
+  "B_astar": {
+   "n_events": 48422,
+   "p_fail": 0.797240923547148,
+   "C_L": 455.8744372392714,
+   "C_GD": 11177.14989054562,
+   "C_GF": 11103.363589265362,
+   "kappa": 0.9933984690191306,
+   "kappa_selection": 0.9933984690191306,
+   "kappa_history": 1.0,
+   "C_L_when_fail": 507.2809035333126,
+   "C_L_when_ok": 253.74618048482378,
+   "in_sample_original": {
+    "cells": 576,
+    "correct": 562,
+    "agreement": 0.9756944444444444,
+    "ci95_wilson": [
+     0.95961845949697,
+     0.9854674628813148
+    ],
+    "weighted_by_events": 0.967741935483871,
+    "errors_pred_repair_but_fallback_cheaper": 9,
+    "errors_pred_fallback_but_repair_cheaper": 5
+   },
+   "in_sample_generalized": {
+    "cells": 576,
+    "correct": 576,
+    "agreement": 1.0,
+    "ci95_wilson": [
+     0.9933749841056424,
+     0.9999999999999999
+    ],
+    "weighted_by_events": 1.0,
+    "errors_pred_repair_but_fallback_cheaper": 0,
+    "errors_pred_fallback_but_repair_cheaper": 0
+   },
+   "cell_kappa_quantiles": {
+    "0.1": 0.9112161927197036,
+    "0.25": 0.9950526686432101,
+    "0.5": 1.007248256939983,
+    "0.75": 1.0839479166800996,
+    "0.9": 1.221761904630355
+   },
+   "out_of_sample": {
+    "original": {
+     "cells": 576,
+     "correct": 513,
+     "agreement": 0.890625,
+     "ci95_wilson": [
+      0.8625017554511031,
+      0.9135724508814301
+     ],
+     "weighted_by_events": 0.907438767502375,
+     "errors_pred_repair_but_fallback_cheaper": 19,
+     "errors_pred_fallback_but_repair_cheaper": 44
+    },
+    "generalized_cell": {
+     "cells": 576,
+     "correct": 508,
+     "agreement": 0.8819444444444444,
+     "ci95_wilson": [
+      0.8530286590966202,
+      0.9057994537618567
+     ],
+     "weighted_by_events": 0.9136549502292346,
+     "errors_pred_repair_but_fallback_cheaper": 19,
+     "errors_pred_fallback_but_repair_cheaper": 49
+    },
+    "original_with_kappa_R": {
+     "cells": 576,
+     "correct": 513,
+     "agreement": 0.890625,
+     "ci95_wilson": [
+      0.8625017554511031,
+      0.9135724508814301
+     ],
+     "weighted_by_events": 0.9021106108793524,
+     "errors_pred_repair_but_fallback_cheaper": 16,
+     "errors_pred_fallback_but_repair_cheaper": 47
+    },
+    "train_winner": {
+     "cells": 576,
+     "correct": 508,
+     "agreement": 0.8819444444444444,
+     "ci95_wilson": [
+      0.8530286590966202,
+      0.9057994537618567
+     ],
+     "weighted_by_events": 0.9136549502292346,
+     "errors_pred_repair_but_fallback_cheaper": 19,
+     "errors_pred_fallback_but_repair_cheaper": 49
+    },
+    "note": "generalized_cell equals train_winner by construction: with cell means the generalized expected cost is the measured repair-first cost"
+   },
+   "kappa_by_R_train": {
+    "3": 1.0017672423160033,
+    "5": 1.0008782367345899,
+    "8": 1.036154314556958,
+    "12": 1.1159367329633705
+   },
+   "acting_cost_vs_dstar_every_event": {
+    "original": 4.25239024282903,
+    "generalized_cell": 4.254065556447869,
+    "original_with_kappa_R": 4.2609562426696925,
+    "train_winner": 4.254065556447869,
+    "oracle_cell": 4.2348924625992534,
+    "always_fallback": 5.237241557535766,
+    "always_repair_first": 4.361387272468411,
+    "events_scored": 48422
+   }
+  },
+  "B_dstar": {
+   "n_events": 48422,
+   "p_fail": 0.797240923547148,
+   "C_L": 455.8744372392714,
+   "C_GD": 2134.1673412911487,
+   "C_GF": 2281.9944306289503,
+   "kappa": 1.0692668688521716,
+   "kappa_selection": 1.054439071618689,
+   "kappa_history": 1.0140622608101197,
+   "C_L_when_fail": 507.2809035333126,
+   "C_L_when_ok": 253.74618048482378,
+   "in_sample_original": {
+    "cells": 576,
+    "correct": 523,
+    "agreement": 0.9079861111111112,
+    "ci95_wilson": [
+     0.881601808238818,
+     0.928964585041828
+    ],
+    "weighted_by_events": 0.9235471479905828,
+    "errors_pred_repair_but_fallback_cheaper": 51,
+    "errors_pred_fallback_but_repair_cheaper": 2
+   },
+   "in_sample_generalized": {
+    "cells": 576,
+    "correct": 576,
+    "agreement": 1.0,
+    "ci95_wilson": [
+     0.9933749841056424,
+     0.9999999999999999
+    ],
+    "weighted_by_events": 1.0,
+    "errors_pred_repair_but_fallback_cheaper": 0,
+    "errors_pred_fallback_but_repair_cheaper": 0
+   },
+   "cell_kappa_quantiles": {
+    "0.1": 1.0,
+    "0.25": 1.001364395195528,
+    "0.5": 1.0505318929054732,
+    "0.75": 1.2483542319945233,
+    "0.9": 2.4068044911785136
+   },
+   "out_of_sample": {
+    "original": {
+     "cells": 576,
+     "correct": 490,
+     "agreement": 0.8506944444444444,
+     "ci95_wilson": [
+      0.8192701634121243,
+      0.8774720129397499
+     ],
+     "weighted_by_events": 0.9066333484779645,
+     "errors_pred_repair_but_fallback_cheaper": 53,
+     "errors_pred_fallback_but_repair_cheaper": 33
+    },
+    "generalized_cell": {
+     "cells": 576,
+     "correct": 484,
+     "agreement": 0.8402777777777778,
+     "ci95_wilson": [
+      0.8081197148042795,
+      0.8679271493787272
+     ],
+     "weighted_by_events": 0.9167320639378794,
+     "errors_pred_repair_but_fallback_cheaper": 37,
+     "errors_pred_fallback_but_repair_cheaper": 55
+    },
+    "original_with_kappa_R": {
+     "cells": 576,
+     "correct": 479,
+     "agreement": 0.8315972222222222,
+     "ci95_wilson": [
+      0.7988616384451375,
+      0.8599391322638128
+     ],
+     "weighted_by_events": 0.9023171285779191,
+     "errors_pred_repair_but_fallback_cheaper": 47,
+     "errors_pred_fallback_but_repair_cheaper": 50
+    },
+    "train_winner": {
+     "cells": 576,
+     "correct": 484,
+     "agreement": 0.8402777777777778,
+     "ci95_wilson": [
+      0.8081197148042795,
+      0.8679271493787272
+     ],
+     "weighted_by_events": 0.9167320639378794,
+     "errors_pred_repair_but_fallback_cheaper": 37,
+     "errors_pred_fallback_but_repair_cheaper": 55
+    },
+    "note": "generalized_cell equals train_winner by construction: with cell means the generalized expected cost is the measured repair-first cost"
+   },
+   "kappa_by_R_train": {
+    "3": 1.0141569427549533,
+    "5": 1.0531955423124162,
+    "8": 1.1749934038913068,
+    "12": 1.5958288461956256
+   },
+   "acting_cost_vs_dstar_every_event": {
+    "original": 0.927426845801465,
+    "generalized_cell": 0.9280018857245248,
+    "original_with_kappa_R": 0.9279281296573214,
+    "train_winner": 0.9280018857245248,
+    "oracle_cell": 0.921858882038589,
+    "always_fallback": 1.0,
+    "always_repair_first": 1.0660709404665933,
+    "events_scored": 48422
+   }
+  },
+  "U_astar": {
+   "n_events": 48422,
+   "p_fail": 0.39653463301804964,
+   "C_L": 566.0382470777746,
+   "C_GD": 11177.14989054562,
+   "C_GF": 10637.36347065257,
+   "kappa": 0.9517062556037084,
+   "kappa_selection": 0.9517062556037084,
+   "kappa_history": 1.0,
+   "C_L_when_fail": 0.0,
+   "C_L_when_ok": 937.9796721535881,
+   "in_sample_original": {
+    "cells": 576,
+    "correct": 574,
+    "agreement": 0.9965277777777778,
+    "ci95_wilson": [
+     0.9874292722924592,
+     0.9990472744235607
+    ],
+    "weighted_by_events": 0.9991326256660196,
+    "errors_pred_repair_but_fallback_cheaper": 0,
+    "errors_pred_fallback_but_repair_cheaper": 2
+   },
+   "in_sample_generalized": {
+    "cells": 576,
+    "correct": 576,
+    "agreement": 1.0,
+    "ci95_wilson": [
+     0.9933749841056424,
+     0.9999999999999999
+    ],
+    "weighted_by_events": 1.0,
+    "errors_pred_repair_but_fallback_cheaper": 0,
+    "errors_pred_fallback_but_repair_cheaper": 0
+   },
+   "cell_kappa_quantiles": {
+    "0.1": 0.7464078550766504,
+    "0.25": 0.8741514698658919,
+    "0.5": 0.9873382093575773,
+    "0.75": 1.0597811480283705,
+    "0.9": 1.16413057211872
+   },
+   "out_of_sample": {
+    "original": {
+     "cells": 576,
+     "correct": 570,
+     "agreement": 0.9895833333333334,
+     "ci95_wilson": [
+      0.9774622238368676,
+      0.9952174480999073
+     ],
+     "weighted_by_events": 0.9971294039899219,
+     "errors_pred_repair_but_fallback_cheaper": 0,
+     "errors_pred_fallback_but_repair_cheaper": 6
+    },
+    "generalized_cell": {
+     "cells": 576,
+     "correct": 570,
+     "agreement": 0.9895833333333334,
+     "ci95_wilson": [
+      0.9774622238368676,
+      0.9952174480999073
+     ],
+     "weighted_by_events": 0.9971294039899219,
+     "errors_pred_repair_but_fallback_cheaper": 0,
+     "errors_pred_fallback_but_repair_cheaper": 6
+    },
+    "original_with_kappa_R": {
+     "cells": 576,
+     "correct": 574,
+     "agreement": 0.9965277777777778,
+     "ci95_wilson": [
+      0.9874292722924592,
+      0.9990472744235607
+     ],
+     "weighted_by_events": 0.9991326256660196,
+     "errors_pred_repair_but_fallback_cheaper": 0,
+     "errors_pred_fallback_but_repair_cheaper": 2
+    },
+    "train_winner": {
+     "cells": 576,
+     "correct": 570,
+     "agreement": 0.9895833333333334,
+     "ci95_wilson": [
+      0.9774622238368676,
+      0.9952174480999073
+     ],
+     "weighted_by_events": 0.9971294039899219,
+     "errors_pred_repair_but_fallback_cheaper": 0,
+     "errors_pred_fallback_but_repair_cheaper": 6
+    },
+    "note": "generalized_cell equals train_winner by construction: with cell means the generalized expected cost is the measured repair-first cost"
+   },
+   "kappa_by_R_train": {
+    "3": 0.9556321670170985,
+    "5": 0.8933611617116232,
+    "8": 0.9544479522963457,
+    "12": 0.833627602040752
+   },
+   "acting_cost_vs_dstar_every_event": {
+    "original": 2.2439914375999046,
+    "generalized_cell": 2.2439914375999046,
+    "original_with_kappa_R": 2.2417288623428546,
+    "train_winner": 2.2439914375999046,
+    "oracle_cell": 2.241633565865576,
+    "always_fallback": 5.237241557535766,
+    "always_repair_first": 2.241680478672425,
+    "events_scored": 48422
+   }
+  },
+  "U_dstar": {
+   "n_events": 48422,
+   "p_fail": 0.39653463301804964,
+   "C_L": 566.0382470777746,
+   "C_GD": 2134.1673412911487,
+   "C_GF": 2075.2631112962868,
+   "kappa": 0.972399432389765,
+   "kappa_selection": 0.8418293973405526,
+   "kappa_history": 1.1551027268252925,
+   "C_L_when_fail": 0.0,
+   "C_L_when_ok": 937.9796721535881,
+   "in_sample_original": {
+    "cells": 576,
+    "correct": 557,
+    "agreement": 0.9670138888888888,
+    "ci95_wilson": [
+     0.9490572895976723,
+     0.9787825393065561
+    ],
+    "weighted_by_events": 0.9847796456156293,
+    "errors_pred_repair_but_fallback_cheaper": 3,
+    "errors_pred_fallback_but_repair_cheaper": 16
+   },
+   "in_sample_generalized": {
+    "cells": 576,
+    "correct": 576,
+    "agreement": 1.0,
+    "ci95_wilson": [
+     0.9933749841056424,
+     0.9999999999999999
+    ],
+    "weighted_by_events": 1.0,
+    "errors_pred_repair_but_fallback_cheaper": 0,
+    "errors_pred_fallback_but_repair_cheaper": 0
+   },
+   "cell_kappa_quantiles": {
+    "0.1": 0.7970707921080268,
+    "0.25": 0.9481911837289153,
+    "0.5": 1.0444413188183779,
+    "0.75": 1.1881344444188748,
+    "0.9": 1.4544589197817899
+   },
+   "out_of_sample": {
+    "original": {
+     "cells": 576,
+     "correct": 535,
+     "agreement": 0.9288194444444444,
+     "ci95_wilson": [
+      0.9048579868444997,
+      0.9470990307738811
+     ],
+     "weighted_by_events": 0.9662137045144769,
+     "errors_pred_repair_but_fallback_cheaper": 11,
+     "errors_pred_fallback_but_repair_cheaper": 30
+    },
+    "generalized_cell": {
+     "cells": 576,
+     "correct": 540,
+     "agreement": 0.9375,
+     "ci95_wilson": [
+      0.9146871008634596,
+      0.9545160102289776
+     ],
+     "weighted_by_events": 0.9666473916814671,
+     "errors_pred_repair_but_fallback_cheaper": 13,
+     "errors_pred_fallback_but_repair_cheaper": 23
+    },
+    "original_with_kappa_R": {
+     "cells": 576,
+     "correct": 528,
+     "agreement": 0.9166666666666666,
+     "ci95_wilson": [
+      0.8912413467356852,
+      0.9365711400190166
+     ],
+     "weighted_by_events": 0.9519433315435133,
+     "errors_pred_repair_but_fallback_cheaper": 11,
+     "errors_pred_fallback_but_repair_cheaper": 37
+    },
+    "train_winner": {
+     "cells": 576,
+     "correct": 540,
+     "agreement": 0.9375,
+     "ci95_wilson": [
+      0.9146871008634596,
+      0.9545160102289776
+     ],
+     "weighted_by_events": 0.9666473916814671,
+     "errors_pred_repair_but_fallback_cheaper": 13,
+     "errors_pred_fallback_but_repair_cheaper": 23
+    },
+    "note": "generalized_cell equals train_winner by construction: with cell means the generalized expected cost is the measured repair-first cost"
+   },
+   "kappa_by_R_train": {
+    "3": 1.0301295615082293,
+    "5": 1.0408671427854195,
+    "8": 1.1910362494561053,
+    "12": 1.802495184410185
+   },
+   "acting_cost_vs_dstar_every_event": {
+    "original": 0.6648825155939844,
+    "generalized_cell": 0.6639792795576641,
+    "original_with_kappa_R": 0.6721708188194014,
+    "train_winner": 0.6639792795576641,
+    "oracle_cell": 0.6496494201492886,
+    "always_fallback": 1.0,
+    "always_repair_first": 0.6508167923192201,
+    "events_scored": 48422
+   }
+  }
+ },
+ "A2_free_failure": {
+  "U": {
+   "n_success": 29221,
+   "n_fail": 19201,
+   "mean_cost_of_failed_attempt": 0.0,
+   "share_failed_attempts_with_zero_cost": 1.0,
+   "astar": {
+    "exact": true,
+    "share_success_costlier": 0.02686424147017556,
+    "n_success_costlier": 785,
+    "mean_loss_edges": 5411.526114649681,
+    "p95_loss_edges": 20672.0,
+    "mean_loss_over_direct": 0.742752521462583,
+    "total_loss_over_total_gain": 0.013536951252995113,
+    "share_success_costlier_lambda_10": 0.029978440162896546,
+    "share_success_costlier_lambda_100": 0.061736422435919376,
+    "share_success_costlier_lambda_1000": 0.32363711029738884,
+    "share_success_costlier_lambda_10000": 0.7173950241264844
+   },
+   "dstar_every_event_proxy": {
+    "exact": false,
+    "share_success_costlier": 0.04390677937100031,
+    "n_success_costlier": 1283,
+    "mean_loss_edges": 3793.675759937646,
+    "p95_loss_edges": 12107.999999999978,
+    "mean_loss_over_direct": 1.0243769597732357,
+    "total_loss_over_total_gain": 0.10541601826918802,
+    "share_success_costlier_lambda_10": 0.049484959446973065,
+    "share_success_costlier_lambda_100": 0.12162485883439991,
+    "share_success_costlier_lambda_1000": 0.6650354197323842,
+    "share_success_costlier_lambda_10000": 0.864275692139215
+   }
+  },
+  "B": {
+   "n_success": 9818,
+   "n_fail": 38604,
+   "mean_cost_of_failed_attempt": 507.2809035333126,
+   "share_failed_attempts_with_zero_cost": 0.49893793389286084,
+   "astar": {
+    "exact": true,
+    "share_success_costlier": 0.004277856997351803,
+    "n_success_costlier": 42,
+    "mean_loss_edges": 679.6190476190476,
+    "p95_loss_edges": 1655.9999999999993,
+    "mean_loss_over_direct": 0.5572474144640291,
+    "total_loss_over_total_gain": 0.0002592011504811603,
+    "share_success_costlier_lambda_10": 0.007537176614381748,
+    "share_success_costlier_lambda_100": 0.044408229782033,
+    "share_success_costlier_lambda_1000": 0.3537380321857812,
+    "share_success_costlier_lambda_10000": 0.8137095131391322
+   },
+   "dstar_every_event_proxy": {
+    "exact": false,
+    "share_success_costlier": 0.013444693420248522,
+    "n_success_costlier": 132,
+    "mean_loss_edges": 509.57575757575756,
+    "p95_loss_edges": 1506.3999999999987,
+    "mean_loss_over_direct": 0.4605497667657309,
+    "total_loss_over_total_gain": 0.004800135075161606,
+    "share_success_costlier_lambda_10": 0.018435526583825627,
+    "share_success_costlier_lambda_100": 0.11051130576492157,
+    "share_success_costlier_lambda_1000": 0.799348136076594,
+    "share_success_costlier_lambda_10000": 0.9430637604400082
+   }
+  },
+  "episode_ARU_DSTAR_vs_G_DSTAR": {
+   "n_episodes": 17472,
+   "share_cheaper": 0.6856112637362637,
+   "share_equal": 0.25686813186813184,
+   "share_costlier": 0.05752060439560439
+  }
+ },
+ "A3_oracles": {
+  "oracle_gap_recovered": {
+   "PREDTAU_DSTAR": {
+    "ref_dstar": 0.5271427673199552,
+    "ref_always_bounded_repair": 0.6920086899542623
+   },
+   "PRED_DSTAR": {
+    "ref_dstar": 0.4864447273430301,
+    "ref_always_bounded_repair": 0.6655003872732533
+   }
+  },
+  "cost_aware_vs_success_aware": {
+   "B": {
+    "success_aware": 0.796580995225394,
+    "cost_aware": 0.7965282551150294,
+    "relative_saving_of_cost_aware": 6.620809519775062e-05,
+    "share_events_where_they_differ": 0.0008673743339804222
+   },
+   "U": {
+    "success_aware": 0.42802694014502995,
+    "cost_aware": 0.42017791687029304,
+    "relative_saving_of_cost_aware": 0.01833768517485701,
+    "share_events_where_they_differ": 0.016211639337491222
+   },
+   "U_dstar_proxy": {
+    "success_aware_exact": 0.6508167923192201,
+    "cost_aware_proxy": 0.5513092519612636,
+    "always_unbounded_repair_exact": 0.6508167923192201,
+    "note": "proxy uses the every-event D* Lite shadow as the direct cost; exact value needs plan step B1"
+   }
+  },
+  "ratios_vs_dstar": {
+   "G_ASTAR": 5.237241557535766,
+   "G_DSTAR": 1.0,
+   "AR_ASTAR": 4.361387272468411,
+   "AR_DSTAR": 1.0660709404665933,
+   "ARU_ASTAR": 2.241680478672425,
+   "ORACLE_ASTAR": 4.171887092137633,
+   "ORACLE_DSTAR": 0.8765707601358153,
+   "ARU_DSTAR": 0.6508167923192201,
+   "ORACLE_U_DSTAR": 0.6508167923192201,
+   "RISK_DSTAR": 1.0660618153063504,
+   "PRED_DSTAR": 0.9399584970681092,
+   "PREDTAU_DSTAR": 0.9349351689297951,
+   "ORACLE_U_ASTAR": 2.241680478672425,
+   "ORACLE_COST_B_ASTAR": 4.171610879439883,
+   "ORACLE_COST_B_DSTAR_PROXY": 0.8625055497279575,
+   "ORACLE_COST_U_ASTAR": 2.2005732477919073,
+   "ORACLE_COST_U_DSTAR_PROXY": 0.5513092519612636
+  }
+ },
+ "A4_tradeoff": {
+  "lambdas": [
+   0,
+   10,
+   100,
+   1000,
+   10000
+  ],
+  "n_events": 48422,
+  "ranking_by_lambda": {
+   "0": [
+    "ARU_DSTAR",
+    "ORACLE_U_DSTAR",
+    "ORACLE_DSTAR",
+    "PREDTAU_DSTAR",
+    "PRED_DSTAR",
+    "G_DSTAR"
+   ],
+   "10": [
+    "ARU_DSTAR",
+    "ORACLE_U_DSTAR",
+    "ORACLE_DSTAR",
+    "PREDTAU_DSTAR",
+    "PRED_DSTAR",
+    "G_DSTAR"
+   ],
+   "100": [
+    "ARU_DSTAR",
+    "ORACLE_U_DSTAR",
+    "ORACLE_DSTAR",
+    "PREDTAU_DSTAR",
+    "PRED_DSTAR",
+    "G_DSTAR"
+   ],
+   "1000": [
+    "G_DSTAR",
+    "PRED_DSTAR",
+    "PREDTAU_DSTAR",
+    "ORACLE_DSTAR",
+    "RISK_DSTAR",
+    "AR_DSTAR"
+   ],
+   "10000": [
+    "G_DSTAR",
+    "PRED_DSTAR",
+    "ORACLE_COST_U_ASTAR_lambda_10000",
+    "PREDTAU_DSTAR",
+    "ORACLE_DSTAR",
+    "G_ASTAR"
+   ]
+  },
+  "note": "dL is the length increase of the replanned path at the event relative to the optimal path; the executed-path effect needs the closed-loop experiment (B4)"
+ },
+ "A5_statistics": {
+  "logit_max_se_ratio": {
+   "episode": 1.4363206714044165,
+   "source_map": 3.417175628351005
+  },
+  "logit_terms_not_significant_clustered": [],
+  "policy_ratio_ci": [
+   {
+    "policy": "G_ASTAR",
+    "ratio": 5.237241557535766,
+    "ci_episode": [
+     5.065840089164789,
+     5.401935018533129
+    ],
+    "ci_source_map": [
+     4.696621010837979,
+     5.882671511797355
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   },
+   {
+    "policy": "AR_DSTAR",
+    "ratio": 1.0660709404665933,
+    "ci_episode": [
+     1.0547400401579397,
+     1.0771508726041834
+    ],
+    "ci_source_map": [
+     1.0345017099704723,
+     1.0939406339342863
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   },
+   {
+    "policy": "ARU_DSTAR",
+    "ratio": 0.6508167923192201,
+    "ci_episode": [
+     0.6394618233519549,
+     0.662603236237594
+    ],
+    "ci_source_map": [
+     0.6158857813031092,
+     0.6803696907665379
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   },
+   {
+    "policy": "PRED_DSTAR",
+    "ratio": 0.9399584970681092,
+    "ci_episode": [
+     0.935896510958643,
+     0.944129115062307
+    ],
+    "ci_source_map": [
+     0.9264870752365508,
+     0.951163190608551
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   },
+   {
+    "policy": "PREDTAU_DSTAR",
+    "ratio": 0.9349351689297951,
+    "ci_episode": [
+     0.9308391769633567,
+     0.9390461695447097
+    ],
+    "ci_source_map": [
+     0.9206879207166357,
+     0.946435158455729
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   },
+   {
+    "policy": "ORACLE_DSTAR",
+    "ratio": 0.8765707601358153,
+    "ci_episode": [
+     0.8704584285710119,
+     0.8825297741888746
+    ],
+    "ci_source_map": [
+     0.8541256603851081,
+     0.8948804236589112
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   },
+   {
+    "policy": "RISK_DSTAR",
+    "ratio": 1.0660618153063504,
+    "ci_episode": [
+     1.05473895684553,
+     1.0771710183443577
+    ],
+    "ci_source_map": [
+     1.0345214519736547,
+     1.0939148959532337
+    ],
+    "n_episodes": 17472,
+    "n_source_clusters": 8130
+   }
+  ],
+  "calibration": {
+   "auc": 0.9477641439656099,
+   "brier": 0.0644602050864041,
+   "brier_base_rate": 0.16164783336883848,
+   "ece": 0.02863637082925321,
+   "mce": 0.1869038039321061,
+   "calibration_intercept": 0.07311663021893976,
+   "calibration_slope": 0.9417265552286201
+  },
+  "feature_ablation": [
+   {
+    "variant": "full",
+    "n_features": 11,
+    "auc": 0.9477641439656099,
+    "brier": 0.06446020508640408,
+    "ece": 0.0286363708292532,
+    "pred_astar_cost_vs_astar": 0.830847610732577
+   },
+   {
+    "variant": "no_splice_in_window",
+    "n_features": 10,
+    "auc": 0.9188872926596773,
+    "brier": 0.07099553600337018,
+    "ece": 0.03876551748726452,
+    "pred_astar_cost_vs_astar": 0.8298503821603384
+   },
+   {
+    "variant": "no_risk_components",
+    "n_features": 8,
+    "auc": 0.9415439699030489,
+    "brier": 0.06891646258793524,
+    "ece": 0.03381374861492178,
+    "pred_astar_cost_vs_astar": 0.8326070285006788
+   },
+   {
+    "variant": "no_window_geometry",
+    "n_features": 9,
+    "auc": 0.918105014317252,
+    "brier": 0.07099207961789387,
+    "ece": 0.044451780471619816,
+    "pred_astar_cost_vs_astar": 0.8302190160203111
+   },
+   {
+    "variant": "splice_in_window_and_R_only",
+    "n_features": 2,
+    "auc": 0.8872877574846351,
+    "brier": 0.10578548196592302,
+    "ece": 0.01336552272100319,
+    "pred_astar_cost_vs_astar": 0.8305939319842369
+   }
+  ]
+ },
+ "A6_generalisation": {
+  "lomfo_predictor": {
+   "auc_leave_out_min": 0.8847392026433849,
+   "auc_leave_out_median": 0.9525440199223838,
+   "max_auc_drop": 0.009149272114100104
+  },
+  "lomfo_break_even_mean": {
+   "astar": {
+    "leave_out_original": 0.8767361111111112,
+    "leave_out_generalized": 0.8784722222222222,
+    "within_family_original": 0.890625,
+    "within_family_generalized": 0.8819444444444444
+   },
+   "dstar": {
+    "leave_out_original": 0.8454861111111112,
+    "leave_out_generalized": 0.8315972222222222,
+    "within_family_original": 0.8506944444444444,
+    "within_family_generalized": 0.8402777777777778
+   }
+  },
+  "source_map_overlap_train_eval": {
+   "maze16": {
+    "train_maps": 5,
+    "eval_maps": 8,
+    "shared": 4
+   },
+   "maze4": {
+    "train_maps": 5,
+    "eval_maps": 8,
+    "shared": 4
+   },
+   "maze8": {
+    "train_maps": 5,
+    "eval_maps": 8,
+    "shared": 4
+   },
+   "room16": {
+    "train_maps": 7,
+    "eval_maps": 9,
+    "shared": 6
+   },
+   "room32": {
+    "train_maps": 6,
+    "eval_maps": 10,
+    "shared": 6
+   },
+   "room8": {
+    "train_maps": 5,
+    "eval_maps": 8,
+    "shared": 4
+   },
+   "street": {
+    "train_maps": 8,
+    "eval_maps": 15,
+    "shared": 5
+   }
+  },
+  "blockage_reweighting": {
+   "observed_episode_shares": {
+    "G_ASTAR": 5.237241557535766,
+    "AR_DSTAR": 1.0660709404665936,
+    "ARU_DSTAR": 0.6508167923192202,
+    "PRED_DSTAR": 0.9399584970681094,
+    "PREDTAU_DSTAR": 0.9349351689297952,
+    "ORACLE_DSTAR": 0.8765707601358153,
+    "G_DSTAR": 1.0
+   },
+   "equal": {
+    "G_ASTAR": 5.237241557535766,
+    "AR_DSTAR": 1.0660709404665936,
+    "ARU_DSTAR": 0.6508167923192202,
+    "PRED_DSTAR": 0.9399584970681094,
+    "PREDTAU_DSTAR": 0.9349351689297952,
+    "ORACLE_DSTAR": 0.8765707601358153,
+    "G_DSTAR": 1.0
+   },
+   "without_barrier": {
+    "G_ASTAR": 5.771653432217876,
+    "AR_DSTAR": 0.8528225474393619,
+    "ARU_DSTAR": 0.6422283810409988,
+    "PRED_DSTAR": 0.8651057854365038,
+    "PREDTAU_DSTAR": 0.8632194955486977,
+    "ORACLE_DSTAR": 0.7693705138852377,
+    "G_DSTAR": 1.0
+   },
+   "barrier_only": {
+    "G_ASTAR": 4.768835684158793,
+    "AR_DSTAR": 1.252980708969722,
+    "ARU_DSTAR": 0.6583444362139013,
+    "PRED_DSTAR": 1.0055660395413988,
+    "PREDTAU_DSTAR": 0.9977931333881496,
+    "ORACLE_DSTAR": 0.9705305453690628,
+    "G_DSTAR": 1.0
+   }
+  },
+  "share_events_by_blockage": {
+   "barrier": 0.5131964809384164,
+   "multi": 0.2607698979802569,
+   "wall": 0.13582669034736278,
+   "point": 0.0902069307339639
+  }
+ }
+}

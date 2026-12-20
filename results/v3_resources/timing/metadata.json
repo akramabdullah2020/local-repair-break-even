@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-12-18T05:17:20+00:00",
+  "python": "3.11.7",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "seeds": [
+    3,
+    4
+  ],
+  "sample_mod": null,
+  "sample_mod_seed": 4,
+  "workers": 1,
+  "mode": "timing",
+  "predictor": "results/v3_events/predictor.pkl",
+  "budget_mult": 16,
+  "policies": [
+    "G_ASTAR",
+    "G_DSTAR",
+    "AR_DSTAR",
+    "ARU_DSTAR",
+    "ORACLE_DSTAR",
+    "ORACLE_U_DSTAR",
+    "PRED_DSTAR",
+    "PREDTAU_DSTAR",
+    "PREDGEN_DSTAR",
+    "K_DSTAR",
+    "A_DSTAR",
+    "OCU_DSTAR"
+  ],
+  "n_episodes": 416,
+  "runtime_s": 1151.7,
+  "code_sha256": {
+    "src/__init__.py": "bedf9eca4b3b6285",
+    "src/closed_loop.py": "c084e01acec330fc",
+    "src/environment.py": "6619a616b010d451",
+    "src/event_eval.py": "f11126e9a1b34e4b",
+    "src/movingai.py": "c56a43d6e997f874",
+    "src/planners/__init__.py": "8a323e6dc011a57b",
+    "src/planners/a_star.py": "6d9ccab2787ddc2f",
+    "src/planners/d_star_lite.py": "d95f3c969fb0f095",
+    "src/planners/risk_adaptive_planner.py": "5e741ca16bcfec97",
+    "src/policies.py": "71c5ad7a325239b1",
+    "src/scenarios.py": "17adfbae42f89c48",
+    "src/scenarios_v2.py": "3a4eb5dda95c7626",
+    "src/simulation.py": "97946588049c495e",
+    "src/validation.py": "c58371d9c2c7c6a1"
+  },
+  "protocol_sha256": "b6b42ad6e9cdd729ba6bf29bcdc44d139c25e462fe8655436c47695ac1432c8d"
+}

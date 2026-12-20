@@ -1,0 +1,13 @@
+run,created_utc,protocol,protocol_sha256,code_matches_current_src,predictor,budget_mult
+results/v3_events/pilot,2026-12-17T23:19:20+00:00,v3_protocol_2026-12-18.md,4c3401a1302e,True,,
+results/v3_events/pilot_pred,2026-12-17T23:20:54+00:00,v3_protocol_2026-12-18.md,4c3401a1302e,True,results/v3_events/pilot/predictor.pkl,
+results/v3_events/pilot_pred2,2026-12-17T23:24:07+00:00,v3_protocol_2026-12-18.md,4c3401a1302e,True,results/v3_events/pilot/predictor.pkl,
+results/v3_events/full_train,2026-12-18T00:47:21+00:00,v3_protocol_amend1_D1.md,72c4eda581ec,True,,
+results/v3_events/full_eval,2026-12-18T04:06:56+00:00,v3_protocol_amend1_D1.md,72c4eda581ec,True,results/v3_events/predictor.pkl,
+results/v3_closed_loop_pilot,2026-12-17T23:22:11+00:00,v3_protocol_2026-12-18.md,4c3401a1302e,True,results/v3_events/pilot/predictor.pkl,16.0
+results/v3_closed_loop_pilot2,2026-12-17T23:25:54+00:00,v3_protocol_2026-12-18.md,4c3401a1302e,True,results/v3_events/pilot/predictor.pkl,16.0
+results/v3_closed_loop,2026-12-18T04:56:47+00:00,v3_protocol_amend2_D2.md,b6b42ad6e9cd,True,results/v3_events/predictor.pkl,16.0
+results/v3_resources/timing,2026-12-18T05:17:20+00:00,v3_protocol_amend2_D2.md,b6b42ad6e9cd,True,results/v3_events/predictor.pkl,16.0
+results/v3_resources/memory,2026-12-18T05:33:19+00:00,v3_protocol_amend2_D2.md,b6b42ad6e9cd,True,results/v3_events/predictor.pkl,16.0
+results/v3_resources/timing_d3,2026-12-18T07:28:33+00:00,v3_protocol_amend3_D3.md,3aa02e0c303d,True,results/v3_events/predictor.pkl,16.0
+results/v3_resources/memory_d3,2026-12-18T06:57:46+00:00,v3_protocol_amend3_D3.md,3aa02e0c303d,True,results/v3_events/predictor.pkl,16.0
