@@ -7,12 +7,16 @@ authors:
     given-names: "Akram A."
     orcid: "https://orcid.org/0009-0009-7724-8729"
 version: "2.0.0"
+date-released: "2026-12-22"
 license: MIT
 doi: "10.5281/zenodo.24428969"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24428969"
     description: "Concept DOI (all versions; resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25507516"
+    description: "Version 2.0.0 (this version)"
   - type: doi
     value: "10.5281/zenodo.24429438"
     description: "Version 1.0.1 (superseded)"

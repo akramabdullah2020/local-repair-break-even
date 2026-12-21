@@ -7,7 +7,7 @@
 | Source code, tests, analysis and audit scripts | This repository and its Zenodo archive (concept DOI [10.5281/zenodo.24428969](https://doi.org/10.5281/zenodo.24428969)) |
 | v1.0.x results (`results/v2_*`) | This repository, unchanged |
 | v3 and Phase C+ results: summaries, analysis tables, gates, metadata, episode tables and event tables up to 10 MB | This repository (`results/v3_*`, `results/cplus/`) |
-| Raw tables larger than 10 MB (list below) | Zenodo data package of v2.0.0 (assigned at release) |
+| Raw tables larger than 10 MB (list below) | Zenodo data package of v2.0.0, DOI [10.5281/zenodo.25507516](https://doi.org/10.5281/zenodo.25507516) |
 | SHA-256 fingerprints of the evidence | `results/cplus/evidence_freeze_sha256.json`, `results/cplus/evidence_freeze_v2_sha256.json` |
 | Moving AI benchmark maps | **Not redistributed**. Download from the original source (below) |
 

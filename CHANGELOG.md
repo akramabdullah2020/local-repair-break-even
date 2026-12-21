@@ -2,7 +2,9 @@
 
 All notable changes to this repository. Versions follow the Zenodo releases under the concept DOI [10.5281/zenodo.24428969](https://doi.org/10.5281/zenodo.24428969).
 
-## [2.0.0] — in preparation (not yet released)
+## [2.0.0] — 2026-12-22
+
+Zenodo DOI [10.5281/zenodo.25507516](https://doi.org/10.5281/zenodo.25507516).
 
 This version supersedes v1.0.1. It adds a new evaluation framework and an external holdout, and it **withdraws or narrows several v1.0.1 claims** (listed below). All earlier result files (`results/v2_*`) are kept unchanged.
 

@@ -8,7 +8,7 @@ Code and data for the study **"When Does Local Path Repair Pay Off? Counterfactu
 
 A robot with a limited perception range finds a new obstacle on its planned path. It can repair the blocked segment locally, or replan to the goal: from scratch with A\*, or incrementally with D\* Lite. This repository measures when repair pays off. It does so against exact counterfactual references, under two evaluation protocols, and on an external holdout that was frozen before it was run.
 
-> **Version 2.0.0 (in preparation).** It supersedes v1.0.1. The v1.0.1 claim that "always repair, then D\* Lite" coincides with its oracle is **withdrawn**. See [CHANGELOG.md](CHANGELOG.md) for all corrected and withdrawn claims.
+> **Version 2.0.0** (DOI [10.5281/zenodo.25507516](https://doi.org/10.5281/zenodo.25507516)). It supersedes v1.0.1. The v1.0.1 claim that "always repair, then D\* Lite" coincides with its oracle is **withdrawn**. See [CHANGELOG.md](CHANGELOG.md) for all corrected and withdrawn claims.
 
 ## Problem and approach
 
@@ -142,13 +142,13 @@ Paths are relative to the repository root. Event counts are deterministic given 
 
 See [CITATION.cff](CITATION.cff). Suggested citation (APA):
 
-> Abdullah, A. A. (2026). *When does local path repair pay off? Counterfactual oracles and closed-loop evaluation for mobile robots with limited perception: Code and data* (Version 2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24428969
+> Abdullah, A. A. (2026). *When does local path repair pay off? Counterfactual oracles and closed-loop evaluation for mobile robots with limited perception: Code and data* (Version 2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25507516
 
-Once v2.0.0 is released, cite its version DOI to refer to this exact version. The concept DOI [10.5281/zenodo.24428969](https://doi.org/10.5281/zenodo.24428969) always resolves to the latest version. Version-specific DOIs:
+Cite the version DOI to refer to this exact version. The concept DOI [10.5281/zenodo.24428969](https://doi.org/10.5281/zenodo.24428969) always resolves to the latest version. Version-specific DOIs:
 
 - v1.0.0: 10.5281/zenodo.24428970
 - v1.0.1: 10.5281/zenodo.24429438
-- v2.0.0: assigned by Zenodo at release.
+- v2.0.0: 10.5281/zenodo.25507516
 
 ## License
 
